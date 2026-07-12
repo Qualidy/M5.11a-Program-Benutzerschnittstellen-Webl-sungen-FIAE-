@@ -1,4 +1,4 @@
-# Kapitel 2 – Ausbildungsvertrag
+# Kapitel 2 – Schnittstellenarten & Abgrenzung
 
 <div class="kurs-progress">
   <div class="step done"></div>
@@ -16,114 +16,117 @@
 <div class="lernziele" markdown>
 <h3>Was du in diesem Kapitel lernst</h3>
 
-- Welche wesentlichen Inhalte ein Ausbildungsvertrag hat und welche Pflichtbestandteile gesetzlich vorgeschrieben sind
-- Welche Rechte und Pflichten Auszubildende, Ausbildungsbetrieb und Beteiligte haben
-- Wie du Vertragsinhalte auf deinen späteren Praktikumsbetrieb überträgst – auch wenn der Betrieb zu Beginn noch nicht feststeht
+- Was eine **Schnittstelle** ist und warum Software fast nur aus Schnittstellen besteht
+- Die vier wichtigen Schnittstellenarten: **Mensch-Maschine**, **Software**, **Daten**, **Hardware**
+- Wie du **Zuständigkeiten** und **Abgrenzungen** zwischen Systemteilen klar definierst
+- Wie ein **Systemkontext-Diagramm** hilft, „Wer redet mit wem?" sichtbar zu machen
 </div>
 
 ---
 
 ## So gehst du vor
 
-1. Lies die Kapitelinhalte und merke dir die Pflichtinhalte des Ausbildungsvertrags.
-2. Bearbeite die **Kurzübungen** der Reihe nach – von Grundlagen bis Experte.
-3. Arbeite die **Workshop-Aufgabe** durch. Sie vertieft das Gelernte an einem zusammenhängenden Szenario.
+1. Lies die Kapitelinhalte und ordne für ein Beispielsystem die Schnittstellen ein.
+2. Bearbeite die **Kurzübungen** der Reihe nach.
+3. Arbeite die **Workshop-Aufgabe** durch – dort grenzt ihr die Schnittstellen eures Projekts sauber ab.
 
 ---
 
-## 2.1 Was ist ein Ausbildungsvertrag?
+## 2.1 Was ist eine Schnittstelle?
 
-Der **Ausbildungsvertrag** ist die rechtliche Grundlage der Berufsausbildung. Er wird zwischen dem **Ausbildungsbetrieb** (Arbeitgeber) und der **Auszubildenden Person** geschlossen. Er regelt Dauer, Vergütung, Lernziele und die Pflichten beider Seiten.
+Eine **Schnittstelle** (engl. *interface*) ist eine definierte Übergabestelle, an der zwei Teile aufeinandertreffen und Informationen austauschen. Wichtig ist der **Vertrag** (Contract): Was wird übergeben, in welchem Format, wer ist verantwortlich? Solange sich beide Seiten an den Vertrag halten, können sie unabhängig voneinander entwickelt und ausgetauscht werden.
 
-**Rechtsgrundlage:** Berufsbildungsgesetz (BBiG), insbesondere § 10–16.
-
-Der Vertrag muss **schriftlich** festgehalten werden. Beide Parteien erhalten eine Ausfertigung. Die Kammer (z. B. IHK) wird über den Vertrag informiert.
+!!! info "Warum Schnittstellen zentral sind"
+    Gute Schnittstellen ermöglichen **Entkopplung**: Du kannst z. B. das Frontend neu bauen, ohne die Datenbank anzufassen – solange die API-Schnittstelle gleich bleibt. Mehr dazu in Kapitel 9.
 
 ---
 
-## 2.2 Pflichtinhalte des Ausbildungsvertrags
+## 2.2 Mensch-Maschine-Schnittstelle (MMI / HMI)
 
-Nach § 11 BBiG muss der Ausbildungsvertrag mindestens folgende Angaben enthalten:
+Die **Mensch-Maschine-Schnittstelle** ist alles, worüber ein Mensch mit dem System interagiert – bei Weblösungen die **grafische Benutzeroberfläche (GUI)** im Browser.
 
-| Pflichtinhalt | Beispiel / Erklärung |
+- **Eingabe:** Klicks, Tastatur, Touch, Sprache
+- **Ausgabe:** Bildschirm, Töne, haptisches Feedback
+- **Ziel:** effizient, verständlich, barrierefrei (siehe Kapitel 3 & 4)
+
+Dies ist die Schnittstelle, um die es in diesem Modul hauptsächlich geht – aber sie steht nie allein.
+
+---
+
+## 2.3 Software-Schnittstelle (API)
+
+Eine **Software-Schnittstelle** verbindet Programme oder Programmteile miteinander. Der wichtigste Vertreter im Web ist die **API** (Application Programming Interface), oft als **REST-API** über HTTP.
+
+```mermaid
+flowchart LR
+    A([Frontend / Browser]) -->|HTTP-Request GET /termine| B([Backend / API])
+    B -->|JSON-Response| A
+```
+
+Das Frontend „weiß" nicht, wie das Backend intern arbeitet – es kennt nur den **Vertrag** der API (Endpunkte, Parameter, Antwortformat). Details folgen in Kapitel 8.
+
+---
+
+## 2.4 Datenschnittstelle
+
+Eine **Datenschnittstelle** regelt den Austausch von **Daten** zwischen Systemen oder Komponenten – über Datenformate und Speicher.
+
+| Beispiel | Format / Technik |
 |---|---|
-| Name und Anschrift der Vertragsparteien | Betrieb, Auszubildende Person |
-| Beginn und Dauer der Ausbildung | z. B. 01.09.2026, 2 Jahre |
-| Art der Ausbildung | Fachinformatiker mit Fachrichtung (AE, SI, DPA oder DV) |
-| Ausbildungsstätte | Betriebsstandort, ggf. weitere Orte |
-| Ausbildungsvergütung | Betrag und Staffelung nach Ausbildungsjahr |
-| Kündigungsfristen | Besondere Regeln im BBiG |
-| Hinweis auf Tarifverträge / Betriebsvereinbarungen | Falls anwendbar |
-| Hinweis auf betrieblichen Ausbildungsplan | BAP muss erstellt und vorgelegt werden |
+| Datenaustausch Web ↔ Server | JSON, XML |
+| Import/Export | CSV, XLSX |
+| Datenbankzugriff | SQL (z. B. MySQL, PostgreSQL) |
+| Konfiguration | YAML, JSON, `.env` |
 
-!!! warning "Prüfungstipp"
-    Fehlen **wesentliche Pflichtinhalte**, kann der Vertrag unwirksam sein. Die Kammer prüft Verträge und kann Nachbesserung verlangen.
+Entscheidend ist ein **klar definiertes Format**: Welche Felder, welche Datentypen, welche Pflichtangaben? Ein CSV-Export ist nur nützlich, wenn beide Seiten dieselbe Struktur erwarten.
 
 ---
 
-## 2.3 Rechte der Auszubildenden Person
+## 2.5 Hardware-Schnittstelle
 
-| Recht | Kurz erklärt |
+Eine **Hardware-Schnittstelle** verbindet Software mit physischen Geräten. Im Web meist über Geräte-APIs des Browsers abstrahiert.
+
+| Hardware | Zugriff im Web (Beispiel) |
 |---|---|
-| Anspruch auf Ausbildung | Betrieb muss alle Inhalte der Ausbildungsordnung vermitteln |
-| Ausbildungsvergütung | Mindestvergütung nach BBiG; Tarif kann höhere Beträge vorsehen |
-| Berufsschulunterricht | Anwesenheit im Pflichtunterricht; Betrieb darf nicht ohne Zustimmung abhalten |
-| Urlaub | Gesetzlicher Mindesturlaub: 24 Werktage bei 6-Tage-Woche (= 20 Arbeitstage bei 5-Tage-Woche); für unter 18-Jährige mehr (JArbSchG) |
-| Kündigungsschutz | Besondere Kündigungsbeschränkungen in den ersten Jahren |
-| Zeugnis | Anspruch auf Ausbildungszeugnis bei Beendigung |
-| Mitbestimmung | Beteiligung über Jugend- und Auszubildendenvertretung (JAV), falls vorhanden |
+| Kamera / Mikrofon | `getUserMedia()` |
+| Standort (GPS) | Geolocation API |
+| Drucker | Druckdialog / `window.print()` |
+| USB / Bluetooth-Gerät | WebUSB / Web Bluetooth (eingeschränkt) |
+
+!!! warning "Sicherheit & Berechtigungen"
+    Der Zugriff auf Hardware erfordert i. d. R. eine **ausdrückliche Nutzererlaubnis** und funktioniert meist nur über HTTPS. Plane das früh ein.
 
 ---
 
-## 2.4 Pflichten der Auszubildenden Person
+## 2.6 Zuständigkeiten & Abgrenzung
 
-| Pflicht | Kurz erklärt |
-|---|---|
-| Lernpflicht | Ernsthaft und regelmäßig lernen, Anleitung nutzen |
-| Befolgen von Anweisungen | Im Rahmen der Ausbildung und unter Aufsicht |
-| Sorgfalt | Schäden am Betriebsvermögen vermeiden |
-| Schweigepflicht | Über Geschäfts- und Betriebsgeheimnisse |
-| Berufsschulpflicht | Regelmäßiger Unterricht besuchen |
-| Ausbildungsnachweise | Berichtsheft / digitale Nachweise führen |
+Wenn viele Teile zusammenspielen, muss klar sein: **Wer ist wofür verantwortlich?** Sonst entstehen doppelte Logik, Sicherheitslücken oder „das dachte ich, macht ihr".
 
-!!! tip "Berichtsheft"
-    Das **Berichtsheft** (oder digitale Alternative) dokumentiert deine Ausbildungstätigkeiten. Es ist Prüfungsvoraussetzung und wichtiges Nachweisdokument für die Kammer.
+**Typische Abgrenzung in einer Weblösung:**
 
----
+| Verantwortung | Frontend (Client) | Backend (Server) |
+|---|---|---|
+| Darstellung / Layout | ✅ | – |
+| Sofort-Feedback / UX-Validierung | ✅ | – |
+| Verbindliche Validierung | (unterstützend) | ✅ |
+| Geschäftslogik | – | ✅ |
+| Datenbankzugriff | – | ✅ |
+| Rechte & Authentifizierung prüfen | (Anzeige) | ✅ |
 
-## 2.5 Pflichten des Ausbildungsbetriebs
+!!! danger "Merksatz zur Sicherheit"
+    **Client-Prüfungen sind nur Komfort – die verbindliche Prüfung passiert immer im Backend.** Ein Angreifer kann das Frontend umgehen. (Mehr dazu in Kapitel 7 & 8.)
 
-| Pflicht | Kurz erklärt |
-|---|---|
-| Ausbildungsgeeignetheit | Tätigkeiten und Ausstattung müssen passen |
-| Ausbildungsplan | Betrieblicher Ausbildungsplan (BAP) erstellen und abstimmen |
-| Anleitung | Ausgebildete, geeignete Ausbilder einsetzen |
-| Vergütung zahlen | Mindestens gesetzliche Ausbildungsvergütung |
-| Freistellung Berufsschule | Für Pflichtunterricht und Prüfungen |
-| Zeugnis erteilen | Bei Beendigung der Ausbildung |
-
----
-
-## 2.6 Übertragung auf das Umschüler-Praktikum
-
-Die Regeln des Ausbildungsvertrags gelten für das **reguläre Ausbildungsverhältnis**. Als Umschüler schließt du mit dem Praktikumsbetrieb dagegen einen **Praktikumsvertrag** – **unbezahlt** und mit anderem Inhalt. Vieles lässt sich aber übertragen:
-
-- **Klare Eckdaten:** Beginn, Dauer, Einsatzbereich und Ansprechperson schriftlich festhalten
-- **Ziele und Nachweise:** Was sollst du lernen, wie wird es dokumentiert (Abstimmung mit dem Bildungsträger)?
-- **Checklisten-Denken:** Wie beim Ausbildungsvertrag alle wichtigen Punkte vor Unterschrift prüfen
-- **Beratung nutzen:** Bildungsträger (und ggf. Kammer) fragen, wenn etwas unklar ist
-
-!!! info "Ausbildungsvertrag ≠ Praktikumsvertrag"
-    Ausbildungsvertrag, Ausbildungsvergütung und betrieblicher Ausbildungsplan gehören zum **Ausbildungsverhältnis** eines Azubis. Dein Umschüler-Praktikum ist unbezahlt und ohne Ausbildungsvertrag – die Vertragsinhalte lernst du hier trotzdem, weil sie Prüfungsstoff sind und für dein späteres Beschäftigungsverhältnis gelten.
+**Systemkontext-Diagramm** – zeigt das System und seine Schnittstellen nach außen:
 
 ```mermaid
 flowchart TD
-    A([Vertrag erhalten]) --> B{Alle Pflichtinhalte\nvorhanden?}
-    B -->|Ja| C[Vergütung & BAP prüfen]
-    B -->|Nein| D[Nachbesserung verlangen\n/ Kammer fragen]
-    C --> E([Unterschrift])
-    D --> C
+    U([Patient]) -->|GUI| S[Terminbuchungs-System]
+    M([Praxisteam]) -->|GUI| S
+    S -->|API| K[(Kalender/DB)]
+    S -->|Daten| E([E-Mail-Dienst])
 ```
+
+So ein Diagramm macht auf einen Blick klar, welche Schnittstellen es gibt und wer jeweils verantwortlich ist.
 
 ---
 

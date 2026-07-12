@@ -1,10 +1,16 @@
-title: Lebenslanges Lernen
+title: Teststufen zuordnen
 difficulty: 1
 question: |
-  Erkläre in **4–5 Sätzen**, warum **lebensbegleitendes Lernen** im IT-Bereich besonders wichtig ist.
+  Ordne jeden Test der richtigen Stufe zu: **Unit**, **Integration** oder **E2E**.
 
-  Nenne **3 Treiber** für Weiterlernen nach der Abschlussprüfung.
+  1. Eine Funktion `istGueltigeEmail()` wird mit verschiedenen Eingaben geprüft.
+  2. Im echten Browser wird der komplette Ablauf „Termin suchen → buchen → Bestätigung" durchgeklickt.
+  3. Es wird geprüft, ob das Formular seine Daten korrekt an die API sendet und die API speichert.
+  4. Eine einzelne Funktion, die einen Preis formatiert, wird isoliert getestet.
 tip: |
-  Technologiewandel, neue Frameworks, Regulatorik.
+  Unit = eine Funktion isoliert, Integration = Zusammenspiel mehrerer Teile, E2E = ganzer Ablauf aus Nutzersicht.
 solution: |
-  IT verändert sich schnell; Wissen veraltet; Karriere erfordert Updates. Treiber: Cloud/KI, Security/DSGVO, Karriereziele/Spezialisierung.
+  1. Unit
+  2. E2E
+  3. Integration
+  4. Unit

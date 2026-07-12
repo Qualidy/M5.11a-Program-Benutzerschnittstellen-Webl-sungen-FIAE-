@@ -1,4 +1,4 @@
-# Kapitel 4 – Arbeitsrecht Grundlagen
+# Kapitel 4 – Barrierefreie Gestaltung
 
 <div class="kurs-progress">
   <div class="step done"></div>
@@ -16,115 +16,119 @@
 <div class="lernziele" markdown>
 <h3>Was du in diesem Kapitel lernst</h3>
 
-- Welche Grundlagen des Arbeitsrechts für Auszubildende und Umschüler relevant sind
-- Was ein Arbeitsvertrag regelt und wie er sich vom Ausbildungsvertrag unterscheidet
-- Welche Regelungen zu Kündigung, Urlaub und Jugendarbeitsschutz gelten
+- Warum **Barrierefreiheit** wichtig ist – für Menschen und rechtlich (BFSG, BITV, WCAG)
+- Die vier **WCAG-Prinzipien** (wahrnehmbar, bedienbar, verständlich, robust) und die Stufen A/AA/AAA
+- Wie du **Struktur, Kontrast, Tastaturbedienung und Alternativtexte** barrierefrei umsetzt
+- Wie du Barrierefreiheit **prüfst** (Tastatur-Test, Kontrast-Check, Screenreader)
 </div>
 
 ---
 
 ## So gehst du vor
 
-1. Lies die Kapitelinhalte und unterscheide Ausbildungs- und Arbeitsrecht.
-2. Bearbeite die **Kurzübungen** der Reihe nach – von Grundlagen bis Experte.
-3. Arbeite die **Workshop-Aufgabe** durch. Sie vertieft das Gelernte an einem zusammenhängenden Szenario.
+1. Lies die Inhalte und probiere die Beispiele direkt aus (z. B. Tab-Taste im Browser).
+2. Bearbeite die **Kurzübungen** der Reihe nach.
+3. Arbeite den **Workshop** durch – dort prüft ihr euer Konzept auf Barrieren.
 
 ---
 
-## 4.1 Arbeitsrecht – Überblick
+## 4.1 Warum Barrierefreiheit?
 
-Das **Arbeitsrecht** regelt das Rechtsverhältnis zwischen **Arbeitgeber** und **Arbeitnehmer**. Für Auszubildende gilt zusätzlich das **Berufsbildungsgesetz (BBiG)** – es hat in Ausbildungsfragen oft Vorrang.
+**Barrierefreiheit** (Accessibility, oft **a11y**) bedeutet: So gestalten, dass **möglichst alle Menschen** die Anwendung nutzen können – auch mit Seh-, Hör-, motorischen oder kognitiven Einschränkungen.
 
-**Wichtige Gesetze:**
-
-| Gesetz | Thema |
-|---|---|
-| BBiG | Berufsausbildung, Ausbildungsvertrag |
-| BGB (Buch 5) | Arbeitsvertrag, Kündigung |
-| Kündigungsschutzgesetz (KSchG) | Schutz bei Kündigung (nach Wartezeit) |
-| Bundesurlaubsgesetz (BUrlG) | Erholungsurlaub |
-| Jugendarbeitsschutzgesetz (JArbSchG) | Schutz junger Arbeitnehmer und Azubis unter 18 |
-| Arbeitsschutzgesetz (ArbSchG) | Gesundheit und Sicherheit am Arbeitsplatz |
+- **Menschlich:** Ausschluss vermeiden, Teilhabe ermöglichen.
+- **Rechtlich:** In Deutschland verpflichtet u. a. das **Barrierefreiheitsstärkungsgesetz (BFSG, ab 2025)** viele Anbieter; öffentliche Stellen nach **BITV**.
+- **Praktisch:** Barrierefreie Seiten sind oft **für alle besser** – klarere Struktur, bessere Bedienung, besseres SEO (Curb-Cut-Effekt).
 
 ---
 
-## 4.2 Arbeitsvertrag vs. Ausbildungsvertrag
+## 4.2 WCAG & die vier Prinzipien (POUR)
 
-| Merkmal | Ausbildungsvertrag | Arbeitsvertrag |
+Die **Web Content Accessibility Guidelines (WCAG)** sind der internationale Standard. Ihr Kern sind vier Prinzipien:
+
+| Prinzip | Bedeutung | Beispiel |
 |---|---|---|
-| Zweck | Berufliche Ausbildung | Erwerbstätigkeit |
-| Rechtsgrundlage | BBiG + BGB | BGB, KSchG, weitere Gesetze |
-| Vergütung | Ausbildungsvergütung (Mindestbetrag BBiG) | Gehalt / Lohn |
-| Kündigung | Besondere BBiG-Regeln | KSchG, Vertrag, Kündigungsfristen |
-| Lernpflicht | Ja, ausdrücklich geregelt | Keine Lernpflicht (außer Weiterbildungsklauseln) |
+| **P** – Wahrnehmbar | Inhalte müssen wahrnehmbar sein | Alternativtexte für Bilder, ausreichender Kontrast |
+| **O** – Bedienbar | Alles per Tastatur/verschiedenen Eingaben nutzbar | keine Maus-Pflicht, genug Zeit |
+| **U** – Verständlich | Inhalt & Bedienung verständlich | klare Sprache, vorhersehbares Verhalten |
+| **R** – Robust | funktioniert mit Hilfstechnik | valides HTML, korrekte Semantik |
 
-Nach erfolgreicher **Abschlussprüfung** und Übernahme wechselst du oft in ein **Arbeitsverhältnis** – dann gelten primär arbeitsrechtliche Regeln.
-
----
-
-## 4.3 Probezeit und Kündigung in der Ausbildung
-
-Das BBiG regelt **Probezeit** und **Kündigung** in § 20 und § 22.
-
-### Probezeit (§ 20 BBiG)
-
-Jede Ausbildung beginnt mit einer **Probezeit**. Sie muss im Ausbildungsvertrag vereinbart werden:
-
-| Regel | Inhalt |
-|---|---|
-| Mindestdauer | **1 Monat** |
-| Höchstdauer | **4 Monate** |
-| Längere Vereinbarung | **Unwirksam** – z. B. eine Probezeit von 6 Monaten ist nicht zulässig |
-
-!!! warning "Prüfungstipp"
-    Die **Probezeit bei Auszubildenden** darf gesetzlich **höchstens vier Monate** betragen (§ 20 BBiG). Das unterscheidet sich von manchen **Arbeitsverträgen**, in denen längere Probezeiten vorkommen können.
-
-### Kündigung (§ 22 BBiG)
-
-| Situation | Regel (vereinfacht) |
-|---|---|
-| **Während der Probezeit** | Beide Seiten können **jederzeit ohne Kündigungsfrist** kündigen |
-| **Nach der Probezeit – Betrieb** | Nur noch aus **wichtigem Grund** (fristlos); ordentliche Kündigung durch den Betrieb ist ausgeschlossen |
-| **Nach der Probezeit – Azubi** | Mit **4 Wochen Frist** zum Monatsende oder Ausbildungsende, wenn die Ausbildung aufgegeben oder eine andere Berufsausbildung angestrebt wird |
-| **Form** | Kündigung **schriftlich** (elektronische Form ausgeschlossen) |
-
-!!! info "Wichtiger Grund"
-    Ein **wichtiger Grund** für eine Kündigung durch den Betrieb kann z. B. sein: wiederholte Verletzung von Pflichten, Diebstahl, massive Leistungsverweigerung. Der Betriebsrat ist bei Kündigungen zu beteiligen.
+**Konformitätsstufen:** **A** (Minimum) → **AA** (üblicher Zielwert) → **AAA** (höchste Stufe). In der Praxis ist meist **AA** das Ziel.
 
 ---
 
-## 4.4 Urlaub
+## 4.3 Struktur & Semantik
 
-Auszubildende haben Anspruch auf **Erholungsurlaub**:
+Screenreader „lesen" die Struktur einer Seite. Deshalb gilt: **richtige HTML-Elemente statt reiner Optik**.
 
-- **Gesetzlicher Mindesturlaub** nach dem Bundesurlaubsgesetz: 24 Werktage bei 6-Tage-Woche (= 20 Arbeitstage bei 5-Tage-Woche); für Minderjährige gelten die höheren Sätze des JArbSchG
-- Urlaub darf nicht auf die **Berufsschulzeit** angerechnet werden
-- Resturlaub bei Vertragsende oft auszahlen oder nehmen
+- **Überschriften** in korrekter Reihenfolge (`<h1>` → `<h2>` → `<h3>`), keine Sprünge, kein „h2 nur weil es kleiner aussieht".
+- **Landmarks** nutzen: `<header>`, `<nav>`, `<main>`, `<footer>` (mehr in Kapitel 5).
+- **Listen** als `<ul>`/`<ol>`, nicht als optisch nachgebaute Absätze.
 
----
+```html
+<main>
+  <h1>Termin buchen</h1>
+  <section>
+    <h2>Freie Termine</h2>
+    ...
+  </section>
+</main>
+```
 
-## 4.5 Jugendarbeitsschutz
-
-Für Auszubildende **unter 18 Jahren** gelten zusätzliche Schutzvorschriften:
-
-| Bereich | Regel (Auswahl) |
-|---|---|
-| Arbeitszeit | Max. 8 Std./Tag, 40 Std./Woche |
-| Nachtarbeit | In der Regel verboten (22–6 Uhr) |
-| Pausen | Mindestpausen nach Dauer der Arbeit |
-| Gefährliche Arbeiten | Beschränkt oder verboten |
-
-Auch im **IT-Bereich** relevant: lange Schichten, Stress, ergonomische Arbeitsplätze – Arbeitsschutz gilt für alle.
+!!! danger "Anti-Pattern"
+    `<div class="button" onclick="...">` ist für die Tastatur und Screenreader **kein** Button. Nutze `<button>`. Semantik ist Barrierefreiheit.
 
 ---
 
-## 4.6 Arbeitsschutz im IT-Beruf
+## 4.4 Kontrast & Farbe
 
-| Thema | Beispiel |
+- **Kontrast:** Text zu Hintergrund muss ausreichend kontrastreich sein. WCAG AA fordert mindestens **4,5:1** für normalen Text (**3:1** für große Schrift).
+- **Farbe nicht allein:** Informationen dürfen **nicht nur** über Farbe transportiert werden (z. B. „rotes Feld = Fehler"). Ergänze Text/Icon, sonst sind Farbfehlsichtige ausgeschlossen.
+
+!!! tip "Prüfen"
+    Kontraste prüfst du mit Tools wie dem Kontrast-Checker in den Browser-DevTools oder Online-Tools. Für „Farbe nicht allein": Screenshot in Graustufen ansehen – ist alles noch verständlich?
+
+---
+
+## 4.5 Tastaturbedienung & Fokus
+
+Viele Menschen bedienen das Web **nur mit der Tastatur** (oder tastaturähnlichen Hilfsmitteln).
+
+- Alle interaktiven Elemente per **Tab** erreichbar, per **Enter/Space** auslösbar.
+- **Sichtbarer Fokus:** Das aktuell fokussierte Element muss klar erkennbar sein (Fokus-Ring nicht entfernen!).
+- **Logische Reihenfolge:** Die Tab-Reihenfolge folgt der Lese-/Bedienreihenfolge.
+- **Skip-Link:** „Zum Inhalt springen" hilft, wiederkehrende Navigation zu überspringen.
+
+!!! example "Sofort ausprobieren"
+    Öffne eine Website und drücke wiederholt ++tab++. Siehst du immer, wo du gerade bist? Kommst du überall hin? Falls nicht: Barriere gefunden.
+
+---
+
+## 4.6 Alternativtexte & ARIA
+
+- **Alternativtext (`alt`):** beschreibt den **Zweck/Inhalt** eines Bildes für Menschen, die es nicht sehen.
+    - Informativ: `alt="Praxis-Eingang mit Rollstuhlrampe"`
+    - Dekorativ (rein schmückend): leeres `alt=""` → Screenreader überspringt es.
+- **Labels:** Jedes Formularfeld braucht ein verknüpftes `<label>` (Kapitel 7).
+- **ARIA** (`aria-label`, `aria-describedby`, Rollen) ergänzt Semantik dort, wo HTML nicht reicht.
+
+!!! warning "Erste ARIA-Regel"
+    „No ARIA is better than bad ARIA." Nutze **zuerst** das richtige HTML-Element. ARIA ist nur die Ergänzung, kein Ersatz für Semantik.
+
+---
+
+## 4.7 Barrierefreiheit prüfen
+
+| Prüfung | Wie |
 |---|---|
-| Bildschirmarbeit | Augen, Haltung, Pausen (Bildschirmarbeitsverordnung) |
-| Psychische Belastung | Deadline-Druck, On-Call – Gefährdungsbeurteilung |
-| Homeoffice | Regelungen zu Ausstattung, Arbeitszeiten, Datenschutz |
+| Tastatur | komplette Bedienung nur mit Tastatur durchspielen |
+| Kontrast | Kontrast-Checker / DevTools |
+| Semantik/Struktur | HTML validieren, Überschriften-Gliederung prüfen |
+| Automatische Tools | z. B. Lighthouse, axe, WAVE |
+| Screenreader | mit VoiceOver (macOS), NVDA (Windows) testen |
+
+!!! note "Automatik reicht nicht"
+    Automatische Tools finden nur ca. **30–40 %** der Probleme. Der **manuelle Tastatur- und Screenreader-Test** ist unverzichtbar.
 
 ---
 

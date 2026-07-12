@@ -1,25 +1,30 @@
-title: Sozialversicherung – Gesamtfall
+title: Statisches Frontend eures Projekts bauen
 difficulty: 4
 question: |
-  **Szenario:** 42 Jahre, verheiratet. Nach mehreren Jahren **Anstellung** ist die Person arbeitslos geworden und bezieht aktuell **ALG I**. Sie **glaubt**, sie könne über ihre gut verdienende Ehepartnerin einfach **familienversichert** bleiben. Ab September beginnt sie eine **reguläre Ausbildung** (Ausbildungsvertrag, 1.050 € Ausbildungsvergütung).
+  **Fortsetzung des Projekts** (Terminbuchung Arztpraxis).
+
+  Jetzt wird aus den Wireframes (K3) echtes, barrierefreies HTML/CSS – **noch ohne Funktion** (das kommt in K6/K7).
 
   ---
 
-  **Aufgabe:**
+  **Aufgabe (Lerngruppe):**
 
-  1. Wie ist die Person **während des ALG-I-Bezugs** krankenversichert? Ist die angenommene Familienversicherung möglich? Wer zahlt die Rentenbeiträge?
+  1. **Seitengerüst:** Baut ein gemeinsames Grundgerüst (`header`, `nav`, `main`, `footer`) mit semantischem HTML5 und einer externen CSS-Datei.
+  2. **Mind. 2 Screens** aus euren Wireframes als statische Seiten umsetzen (z. B. Startseite + „Termin buchen").
+  3. **Responsive:** Layout mit Flexbox/Grid, Mobile First, mit sinnvollen Breakpoints. Zeigt es auf schmalem und breitem Screen.
+  4. **Barrierefreiheit einbauen:** aus Kapitel 4 – korrekte Überschriften-Hierarchie, Alt-Texte, sichtbarer Fokus, ausreichende Kontraste.
+  5. **Validieren:** HTML durch den W3C-Validator schicken und Fehler beheben.
 
-  2. Welche Versicherungen greifen **mit Beginn der Ausbildung**, wer zahlt die Beiträge?
-
-  3. Warum ist eine **Familienversicherung während der Ausbildung** nicht möglich?
-
-  4. Erstelle eine **Beratungs-Checkliste** für den Übergang (8 Punkte).
-
-  **Deliverables:** Checkliste + kurze Erläuterungen
+  **Deliverables:** lauffähiger HTML/CSS-Prototyp (Dateien), Screenshots mobil + Desktop, Validator-Ergebnis. Legt das Repo/den Ordner für die nächsten Kapitel an.
 tip: |
-  ALG-I-Bezug und Ausbildung lösen jeweils eine eigene Versicherungspflicht aus – beides schließt die beitragsfreie Familienversicherung aus.
+  Nutzt eine gemeinsame CSS-Datei und wiederverwendbare Klassen (`.card`, `.btn`). Testet mit der Tab-Taste, ob alles erreichbar ist. Committet euren Stand mit Git.
 solution: |
-  1. Kein Anspruch auf Familienversicherung: Wer ALG I bezieht, ist eigenständig pflichtversichert in KV/PV über die Agentur; die Agentur zahlt auch die Rentenbeiträge (auf Basis des früheren Entgelts).
-  2. Mit Beginn der Ausbildung Pflichtversicherung in allen fünf Zweigen (KV/PV/RV/AV; UV über den Betrieb); Beiträge von AG und AN geteilt (unter Geringverdienergrenze AG allein).
-  3. Azubis gelten als Beschäftigte und sind ab dem ersten Euro eigenständig pflichtversichert – eine beitragsfreie Familienversicherung ist ausgeschlossen.
-  4. Checkliste (Beispiele): Krankenkasse wählen/ummelden; Statuswechsel der Agentur melden; Annahme „Familienversicherung" mit der Kasse klären; Rentenversicherungsnummer bereithalten; Anmeldung zur SV durch den Arbeitgeber; Steuer-ID/Steuerklasse klären; Beitrags- und Nettohöhe prüfen; Beratungstermin bei Krankenkasse/Agentur.
+  Gutes Ergebnis erfüllt:
+
+  - Semantisches Grundgerüst, externe CSS-Datei, keine `style`-Attribute
+  - Mind. 2 Screens, die den Wireframes entsprechen
+  - Nachweislich responsiv (Screenshots mobil + Desktop), Mobile First umgesetzt
+  - Barrierefreiheit sichtbar berücksichtigt (Hierarchie, alt, Fokus, Kontrast)
+  - HTML validiert (keine oder erklärte Fehler)
+
+  Abgrenzung zu den Kurzübungen: Hier entsteht ein **zusammenhängender, mehrseitiger, validierter Prototyp** des eigenen Projekts – nicht ein isoliertes Snippet.

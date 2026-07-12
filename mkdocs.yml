@@ -1,17 +1,18 @@
-site_name: "M1.1 WISO: Berufsbildung, Arbeits- u. Tarifrecht"
+site_name: "M5.11a: Benutzerschnittstellen & Weblösungen"
+site_url: "https://qualidy.github.io/M5.11a-Program-Benutzerschnittstellen-Webl-sungen-FIAE-/"
 
 nav:
   - Übersicht: index.md
-  - "Kapitel 1 – Berufsbildung und Umschulung": content/kapitel1.md
-  - "Kapitel 2 – Ausbildungsvertrag": content/kapitel2.md
-  - "Kapitel 3 – Ausbildungsplan und Ausbildungsordnung": content/kapitel3.md
-  - "Kapitel 4 – Arbeitsrecht Grundlagen": content/kapitel4.md
-  - "Kapitel 5 – Sozialversicherung und Sozialrecht": content/kapitel5.md
-  - "Kapitel 6 – Mitbestimmungsrecht": content/kapitel6.md
-  - "Kapitel 7 – Tarifrecht und Arbeitszeit": content/kapitel7.md
-  - "Kapitel 8 – Entgeltabrechnung": content/kapitel8.md
-  - "Kapitel 9 – Lern- und Arbeitstechniken": content/kapitel9.md
-  - "Kapitel 10 – Lebenslanges Lernen und IT-Karriere": content/kapitel10.md
+  - "Kapitel 1 – Anforderungen & Qualitätsziele": content/kapitel1.md
+  - "Kapitel 2 – Schnittstellenarten & Abgrenzung": content/kapitel2.md
+  - "Kapitel 3 – UI/UX-Design & Informationsarchitektur": content/kapitel3.md
+  - "Kapitel 4 – Barrierefreie Gestaltung": content/kapitel4.md
+  - "Kapitel 5 – HTML5 & CSS3": content/kapitel5.md
+  - "Kapitel 6 – JavaScript & Interaktivität": content/kapitel6.md
+  - "Kapitel 7 – Formulare & Validierung": content/kapitel7.md
+  - "Kapitel 8 – Datenanbindung & APIs": content/kapitel8.md
+  - "Kapitel 9 – Architekturprinzipien & Dokumentation": content/kapitel9.md
+  - "Kapitel 10 – Testen, Doku & Übergabe": content/kapitel10.md
 
 theme:
   name: material

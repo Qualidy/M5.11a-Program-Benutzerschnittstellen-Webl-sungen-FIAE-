@@ -1,20 +1,30 @@
-title: BAP und Ausbildungsordnung vergleichen
+title: UX-Konzept & Wireframes für euer Projekt
 difficulty: 4
 question: |
-  **Szenario:** Du beginnst in 2 Monaten deine Ausbildung zum Fachinformatiker AE. Dein Ausbildungsbetrieb hat dir den betrieblichen Ausbildungsplan (BAP) geschickt – 4 Seiten, viele Helpdesk-Einträge, wenig Entwicklung.
+  **Fortsetzung des Projekts** (Terminbuchung Arztpraxis).
+
+  Aus Anforderungen (K1) und Schnittstellen (K2) wird jetzt ein **greifbares UX-Konzept**.
 
   ---
 
-  **Aufgabe:**
+  **Aufgabe (Lerngruppe):**
 
-  1. Besorge (online) die **Struktur** der Ausbildungsordnung Fachinformatiker AE – liste 6 zentrale Qualifikationsbereiche.
+  1. **Sitemap:** Erstellt die Informationsarchitektur eurer Anwendung (Hauptbereiche + Unterseiten) als Baumdiagramm.
+  2. **Navigationskonzept:** Legt fest, welches Navigationsmuster ihr auf Desktop und auf Mobil verwendet, und begründet.
+  3. **Wireframes:** Entwerft **mindestens 3 zentrale Screens** als Low-Fi-Wireframes (z. B. Startseite, Termin buchen, Meine Buchungen).
+  4. **User Flow:** Zeichnet den **Ablauf** „Patient bucht erfolgreich einen Termin" von Start bis Bestätigung (inkl. Fehler-/Leerzustand).
+  5. **Review:** Lasst eine andere Gruppe euren Flow „durchklicken" (Papier-Prototyp) und notiert 3 Verbesserungen.
 
-  2. Erstelle eine **Matrix**: Ordnungsinhalt | im BAP vorhanden? | geplante Maßnahme falls nicht.
-
-  3. Formuliere **5 Punkte** für ein Gespräch mit dem Ausbilder zur Verbesserung des BAP.
-
-  4. Beschreibe, wie **Berufsschule** und **Betrieb** zusammenwirken sollen.
-
-  **Deliverables:** Matrix + Gesprächsagenda
+  **Deliverables:** Sitemap + Wireframes (min. 3) + User Flow + Review-Notizen. Ergänzt euer Projektdokument.
+tip: |
+  Bleibt bewusst low-fi (grau, Kästen). Das Ziel ist Struktur und Ablauf zu klären, nicht schöne Farben. Testet den Flow früh mit echten Menschen – das deckt Denkfehler auf.
 solution: |
-  Matrix zeigt Lücken; Gesprächspunkte konkret und lösungsorientiert; Zusammenwirken: Theorie in der Berufsschule, Praxis im Betrieb, Berichtsheft verknüpft beides.
+  Gutes Ergebnis erfüllt:
+
+  - Sitemap mit flacher, verständlich benannter Struktur
+  - Navigationsmuster passend zu Desktop/Mobil und begründet
+  - Mind. 3 Wireframes mit sinnvoller visueller Hierarchie und Aufgabenreihenfolge
+  - User Flow enthält Erfolgsweg **und** mindestens einen Fehler-/Leerzustand
+  - Review durch eine andere Gruppe wurde durchgeführt und Erkenntnisse dokumentiert
+
+  Abgrenzung zu den Kurzübungen: Hier entsteht ein **zusammenhängendes, getestetes Konzept** über mehrere Screens – nicht ein einzelnes Wireframe.

@@ -1,8 +1,20 @@
-title: Selbstgesteuertes Lernen
+title: Architekturprinzipien zuordnen
 difficulty: 1
 question: |
-  Nenne die **5 Phasen** des selbstgesteuerten Lernens (Zielsetzung bis Anpassung) und gib je **ein Beispiel** aus der Online-Umschulung.
+  Ordne jede Beschreibung dem passenden Prinzip zu: **Modularität, Entkopplung, Abstraktion, Einfachheit, Vollständigkeit, Parallelität**.
+
+  1. Das System wird in klar abgegrenzte Bausteine zerlegt.
+  2. Details werden hinter einer einfachen Schnittstelle verborgen.
+  3. Komponenten sind so unabhängig, dass eine geändert werden kann, ohne die andere anzufassen.
+  4. Es wird bewusst keine unnötige Komplexität eingebaut.
+  5. Alle relevanten Fälle – auch Fehler und Leerzustände – sind abgedeckt.
+  6. Zwei Teilteams können dank klarer Schnittstelle gleichzeitig arbeiten.
 tip: |
-  Zyklus: Ziele → Planung → Durchführung → Überwachung → Anpassung.
+  Manche Begriffe klingen ähnlich: „unabhängig" → Entkopplung, „Details verstecken" → Abstraktion, „in Teile zerlegen" → Modularität.
 solution: |
-  Zielsetzung: Prüfung WISO bestehen; Planung: 2 Std./Tag blocken; Durchführung: Videos + Übungen; Überwachung: Wochenreview; Anpassung: mehr Lerngruppe wenn Stoff schwer.
+  1. Modularität
+  2. Abstraktion
+  3. Entkopplung
+  4. Einfachheit
+  5. Vollständigkeit
+  6. Parallelität

@@ -1,4 +1,4 @@
-# Kapitel 1 – Berufsbildung und Umschulung
+# Kapitel 1 – Anforderungen & Qualitätsziele
 
 <div class="kurs-progress">
   <div class="step active"></div>
@@ -16,144 +16,132 @@
 <div class="lernziele" markdown>
 <h3>Was du in diesem Kapitel lernst</h3>
 
-- Was das duale System der Berufsausbildung ist und welche Rollen die Beteiligten haben
-- Wie die Umschulung zum Fachinformatiker strukturiert ist und welche **vier Fachrichtungen** es gibt
-- Welche Unterschiede zwischen regulärer Berufsausbildung (3 Jahre) und Umschulung (2 Jahre) bestehen
-- Was einen geeigneten Praktikumsbetrieb ausmacht und welche Anforderungen er erfüllen muss
+- Wie du **Anforderungen an Benutzerschnittstellen** systematisch ermittelst (Zielgruppen, Aufgaben, Endgeräte)
+- Den Unterschied zwischen **funktionalen** und **nicht-funktionalen Anforderungen (NFA)**
+- Wie du aus Anforderungen konkrete **Qualitätsziele** ableitest: **Usability, Performance, Sicherheit, Barrierefreiheit**
+- Wie du Qualitätsziele **messbar** machst (Akzeptanzkriterien) statt nur „schön und schnell" zu fordern
 </div>
 
 ---
 
 ## So gehst du vor
 
-1. Lies die Kapitelinhalte und präge dir die Struktur des dualen Systems ein.
+1. Lies die Kapitelinhalte und verstehe, **wer** die Schnittstelle nutzt, **wofür** und **womit**.
 2. Bearbeite die **Kurzübungen** der Reihe nach – von Grundlagen bis Experte.
-3. Arbeite die **Workshop-Aufgabe** durch. Sie vertieft das Gelernte an einem zusammenhängenden Szenario.
+3. Arbeite die **Workshop-Aufgabe** durch. Sie führt die Einzelteile zu einem vollständigen Anforderungsdokument zusammen.
 
 ---
 
-## 1.1 Das duale System der Berufsausbildung
+## 1.1 Warum überhaupt Anforderungen?
 
-In Deutschland ist die **berufliche Ausbildung** in der Regel **dual** organisiert: Sie findet an **zwei Lernorten** statt – im **Betrieb** und in der **Berufsschule** (oder vergleichbarer Einrichtung). Beide Orte ergänzen sich und sind rechtlich miteinander verknüpft.
+Eine Benutzerschnittstelle (User Interface, UI) ist nie „für alle gleich gut". Was für einen Poweruser effizient ist, überfordert Einsteiger. Was auf dem Desktop funktioniert, ist auf dem Smartphone unbrauchbar. Deshalb steht am Anfang jedes UI-Projekts die **Anforderungsermittlung**: Erst wenn du weißt, *für wen*, *wofür* und *unter welchen Bedingungen* du entwickelst, kannst du sinnvolle Designentscheidungen treffen.
 
 ```mermaid
 flowchart LR
-    A([Betrieb]) <-->|Ausbildung im Alltag| B([Auszubildende Person])
-  C([Berufsschule / Bildungsträger]) <-->|Theorie & Grundlagen| B
-    A --- D([Ausbildungsvertrag])
-    C --- D
+    A([Zielgruppen]) --> D[Anforderungen]
+    B([Aufgaben / Kontext]) --> D
+    C([Endgeräte / Umgebung]) --> D
+    D --> E([Qualitätsziele / NFA])
+    E --> F([UI/UX-Design])
 ```
 
-**Zentrale Beteiligte im dualen System:**
-
-| Beteiligter | Rolle |
-|---|---|
-| Auszubildende Person | Lernt berufliche Handlungsfähigkeit, erfüllt Pflichten aus dem Ausbildungsvertrag |
-| Ausbildungsbetrieb | Verantwortet die betriebliche Ausbildung, stellt Ausbilder und Arbeitsplatz |
-| Berufsschule / Bildungsträger | Unterrichtet berufsbezogene und allgemeine Inhalte |
-| Kammer (z. B. IHK) | Prüft Ausbildungsbetriebe, berät, führt Prüfungen durch |
-| Bundesministerium / Landesregierung | Schreibt Ausbildungsordnungen und Rahmenlehrpläne |
-
-!!! info "Vier Fachrichtungen beim Fachinformatiker"
-    Seit der **Fachinformatikerausbildungsverordnung (FIAusbV, 2020)** gliedert sich der Beruf in **vier Fachrichtungen**. Allen gemeinsam ist ein fachrichtungsübergreifender Teil; ab der Spezialisierung unterscheiden sich Schwerpunktinhalte und **Teil 2 der Abschlussprüfung**:
-
-    | Fachrichtung | Kurz | Schwerpunkt (Auswahl) |
-    |---|---|---|
-    | Anwendungsentwicklung | AE | Software konzipieren, entwickeln, Qualität sichern |
-    | Systemintegration | SI | IT-Systeme, Netzwerke, Administration |
-    | Daten- und Prozessanalyse | DPA | Prozesse und Daten analysieren, optimieren, Datenschutz |
-    | Digitale Vernetzung | DV | Vernetzte Systeme planen, errichten, betreiben (IoT/Industrie 4.0) |
-
-    In der **Umschulung** werden häufig noch **AE** und **SI** angeboten – prüfe beim Bildungsträger und bei Betrieben, welche Fachrichtungen verfügbar sind.
+!!! info "Merksatz"
+    Anforderungen beantworten **WER**, **WAS**, **WOMIT** und **WIE GUT**. Ohne diese vier Antworten baust du ins Blaue.
 
 ---
 
-## 1.2 Deine Rolle in der Umschulung
+## 1.2 Zielgruppen ermitteln
 
-Als **Umschüler** zum Fachinformatiker durchläufst du ein beschleunigtes Qualifizierungsprogramm. Du bist keine „klassische" Auszubildende Person im ersten Lehrjahr – dein Werdegang, deine Vorerfahrung und der zeitliche Ablauf unterscheiden sich von einer regulären Ausbildung.
+Die **Zielgruppe** bestimmt Sprache, Komplexität, Gestaltung und Bedienlogik. Ein bewährtes Werkzeug ist die **Persona**: eine erfundene, aber realistische Beispielperson, die eine echte Nutzergruppe repräsentiert.
 
-**Typischer Ablauf der Umschulung IT:**
+**Eine Persona beschreibt typischerweise:**
 
-1. **Unterrichtsphase** beim Bildungsträger (oft online): Grundlagen, WISO, Fachinhalte, Prüfungsvorbereitung
-2. **Praktikumsphase** im Betrieb: Anwendung des Gelernten, betriebliche Ausbildung, Vorbereitung auf die Abschlussprüfung
-3. **Abschlussprüfung** vor der zuständigen Stelle (in der Regel IHK)
+| Merkmal | Beispiel |
+|---|---|
+| Name / Rolle | „Sabine, 47, Sachbearbeiterin" |
+| Ziele | Anträge schnell und fehlerfrei erfassen |
+| Vorwissen / IT-Affinität | Nutzt Office täglich, meidet „Technikbasteln" |
+| Kontext | Großraumbüro, Desktop-PC, häufige Unterbrechungen |
+| Frust / Hürden | Kleine Schrift, unklare Fehlermeldungen |
+
+!!! tip "Mehrere Zielgruppen bewusst unterscheiden"
+    Oft gibt es mehrere Zielgruppen (z. B. **Endnutzer**, **Admins**, **Support**). Priorisiere sie – nicht jede Gruppe kann gleich stark bedient werden.
+
+---
+
+## 1.3 Aufgaben & Nutzungskontext
+
+Neben *wer* zählt vor allem *was* die Nutzenden erreichen wollen. Beschreibe **Aufgaben** (Tasks) und **Anwendungsfälle** (Use Cases) aus Nutzersicht – nicht aus Systemsicht.
+
+- **Schlecht (Systemsicht):** „Das System speichert einen Datensatz in der Tabelle `kunden`."
+- **Gut (Nutzersicht):** „Als Sachbearbeiterin möchte ich einen neuen Kunden anlegen, um seinen Auftrag zu erfassen."
+
+Diese Form („Als \<Rolle\> möchte ich \<Ziel\>, um \<Nutzen\>") nennt man **User Story**. Achte auch auf den **Nutzungskontext**: Wird die Aufgabe unter Zeitdruck, mobil, mit Handschuhen, bei Lärm erledigt?
+
+---
+
+## 1.4 Endgeräte & Nutzungsumgebung
+
+Das **Endgerät** entscheidet über Bildschirmgröße, Eingabeart (Maus, Touch, Tastatur), Rechenleistung und Netzqualität.
+
+| Endgerät / Kontext | Konsequenz für die UI |
+|---|---|
+| Smartphone (Touch, klein) | Große Tap-Ziele, wenig gleichzeitige Inhalte, Daumen-Bedienung |
+| Desktop (Maus + Tastatur) | Dichte Layouts, Tastaturkürzel, Hover möglich |
+| Tablet | Misch-Bedienung, Hoch-/Querformat |
+| Langsames Mobilnetz | Kleine Datenmengen, Offline-Fähigkeit, Ladeanzeigen |
+| Barrierefreie Nutzung | Screenreader, Tastaturbedienung, Vergrößerung |
+
+!!! info "Mobile First"
+    Viele Teams entwerfen **zuerst für das kleinste Gerät** und erweitern dann. So bleibt der Fokus auf dem Wesentlichen.
+
+---
+
+## 1.5 Funktionale vs. nicht-funktionale Anforderungen
 
 ```mermaid
 flowchart TD
-    A([Start Umschulung]) --> B[Unterrichtsphase\nBildungsträger]
-    B --> C[Praktikumsphase\nim Betrieb]
-    C --> D([Abschlussprüfung\nFachinformatiker])
+    A[Anforderungen] --> B[Funktionale Anforderungen<br/>WAS das System tut]
+    A --> C[Nicht-funktionale Anforderungen NFA<br/>WIE GUT es das tut]
 ```
 
-**Deine Rolle bedeutet:**
+- **Funktionale Anforderung (FA):** *was* das System können muss.
+  → „Nutzer können sich mit E-Mail und Passwort anmelden."
+- **Nicht-funktionale Anforderung (NFA):** *wie gut* / unter welchen Qualitätsbedingungen.
+  → „Die Anmeldeseite lädt in unter 2 Sekunden bei 3G."
 
-- Du bist **Lernende Person** mit eigenverantwortlichem Lernen – besonders in der Online-Unterrichtsphase
-- Du absolvierst später ein **Betriebspraktikum**. Anders als ein regulärer Azubi hast du dort **keinen Ausbildungsvertrag** und **keine Ausbildungsvergütung** – deine Finanzierung läuft weiter über die Agentur für Arbeit bzw. den Bildungsträger
-- Du trägst Verantwortung für deinen **Lernfortschritt**, die **Vorbereitung auf den Praktikumsbetrieb** und die **Abschlussprüfung**
-
-!!! warning "Umschüler-Praktikum ≠ Ausbildungsverhältnis"
-    Wichtige Unterscheidung für dieses Modul:
-
-    - **Als Umschüler** bei einem Bildungsträger machst du ein **unbezahltes Betriebspraktikum**: kein Ausbildungsvertrag mit dem Betrieb, keine Ausbildungsvergütung, keine Sozialversicherung aus einer Beschäftigung.
-    - **Ein regulärer Azubi** hat einen **Ausbildungsvertrag**, bekommt **Ausbildungsvergütung** und ist sozialversicherungspflichtig.
-
-    Die WISO-Inhalte zu **Ausbildungsvertrag, Entgeltabrechnung und Sozialversicherung** lernst du am Beispiel des **regulären Ausbildungsverhältnisses** – das ist Prüfungsstoff und gilt für dein späteres Beschäftigungsverhältnis. Wo es ausdrücklich um deine eigene Umschüler-Situation geht, ist das gesondert gekennzeichnet.
+NFA werden gern vergessen – dabei entscheiden gerade sie über die wahrgenommene Qualität.
 
 ---
 
-## 1.3 Reguläre Ausbildung vs. Umschulung
+## 1.6 Qualitätsziele ableiten
 
-| Merkmal | Reguläre Berufsausbildung | Umschulung Fachinformatiker |
+Aus den NFA leitest du konkrete **Qualitätsziele** ab. Für Benutzerschnittstellen sind vier besonders wichtig:
+
+| Qualitätsziel | Frage | Beispiel für ein **messbares** Ziel |
 |---|---|---|
-| Dauer | In der Regel **3 Jahre** | In der Regel **2 Jahre** |
-| Zielgruppe | Meist Jugendliche nach Schule | Erwachsene mit Berufserfahrung oder abgeschlossener Erstausbildung |
-| Einstieg | Direkt nach Schule oder früh im Lebenslauf | Nach Qualifizierungsvoraussetzungen (z. B. Arbeitsagentur, Bildungsgutschein) |
-| Lernorte | Betrieb und Berufsschule parallel | Zunächst Bildungsträger, später Praktikumsbetrieb |
-| Finanzierung | Ausbildungsvergütung vom Betrieb | Durchgehend über Agentur (ALG/Bürgergeld/Übergangsgeld) + Bildungsgutschein; Betriebspraktikum unbezahlt |
-| Tempo | Gleichmäßiger Jahresrhythmus über 3 Jahre | Verdichteter Stoff, höheres Lerntempo |
+| **Usability** | Ist es leicht & effizient bedienbar? | „90 % neuer Nutzer legen ohne Hilfe in < 3 Min. einen Auftrag an." |
+| **Performance** | Ist es schnell genug? | „Seite ist in < 2 s interaktiv (LCP < 2,5 s)." |
+| **Sicherheit** | Sind Daten & Eingaben geschützt? | „Alle Eingaben serverseitig validiert, kein XSS/SQL-Injection möglich." |
+| **Barrierefreiheit** | Können alle es nutzen? | „Erfüllt WCAG 2.1 Level AA, komplett per Tastatur bedienbar." |
 
-**Gemeinsamkeiten:**
-
-- Gleiche **Abschlussprüfung** nach der Ausbildungsordnung Fachinformatiker (vor der IHK)
-- **Dualer Charakter**: Verbindung von Theorie und betrieblicher Praxis
-- Orientierung an denselben **Ausbildungsinhalten** (Ausbildungsordnung / Rahmenlehrplan)
-
-!!! note "Kein Ausbildungsvertrag im Umschüler-Praktikum"
-    Der **Ausbildungsvertrag** und die **BBiG-Rechte eines Azubis** gehören zum regulären Ausbildungsverhältnis – **nicht** zum unbezahlten Umschüler-Praktikum. Mit dem Praktikumsbetrieb besteht nur ein **Praktikumsvertrag**.
-
-!!! warning "Nicht „weniger Ausbildung""
-    Die Umschulung ist **zeitlich verkürzt**, nicht inhaltlich „abgespeckt". Du musst vergleichbare Kompetenzen in weniger Zeit aufbauen – das erfordert strukturiertes und selbstgesteuertes Lernen.
+!!! warning "Qualitätsziele müssen messbar sein"
+    „Die App soll schnell und benutzerfreundlich sein" ist **kein** Ziel, sondern ein Wunsch. Ein Ziel hat ein **Kriterium** (Zahl, Standard, Testbedingung), an dem man Erfolg oder Misserfolg **prüfen** kann. Diese Kriterien werden später zu deinen **Akzeptanzkriterien** (siehe Kapitel 10).
 
 ---
 
-## 1.4 Der Praktikumsbetrieb
+## 1.7 Vom Ziel zum Akzeptanzkriterium
 
-Der **Praktikumsbetrieb** ist der Ort deiner **betrieblichen Praxisphase** während der Umschulung. Du schließt mit ihm in der Regel einen **Praktikumsvertrag** (kein Ausbildungsvertrag) – das Praktikum ist **unbezahlt**. Trotzdem sollte der Betrieb fachlich und organisatorisch geeignet sein, damit du echte Praxis für Prüfung und Beruf sammelst.
+Ein gutes Akzeptanzkriterium ist nach dem **SMART**-Prinzip formuliert: **S**pezifisch, **M**essbar, **A**ttraktiv/akzeptiert, **R**ealistisch, **T**erminiert.
 
-**Anforderungen an einen geeigneten Praktikumsbetrieb (Auswahl):**
+!!! example "Beispiel"
+    **Anforderung:** „Das Kontaktformular soll gut nutzbar sein."
 
-| Anforderung | Erklärung |
-|---|---|
-| Fachliche Eignung | Betrieb arbeitet real im Bereich deiner Fachrichtung (AE, SI, DPA, DV) |
-| Passende Tätigkeiten | Aufgaben mit Bezug zu den Ausbildungsinhalten, nicht nur „Zuschauen" |
-| Betreuung | Feste Ansprechperson/Mentor, die dich anleitet |
-| Ausstattung | Arbeitsplatz, Zugänge, Technik für sinnvolles Arbeiten |
-| Praktikumsdauer | Ausreichend lang für einen echten Kompetenzaufbau |
-| Absprache mit Bildungsträger | Praktikumsvertrag, Ziele und Nachweise abgestimmt |
+    **Als Qualitätsziel + Akzeptanzkriterium:**
 
-!!! info "Abgrenzung zum Ausbildungsbetrieb"
-    Ein **regulärer Ausbildungsbetrieb** (für Azubis) muss zusätzlich strengere BBiG-Anforderungen erfüllen: **Ausbildungsvertrag**, **Ausbildungsbefähigung** der Kammer, **betrieblicher Ausbildungsplan** und **Ausbildungsvergütung**. Diese lernst du in Kapitel 2 und 3 kennen – sie gelten für das **Ausbildungsverhältnis**, nicht für dein unbezahltes Umschüler-Praktikum.
-
-**Worauf du bei der Betriebswahl achten solltest:**
-
-- **Fachrichtung passend?** Passt der Betrieb zu deiner Zielrichtung (AE, SI, DPA oder DV)?
-- **Ausbildungsstruktur:** Gibt es feste Ausbildungsinhalte, Mentoring, Zeit für Lernen?
-- **Technologie-Stack:** Welche Sprachen, Frameworks, Infrastruktur werden genutzt?
-- **Ausbilder:** Wer ist ausbildungsbefähigt und wie viel Zeit steht für Anleitung zur Verfügung?
-- **Übernahmechancen:** Gibt es Perspektive nach der Prüfung?
-
-!!! info "Suche früh starten"
-    Auch wenn der Praktikumsbetrieb später beginnt: **Bewerbungen, Netzwerken und Kammerberatung** solltest du frühzeitig starten. Ein passender Betrieb ist entscheidend für Prüfungserfolg und Karrierestart.
+    - *Usability:* Bei einem Test mit 5 Personen kann jede das Formular ohne Rückfrage in < 60 s korrekt absenden.
+    - *Barrierefreiheit:* Das Formular ist vollständig per Tastatur bedienbar; jedes Feld hat ein verknüpftes `<label>`.
+    - *Sicherheit:* Alle Felder werden client- **und** serverseitig validiert.
 
 ---
 

@@ -1,17 +1,16 @@
-title: Lernmethoden auswählen
+title: Prinzipienverstöße erkennen
 difficulty: 2
 question: |
-  Ordne die Lernmethode zum besten **Einsatz**:
+  Benenne bei jedem Fall, **welches Prinzip verletzt** wird, und schlage eine Verbesserung vor.
 
-  **Methoden:** Pomodoro, Active Recall, Lerngruppe, Spaced Repetition, Praxisprojekt
-
-  **Situationen:**
-  - BBiG-Paragraphen für Prüfung
-  - PHP-Syntax merken
-  - UML verstehen
-  - WISO-Fallaufgabe üben
-  - Motivation in Online-Kurs
+  1. In 12 Dateien steht derselbe `fetch`-Aufruf mit derselben URL kopiert.
+  2. Die Funktion `verarbeiteAlles()` lädt Daten, validiert, rendert und verschickt E-Mails.
+  3. Das Frontend baut SQL-Strings zusammen und schickt sie ans Backend.
+  4. Für eine simple Anzeige wird ein großes Framework mit 200 Abhängigkeiten eingebunden.
 tip: |
-  Active Recall und Spaced Repetition für Fakten; Lerngruppe für Motivation.
+  Denke an DRY, „eine Aufgabe pro Baustein", Entkopplung über Schnittstellen und KISS.
 solution: |
-  BBiG – Spaced Repetition/Active Recall; PHP – Active Recall; UML – Lerngruppe/Erklären; Fallaufgabe – Praxisprojekt/Pomodoro; Motivation – Lerngruppe.
+  1. **Modularität/DRY** verletzt → Datenzugriff in **ein** Modul (`terminApi.js`) kapseln.
+  2. **Modularität/Single Responsibility** verletzt → in kleine Funktionen aufteilen (laden, validieren, rendern, mailen).
+  3. **Entkopplung/Abstraktion & Sicherheit** verletzt → Frontend spricht nur eine API an; SQL bleibt (mit Prepared Statements) im Backend.
+  4. **Einfachheit (KISS)** verletzt → schlanke Lösung ohne unnötige Abhängigkeiten wählen.

@@ -1,14 +1,22 @@
-title: Ordnung, Plan und Rahmenlehrplan
+title: UI oder UX? Und welches Muster?
 difficulty: 1
 question: |
-  Erkläre in je **2–3 Sätzen** den Unterschied zwischen:
+  **Teil A:** Ist die Aussage eher **UI** oder **UX**?
 
-  1. Ausbildungsordnung
-  2. Betrieblicher Ausbildungsplan (BAP)
-  3. Rahmenlehrplan
+  1. Der Button hat eine blaue Farbe und abgerundete Ecken.
+  2. Nach dem Absenden weiß der Nutzer sofort, dass die Buchung geklappt hat.
+  3. Die Überschrift nutzt eine gut lesbare Schriftart.
+  4. Der Nutzer erreicht sein Ziel in nur zwei Klicks.
+
+  **Teil B:** Welches Navigationsmuster passt?
+
+  5. Eine Nachrichten-Website mit sehr vielen Kategorien und Unterseiten.
+  6. Ein Einstellungsdialog mit „Allgemein", „Konto", „Benachrichtigungen".
 tip: |
-  Wer erstellt was, und für welchen Lernort gilt es?
+  UI = Aussehen, UX = Erlebnis/Ablauf. Für tiefe Strukturen hilft Orientierung, für gleichrangige Ansichten ein Wechselmuster.
 solution: |
-  Ausbildungsordnung: vom Staat/BIBB, definiert Mindestinhalte und Prüfung für alle Betriebe.
-  BAP: vom Betrieb, legt konkret fest wann/wer was im Betrieb vermittelt.
-  Rahmenlehrplan: für Berufsschule/Bildungsträger, Unterrichtsinhalte.
+  **Teil A:** 1 = UI, 2 = UX, 3 = UI, 4 = UX
+
+  **Teil B:**
+  5. Globale Navigation + Suche (ggf. Breadcrumbs), da sehr viele/tiefe Inhalte.
+  6. Tabs/Reiter, da gleichrangige Ansichten gewechselt werden.

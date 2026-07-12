@@ -1,14 +1,24 @@
-title: Rechte und Pflichten
+title: Verantwortlichkeiten abgrenzen
 difficulty: 2
 question: |
-  Erstelle zwei Tabellen:
+  Für eine Web-Anwendung mit **Frontend** und **Backend** sollst du festlegen, **wer** jeweils verantwortlich ist. Erstelle eine Tabelle mit den Spalten *Aufgabe*, *Frontend*, *Backend* und markiere die Zuständigkeit.
 
-  **Tabelle 1:** Mindestens 5 **Rechte** der Auszubildenden Person
-  **Tabelle 2:** Mindestens 5 **Pflichten** der Auszubildenden Person
+  Aufgaben:
 
-  Kennzeichne mit einem Stern (*) das Recht bzw. die Pflicht, die für die **Abschlussprüfung** besonders wichtig ist.
+  1. Eingabefeld rot färben, wenn E-Mail ungültig aussieht
+  2. Prüfen, ob die E-Mail wirklich gültig ist und gespeichert werden darf
+  3. Passwort in der Datenbank speichern
+  4. Ladeanzeige während des Speicherns zeigen
+  5. Prüfen, ob der Nutzer die Berechtigung für die Aktion hat
 tip: |
-  Berichtsheft und Berufsschulpflicht sind prüfungsrelevant.
+  Denke an den Merksatz: Client-Prüfungen sind Komfort, die verbindliche Prüfung passiert im Backend.
 solution: |
-  Rechte: Ausbildung, Vergütung, Berufsschule, Urlaub, Zeugnis, JAV-Mitbestimmung.
-  Pflichten: Lernpflicht, Anweisungen befolgen, Sorgfalt, Schweigepflicht, Berufsschule, Berichtsheft (*).
+  | Aufgabe | Frontend | Backend |
+  |---|---|---|
+  | 1. Feld rot färben (Sofort-Feedback) | ✅ | – |
+  | 2. Verbindliche E-Mail-Validierung | (unterstützend) | ✅ |
+  | 3. Passwort speichern | – | ✅ |
+  | 4. Ladeanzeige | ✅ | – |
+  | 5. Berechtigung prüfen | (Anzeige) | ✅ |
+
+  Kernaussage: Darstellung und Sofort-Feedback = Frontend; verbindliche Validierung, Persistenz und Rechteprüfung = Backend.

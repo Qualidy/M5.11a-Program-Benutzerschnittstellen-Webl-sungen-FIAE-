@@ -1,10 +1,20 @@
-title: Brutto und Netto
+title: REST-Methoden & CRUD zuordnen
 difficulty: 1
 question: |
-  Erkläre den Weg vom **Bruttoentgelt** zum **Nettoentgelt** in **5 Schritten** (Stichpunkte).
+  Ordne jeder Aufgabe die passende **HTTP-Methode** und die **CRUD-Operation** zu.
 
-  Welche **Abzüge** sind typisch?
+  1. Liste aller freien Termine abrufen
+  2. Einen neuen Termin anlegen
+  3. Einen bestehenden Termin absagen (löschen)
+  4. Die Uhrzeit eines Termins ändern
+
+  Gib zusätzlich einen sinnvollen Endpunkt (URL) an.
 tip: |
-  Sozialversicherung und Steuern vom Brutto.
+  GET = lesen, POST = anlegen, PUT/PATCH = ändern, DELETE = löschen.
 solution: |
-  Brutto → KV/PV/RV/AV AN → Lohnsteuer → Solidaritätszuschlag → optional Kirchensteuer → Netto. Abzüge: SV-Beiträge, Lohnsteuer, Soli, KiSt.
+  | Aufgabe | HTTP-Methode | CRUD | Endpunkt |
+  |---|---|---|---|
+  | 1 | GET | Read | `GET /api/termine` |
+  | 2 | POST | Create | `POST /api/termine` |
+  | 3 | DELETE | Delete | `DELETE /api/termine/42` |
+  | 4 | PATCH (oder PUT) | Update | `PATCH /api/termine/42` |

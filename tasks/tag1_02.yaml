@@ -1,26 +1,32 @@
-title: Ausbildung vs. Umschulung
+title: Eine Persona erstellen
 difficulty: 2
 question: |
-  Vergleiche reguläre Berufsausbildung (3 Jahre) und Umschulung zum Fachinformatiker (2 Jahre).
+  **Szenario:** Für eine Stadtbücherei soll eine Web-App entstehen, mit der Besucher Medien suchen, ausleihen verlängern und Öffnungszeiten sehen können.
 
-  Erstelle eine Tabelle mit mindestens **5 Merkmalen** (z. B. Dauer, Zielgruppe, Lernorte, Finanzierung, Tempo).
+  Erstelle **eine Persona** für eine Hauptzielgruppe mit folgenden Angaben:
 
-  Ergänze **2 Gemeinsamkeiten** in Stichpunkten.
+  - Name, Alter, Rolle
+  - Ziele (2–3)
+  - IT-Affinität / Vorwissen
+  - Nutzungskontext (Endgerät, Umgebung)
+  - typische Frustpunkte
 
-  **Zusatzfrage:** Nenne die **vier Fachrichtungen** des Fachinformatikers (laut FIAusbV) mit Kurzbezeichnung.
+  Formuliere anschließend **zwei User Stories** im Format „Als … möchte ich … um …".
 tip: |
-  Nutze die Unterschiede in Einstieg, Lernort-Reihenfolge und Lerntempo. Vier Fachrichtungen seit 2020: AE, SI, DPA, DV.
+  Die Persona muss realistisch, aber nicht real sein. Denke daran: Eine Bücherei hat sehr unterschiedliche Nutzer – wähle bewusst eine Gruppe.
 solution: |
-  Beispiel:
+  Beispielhafte Musterlösung:
 
-  | Merkmal | Reguläre Ausbildung | Umschulung |
-  |---------|---------------------|------------|
-  | Dauer | 3 Jahre | 2 Jahre |
-  | Zielgruppe | Jugendliche nach Schule | Erwachsene mit Vorerfahrung |
-  | Lernorte | Betrieb + Berufsschule parallel | Zuerst Bildungsträger, dann Betrieb |
-  | Finanzierung | Ausbildungsvergütung | ALG/Übergangsgeld, Bildungsgutschein |
-  | Tempo | Gleichmäßig über 3 Jahre | Verdichtet, höheres Lerntempo |
+  **Persona – „Ahmet, 68, Rentner"**
 
-  Gemeinsamkeiten: gleiche Abschlussprüfung nach Ausbildungsordnung; dualer Charakter mit betrieblicher Phase; Ausbildungsvertrag im Betrieb; BBiG als Rechtsgrundlage.
+  - Ziele: schnell prüfen, ob ein Buch verfügbar ist; Leihfrist verlängern, ohne in die Bücherei zu fahren
+  - IT-Affinität: gering, nutzt Smartphone hauptsächlich für Nachrichten
+  - Kontext: zu Hause, Smartphone, große Schrift aktiviert
+  - Frust: kleine Buttons, verschachtelte Menüs, Fachbegriffe
 
-  Vier Fachrichtungen: Anwendungsentwicklung (AE), Systemintegration (SI), Daten- und Prozessanalyse (DPA), Digitale Vernetzung (DV).
+  **User Stories:**
+
+  - Als Bücherei-Nutzer möchte ich mit einem Suchfeld ein Buch finden, um zu sehen, ob es verfügbar ist.
+  - Als Bücherei-Nutzer möchte ich meine Leihfrist mit einem Klick verlängern, um keine Mahngebühr zu zahlen.
+
+  Bewertung: Persona plausibel, Kontext benennt Endgerät + Umgebung, User Stories enthalten Rolle, Ziel und Nutzen.

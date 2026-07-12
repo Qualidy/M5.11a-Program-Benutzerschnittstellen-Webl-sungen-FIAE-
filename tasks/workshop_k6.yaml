@@ -1,20 +1,30 @@
-title: Mitbestimmung erkunden
+title: Prototyp interaktiv machen
 difficulty: 4
 question: |
-  **Szenario:** Du bist im 3. Monat deines Praktikums in einem IT-Dienstleister (120 MA). Du kennst weder Betriebsrat noch JAV.
+  **Fortsetzung des Projekts** (Terminbuchung Arztpraxis).
+
+  Euer statisches Frontend (K5) bekommt jetzt **Interaktivität** – noch mit **Mock-Daten** (ein JS-Array), das echte Backend folgt in K7/K8.
 
   ---
 
-  **Aufgabe:**
+  **Aufgabe (Lerngruppe):**
 
-  1. Erstelle einen **Erkundungsplan** für die ersten 2 Wochen: Wo informieren, wen ansprechen?
+  1. **Daten anzeigen:** Rendert freie Termine aus einem JS-Array dynamisch ins DOM (nicht fest im HTML).
+  2. **Alle vier Zustände:** Baut sichtbare Zustände ein – **Laden** (simuliert mit `setTimeout`), **Erfolg**, **Fehler** (bewusst simulierbar), **Leer** (keine Termine).
+  3. **Interaktion:** Ermöglicht Auswählen/Buchen eines Termins mit klarer Rückmeldung (z. B. „Termin am … reserviert").
+  4. **Fehlerpfad:** Baut einen „Erneut versuchen"-Knopf für den Fehlerzustand.
+  5. **Sauber trennen:** JS in eigener Datei, keine `onclick`-Attribute, kleine Funktionen mit klarer Aufgabe.
 
-  2. Liste **5 Betriebsvereinbarungen**, die für IT-Azubis relevant sein können.
-
-  3. Schreibe **3 Sätze** für die JAV-Sprechstunde (ein Anliegen).
-
-  4. Skizziere ein **Infoblatt** „Mitbestimmung für Azubis" (Stichpunkte, max. 10).
-
-  **Deliverables:** Plan + Infoblatt-Stichpunkte
+  **Deliverables:** interaktiver Prototyp mit allen Zuständen, kurze Demo (Klick durch alle Zustände). Committet den Stand.
+tip: |
+  Simuliert den „Fehler" bewusst, um den Fehlerzustand zeigen zu können (z. B. Zufalls- oder Testschalter). Achtet auf verständliche Fehlermeldungen und darauf, dass alles per Tastatur bedienbar bleibt.
 solution: |
-  Plan: Intranet, BR-Liste, Ausbilder fragen; Vereinbarungen: Arbeitszeit, Homeoffice, IT-Nutzung, Urlaub, Weiterbildung; Anliegen konkret und sachlich.
+  Gutes Ergebnis erfüllt:
+
+  - Termine werden dynamisch aus Daten gerendert (nicht statisch im HTML)
+  - Alle vier Zustände (Laden/Erfolg/Fehler/Leer) sind vorführbar
+  - Buchen gibt klares, freundliches Feedback
+  - Fehlerzustand bietet eine Handlungsoption („Erneut versuchen")
+  - JS ist ausgelagert, modular, ohne Inline-Handler; `textContent` statt unsauberem `innerHTML`
+
+  Abgrenzung zu den Kurzübungen: Hier werden **mehrere Bausteine** (Rendern, Events, Zustände, Fehlerpfad) zu einem funktionierenden Prototyp verbunden – nicht ein Einzeleffekt.

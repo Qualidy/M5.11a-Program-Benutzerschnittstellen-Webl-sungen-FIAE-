@@ -1,8 +1,22 @@
-title: Die fünf Sozialversicherungen
+title: Semantisches HTML statt Div-Suppe
 difficulty: 1
 question: |
-  Nenne die **fünf Sozialversicherungen** in Deutschland und je **eine Leistung**, die sie abdeckt.
+  Ersetze in folgendem Ausschnitt die generischen `<div>` durch passende **semantische** HTML5-Elemente. Nenne für jede Zeile das richtige Element.
+
+  ```html
+  <div class="header">Logo + Titel</div>
+  <div class="nav">Navigation</div>
+  <div class="main">Hauptinhalt</div>
+  <div class="footer">Impressum, Kontakt</div>
+  ```
 tip: |
-  KV, PV, RV, AV, UV – wer zahlt Unfallversicherung allein?
+  Es gibt für Kopf, Navigation, Hauptinhalt und Fuß jeweils ein eigenes HTML5-Element.
 solution: |
-  KV – Krankenbehandlung; PV – Pflege; RV – Rente; AV – Arbeitslosengeld; UV – Arbeitsunfall (nur AG-Beitrag).
+  ```html
+  <header>Logo + Titel</header>
+  <nav>Navigation</nav>
+  <main>Hauptinhalt</main>
+  <footer>Impressum, Kontakt</footer>
+  ```
+
+  `header` → Kopf, `nav` → Navigation, `main` → Hauptinhalt (einmal pro Seite), `footer` → Fuß.

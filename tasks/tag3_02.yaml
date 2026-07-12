@@ -1,10 +1,30 @@
-title: BAP-Inhalte
+title: Informationsarchitektur strukturieren
 difficulty: 2
 question: |
-  Welche **6 typischen Bestandteile** hat ein betrieblicher Ausbildungsplan?
+  Ein Online-Kochbuch hat folgende Inhalte (unsortiert):
 
-  Ergänze für jeden Bestandteil ein **Beispiel** für Fachinformatiker SI.
+  Impressum, Rezept suchen, Vegetarische Rezepte, Mein Profil, Einkaufsliste, Datenschutz, Rezept des Tages, Meine Favoriten, Vegane Rezepte, Kontakt, Nach Kategorie stöbern.
+
+  **Aufgabe:** Gruppiere die Inhalte sinnvoll und erstelle eine **Sitemap** (Baumstruktur) mit maximal 4 Hauptbereichen. Benenne die Hauptbereiche in verständlicher Nutzersprache.
 tip: |
-  Ziele, Zeitplan, Orte, Methoden, Verantwortliche, Abstimmung mit Ordnung.
+  Bilde Gruppen wie „Rezepte entdecken", „Mein Bereich" und rechtliche/organisatorische Seiten (Footer). Nicht jeder Punkt muss in die Hauptnavigation.
 solution: |
-  Beispiele: Ausbildungsziele (Netzwerk administrieren); Zeitliche Gliederung (Jahr 1 Support, Jahr 2 Server); Lernorte (Rechenzentrum); Methoden (Anleitung, Tickets); Verantwortliche (Ausbilder IT); Abstimmung mit Ordnung (Qualifikationsbausteine SI).
+  Beispiellösung:
+
+  ```mermaid
+  flowchart TD
+      A[Startseite] --> B[Rezepte]
+      A --> C[Mein Bereich]
+      A --> D[Über uns]
+      B --> B1[Rezept suchen]
+      B --> B2[Nach Kategorie stöbern]
+      B --> B3[Vegetarisch]
+      B --> B4[Vegan]
+      B --> B5[Rezept des Tages]
+      C --> C1[Mein Profil]
+      C --> C2[Meine Favoriten]
+      C --> C3[Einkaufsliste]
+      D --> D1[Kontakt]
+  ```
+
+  Impressum und Datenschutz gehören typischerweise in den **Footer**, nicht in die Hauptnavigation. Bewertung: sinnvolle Gruppierung, verständliche Benennung, flache Hierarchie.

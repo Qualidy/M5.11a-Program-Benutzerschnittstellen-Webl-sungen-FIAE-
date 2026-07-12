@@ -1,22 +1,30 @@
-title: Lernsystem aufbauen
+title: Architektur & Entscheidungen eures Projekts dokumentieren
 difficulty: 4
 question: |
-  **Szenario:** Vollzeit-Online-Umschulung, 8 Monate bis Praktikum. Du neigst zu Prokrastination.
+  **Fortsetzung des Projekts** (Terminbuchung Arztpraxis).
+
+  Euer Projekt funktioniert – jetzt macht ihr seine **Struktur und die Entscheidungen dahinter** nachvollziehbar und verbessert die Architektur.
 
   ---
 
-  **Aufgabe:**
+  **Aufgabe (Lerngruppe):**
 
-  1. Erstelle einen **Wochenplan** (Vorlage): Lernzeiten WISO, Fachinformatik, Bewerbung Betrieb.
+  1. **Architekturdiagramm:** Zeichnet die aktuelle Architektur eures Projekts (Komponenten/Module, Schichten, Datenfluss).
+  2. **Prinzipien-Check:** Bewertet euer Projekt entlang der sechs Prinzipien (Modularität, Entkopplung, Abstraktion, Einfachheit, Vollständigkeit, Parallelität) – wo steht ihr gut, wo nicht?
+  3. **Refactoring:** Wählt **eine** Schwachstelle aus dem Check und verbessert sie (z. B. Datenzugriff in ein Modul kapseln, doppelten Code entfernen). Zeigt Vorher/Nachher.
+  4. **ADRs:** Schreibt **mindestens 2 ADRs** zu echten Entscheidungen eures Projekts (z. B. API-Format, Validierungsansatz, Ordnerstruktur).
+  5. **Ablage:** Legt die Doku ins Repo (z. B. `docs/adr/`).
 
-  2. Definiere **3 Lernmethoden** mit konkreter Anwendung pro Modul.
-
-  3. Liste **digitale Tools** mit Workflow (z. B. Notizen → GitHub → Berichtsheft).
-
-  4. **Selbstreflexion:** 5 Fragen am Ende jeder Woche.
-
-  5. Nenne **2 Risiken** ohne Struktur und **Gegenmaßnahmen**.
-
-  **Deliverables:** Wochenplan-Vorlage + Reflexionsfragen
+  **Deliverables:** Architekturdiagramm, Prinzipien-Check, ein dokumentiertes Refactoring (Vorher/Nachher), ≥ 2 ADRs.
+tip: |
+  Wählt fürs Refactoring etwas Kleines, aber Wirksames. Bei den ADRs zählt das „Warum" und die Abwägung der Alternativen, nicht die Länge.
 solution: |
-  Plan realistisch mit Pausen; Methoden passend; Workflow dokumentiert; Risiken z. B. Ablenkung, Stoffüberlastung mit Gegenmaßnahmen.
+  Gutes Ergebnis erfüllt:
+
+  - Architekturdiagramm bildet die reale Struktur ab (Module, Schichten, Datenfluss)
+  - Prinzipien-Check ist ehrlich und benennt konkrete Stärken/Schwächen
+  - Ein Refactoring ist umgesetzt und mit Vorher/Nachher belegt, einem Prinzip zugeordnet
+  - Mind. 2 ADRs mit Kontext, Entscheidung, Alternativen und Konsequenzen
+  - Doku liegt auffindbar im Repo
+
+  Abgrenzung zu den Kurzübungen: Hier wird die **gesamte Architektur des eigenen Projekts** analysiert, verbessert und dokumentiert – nicht ein einzelnes ADR zu einem vorgegebenen Fall.

@@ -1,10 +1,18 @@
-title: Pflichtinhalte Ausbildungsvertrag
+title: Schnittstellenarten zuordnen
 difficulty: 1
 question: |
-  Nenne **8 Pflichtinhalte** eines Ausbildungsvertrags nach BBiG (§ 11).
+  Ordne jede Situation der passenden Schnittstellenart zu: **Mensch-Maschine**, **Software (API)**, **Daten** oder **Hardware**.
 
-  Ordne sie in einer nummerierten Liste.
+  1. Ein Nutzer klickt im Browser auf „Termin buchen".
+  2. Das Frontend ruft `GET /api/termine` auf und erhält JSON zurück.
+  3. Die App exportiert die Terminliste als CSV-Datei.
+  4. Der Nutzer scannt einen QR-Code mit der Handykamera.
+  5. Das Backend liest Termine mit einer SQL-Abfrage aus der Datenbank.
 tip: |
-  Denke an: Wer, wann, wie lange, was, wo, wie viel Geld, Kündigung, Tarif/BAP-Hinweise.
+  Frage: Interagiert hier ein Mensch, zwei Programme, ein Datenformat/Speicher oder ein physisches Gerät?
 solution: |
-  Beispiele: Namen/Anschriften; Beginn und Dauer; Art der Ausbildung (Fachinformatiker mit Fachrichtung AE, SI, DPA oder DV); Ausbildungsstätte; Ausbildungsvergütung; Kündigungsfristen; Hinweis Tarif/Betriebsvereinbarung; Hinweis auf betrieblichen Ausbildungsplan.
+  1. Mensch-Maschine-Schnittstelle (GUI)
+  2. Software-Schnittstelle (API)
+  3. Datenschnittstelle (Export-Format CSV)
+  4. Hardware-Schnittstelle (Kamera)
+  5. Datenschnittstelle (Datenbankzugriff über SQL)

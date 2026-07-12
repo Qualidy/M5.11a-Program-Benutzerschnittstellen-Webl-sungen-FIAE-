@@ -1,4 +1,4 @@
-# Kapitel 6 – Mitbestimmungsrecht
+# Kapitel 6 – JavaScript & Interaktivität
 
 <div class="kurs-progress">
   <div class="step done"></div>
@@ -16,103 +16,147 @@
 <div class="lernziele" markdown>
 <h3>Was du in diesem Kapitel lernst</h3>
 
-- Was Mitbestimmungsrecht bedeutet und welche Gesetze es regeln
-- Welche Rolle Betriebsrat und Jugend- und Auszubildendenvertretung (JAV) haben
-- Wie du im Praktikum deine Beteiligungs- und Mitbestimmungsmöglichkeiten erkundest
+- Welche Rolle **JavaScript** im Browser spielt und wie du es einbindest
+- Wie du das **DOM** ausliest und veränderst
+- Wie du auf **Events** (Klick, Eingabe, Absenden) reagierst
+- Wie du **Zustands- und Fehleranzeigen** umsetzt (Laden, Erfolg, Fehler, Leer)
 </div>
 
 ---
 
 ## So gehst du vor
 
-1. Lies die Kapitelinhalte und unterscheide Beteiligungs- und Mitbestimmungsrechte.
-2. Bearbeite die **Kurzübungen** der Reihe nach – von Grundlagen bis Experte.
-3. Arbeite die **Workshop-Aufgabe** durch. Sie vertieft das Gelernte an einem zusammenhängenden Szenario.
+1. Lies die Inhalte und probiere die Snippets in den Browser-DevTools (Konsole) aus.
+2. Bearbeite die **Kurzübungen** der Reihe nach.
+3. Arbeite den **Workshop** durch – dort haucht ihr eurem Prototyp Leben ein.
 
 ---
 
-## 6.1 Grundlagen des Mitbestimmungsrechts
+## 6.1 Wozu JavaScript?
 
-**Mitbestimmung** bedeutet: Arbeitnehmer haben über den Betriebsrat **Mitwirkungs- oder Mitbestimmungsrechte** bei bestimmten betrieblichen Entscheidungen. Ziel ist die **Ausgewogenheit** zwischen Arbeitgeberinteressen und Arbeitnehmerinteressen.
+HTML liefert Struktur, CSS das Aussehen – **JavaScript (JS)** macht die Seite **interaktiv**: auf Klicks reagieren, Inhalte nachladen, Eingaben prüfen, Elemente ein-/ausblenden.
 
-**Zentrale Gesetze:**
-
-| Gesetz | Inhalt |
-|---|---|
-| Betriebsverfassungsgesetz (BetrVG) | Betriebsrat, Mitbestimmung, Beteiligung |
-| Arbeitnehmerüberlassungsgesetz | Zeitarbeit |
-| Montan-Mitbestimmungsgesetz | Besonders in Bergbau und Stahl |
-
----
-
-## 6.2 Betriebsrat – Aufgaben und Rechte
-
-Der **Betriebsrat** wird von den **Arbeitnehmern** des Betriebs gewählt. Er vertritt ihre Interessen gegenüber dem Arbeitgeber.
-
-**Aufgaben (Auswahl):**
-
-- Überwachung von Gesetzen, Tarifverträgen und Betriebsvereinbarungen
-- Beteiligung bei Kündigungen, Versetzungen, Einstellungen
-- Mitbestimmung bei sozialen Angelegenheiten (Arbeitszeit, Urlaub, Verhaltensregeln)
-- Förderung der Berufsausbildung im Betrieb
-
-**Arten der Beteiligung:**
-
-| Art | Bedeutung | Beispiel |
-|---|---|---|
-| Informationsrecht | Arbeitgeber muss informieren | Wirtschaftliche Lage |
-| Beratungsrecht | Betriebsrat wird angehört | Personalplanung |
-| Mitbestimmungsrecht | Zustimmung erforderlich | Arbeitszeitregelungen in Betriebsvereinbarung |
-| Mitwirkungsrecht | Betriebsrat kann Vorschläge machen | Ausbildungsförderung |
-
-```mermaid
-flowchart LR
-    AG([Arbeitgeber]) <-->|Abstimmung| BR([Betriebsrat])
-    BR <-->|Vertretung| AN([Arbeitnehmer])
-    JAV([JAV]) --> BR
+```html
+<!-- Am Ende des body, damit das HTML zuerst geladen ist -->
+<script src="app.js" defer></script>
 ```
 
+!!! tip "`defer` nutzen"
+    Mit `defer` wird das Skript geladen, ohne das Rendern zu blockieren, und erst nach dem Aufbau des HTML ausgeführt. Gut für Performance (Kapitel 1) und weniger Fehler beim DOM-Zugriff.
+
 ---
 
-## 6.3 Jugend- und Auszubildendenvertretung (JAV)
+## 6.2 Sprach-Grundlagen (Kurzüberblick)
 
-In Betrieben mit einem Betriebsrat und **mindestens 5 jugendlichen oder auszubildenden Beschäftigten** (unter 18 Jahren bzw. Azubis unter 25) kann eine **Jugend- und Auszubildendenvertretung (JAV)** gewählt werden (§ 60 BetrVG).
+```js
+const name = "Ada";      // konstant
+let zaehler = 0;          // veränderbar
+function begruesse(wer) {
+  return `Hallo ${wer}!`;
+}
+console.log(begruesse(name));
+```
 
-| Thema | Rolle der JAV |
+- `const` bevorzugen, `let` nur wenn Neuzuweisung nötig, **kein** `var`.
+- Vergleiche mit `===` (strikt), nicht `==`.
+- Bedingungen `if/else`, Schleifen `for`/`for...of`, Arrays & Objekte.
+
+---
+
+## 6.3 Das DOM auslesen & verändern
+
+Das **DOM** (Document Object Model) ist die Baumdarstellung der Seite, die JS ansprechen kann.
+
+```js
+// Elemente finden
+const btn = document.querySelector("#buchen");
+const liste = document.querySelector(".termine");
+
+// Inhalt/Attribute ändern
+btn.textContent = "Wird gebucht …";
+btn.disabled = true;
+
+// Klassen umschalten
+liste.classList.add("is-loading");
+liste.classList.toggle("open");
+
+// Element erstellen und einfügen
+const li = document.createElement("li");
+li.textContent = "09:00 Uhr";
+liste.appendChild(li);
+```
+
+!!! danger "Sicherheit: `textContent` vs. `innerHTML`"
+    Nutze `textContent`, wenn du Text einfügst. `innerHTML` mit Nutzerdaten kann **XSS**-Lücken öffnen (siehe Kapitel 8). Bei `innerHTML` immer escapen!
+
+---
+
+## 6.4 Events & Event-Handling
+
+Auf Ereignisse reagierst du mit `addEventListener`.
+
+```js
+const form = document.querySelector("#terminForm");
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();      // Standard-Neuladen verhindern
+  const zeit = form.zeit.value;
+  console.log("Gebucht:", zeit);
+});
+
+document.querySelector("#suche").addEventListener("input", (e) => {
+  filtern(e.target.value);     // reagiert bei jeder Eingabe
+});
+```
+
+Häufige Events: `click`, `submit`, `input`, `change`, `keydown`.
+
+!!! info "Barrierefreiheit"
+    Reagiere auf **Tastatur-Events** mit, nicht nur auf `click`. Wenn du echte `<button>`/`<a>` nutzt (Kapitel 4/5), bekommst du Enter/Space automatisch.
+
+---
+
+## 6.5 Zustände & Fehleranzeigen
+
+Eine gute UI zeigt dem Nutzer **immer**, in welchem Zustand sie ist. Typische UI-Zustände:
+
+```mermaid
+stateDiagram-v2
+    [*] --> Leer
+    Leer --> Laden: Daten anfordern
+    Laden --> Erfolg: Daten da
+    Laden --> Fehler: Fehler
+    Fehler --> Laden: Erneut versuchen
+```
+
+| Zustand | Was der Nutzer sieht |
 |---|---|
-| Interessenvertretung | Anliegen junger und auszubildender Beschäftigter |
-| Ausbildungsqualität | Einfluss auf betriebliche Ausbildung |
-| Ansprechpartner | Für Azubis bei Problemen mit Ausbildung oder Betrieb |
-| Betriebsrat | JAV arbeitet mit Betriebsrat zusammen |
+| **Leer (empty)** | „Noch keine Termine – jetzt suchen" |
+| **Laden (loading)** | Spinner / „Wird geladen …", Button deaktiviert |
+| **Erfolg (success)** | Ergebnis + Bestätigung |
+| **Fehler (error)** | verständliche Meldung + „Erneut versuchen" |
 
-!!! tip "JAV nutzen"
-    Im Praktikum: **JAV kennenlernen**, an Sprechstunden gehen, bei Ausbildungsfragen nachfragen. Die JAV ist dein direkter Ansprechpartner für Azubi-Themen.
+```js
+function setzeZustand(zustand, nachricht = "") {
+  const box = document.querySelector("#status");
+  box.className = `status status--${zustand}`;
+  box.textContent = nachricht;
+}
 
----
+setzeZustand("loading", "Freie Termine werden geladen …");
+```
 
-## 6.4 Mitbestimmung im IT-Betrieb
-
-Typische Themen mit Beteiligung des Betriebsrats:
-
-| Thema | Relevanz für IT |
-|---|---|
-| Arbeitszeit | Gleitzeit, On-Call, Schichtbetrieb im Rechenzentrum |
-| Homeoffice | Regelungen, Ausstattung, Erreichbarkeit |
-| Einführung von Software | z. B. Zeiterfassung, Monitoring – Mitbestimmung bei personalbezogenen Systemen |
-| Weiterbildung | Betriebliche Qualifizierungsmaßnahmen |
-| Kündigungsschutz | Bei Kündigung Auszubildender Betriebsrat beteiligt |
+!!! warning "Fehlermeldungen für Menschen"
+    „Error 500" hilft niemandem. Schreibe: „Die Termine konnten gerade nicht geladen werden. Bitte versuche es erneut." – klar, freundlich, mit Handlungsoption.
 
 ---
 
-## 6.5 Erkundung im Praktikum
+## 6.6 Gute Praxis
 
-**Checkliste für dein Praktikum:**
-
-1. Gibt es einen **Betriebsrat**? Wie erreichbar?
-2. Gibt es eine **JAV**? Wer sind die Vertreter?
-3. Welche **Betriebsvereinbarungen** gibt es (Arbeitszeit, Homeoffice, IT-Nutzung)?
-4. Wie werden **Azubis** in betriebliche Entscheidungen einbezogen?
-5. Gibt es regelmäßige **Azubi-Runden** oder Feedback mit Ausbildern?
+- **Trennung:** Logik in `.js`-Dateien, keine `onclick`-Attribute im HTML.
+- **Progressive Enhancement:** Grundfunktion sollte auch ohne JS/mit Fehlern nicht komplett brechen.
+- **Kleine Funktionen** mit klarer Aufgabe (führt zu Kapitel 9: Modularität).
+- **Fehler abfangen:** `try/catch` bei riskanten Operationen, Nutzer informieren.
 
 ---
 

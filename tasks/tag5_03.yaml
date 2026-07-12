@@ -1,12 +1,46 @@
-title: Beiträge berechnen (vereinfacht)
+title: Header mit Flexbox umsetzen
 difficulty: 3
 question: |
-  Brutto Ausbildungsvergütung: 1.200 €. Arbeitnehmeranteile (vereinfacht): KV 8,55 %, PV 1,7 %, RV 9,3 %, AV 1,3 %.
+  Setze folgenden Wireframe als **semantisches, responsives** HTML/CSS um:
 
-  1. Berechne jeden **AN-Beitrag** in Euro.
-  2. Berechne die **Summe der Abzüge**.
-  3. Was bleibt vor Lohnsteuer (vereinfacht ohne Steuer)?
+  ```
+  [ Logo ]                 [ Start ] [ Termine ] [ Anmelden ]
+  ```
+
+  Anforderungen:
+
+  - Kopfbereich als `<header>`, Navigation als `<nav>`
+  - Logo links, Navigationslinks rechts (Flexbox, `space-between`)
+  - Auf schmalen Screens (< 600px) sollen Logo und Navigation **untereinander** stehen
+  - Der Fokus der Links muss sichtbar bleiben (kein `outline: none`)
 tip: |
-  Prozent von 1.200 € berechnen und addieren.
+  `display: flex; justify-content: space-between;` verteilt die beiden Bereiche. Mit einer Media Query kannst du `flex-direction: column;` für kleine Screens setzen.
 solution: |
-  KV 102,60 €; PV 20,40 €; RV 111,60 €; AV 15,60 €; Summe 250,20 €; Rest 949,80 € vor Steuer (1.200,00 € − 250,20 €).
+  ```html
+  <header class="site-header">
+    <a href="/" class="logo"><img src="logo.png" alt="Praxis Musterstadt – Startseite"></a>
+    <nav aria-label="Hauptnavigation">
+      <a href="/start">Start</a>
+      <a href="/termine">Termine</a>
+      <a href="/login">Anmelden</a>
+    </nav>
+  </header>
+  ```
+
+  ```css
+  .site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+  }
+  nav a { margin-left: 1rem; }
+  nav a:focus-visible { outline: 2px solid #0066cc; outline-offset: 2px; }
+
+  @media (max-width: 599px) {
+    .site-header { flex-direction: column; align-items: flex-start; }
+  }
+  ```
+
+  Bewertung: semantische Elemente, Flexbox-Verteilung korrekt, responsives Umbrechen, sichtbarer Fokus.

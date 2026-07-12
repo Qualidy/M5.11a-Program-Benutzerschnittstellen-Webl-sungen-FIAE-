@@ -1,4 +1,12 @@
-# Anleitungen 
+# Anleitungen
+
+## Wiki-Link für Teilnehmende
+
+Das veröffentlichte Wiki erreichen die Teilnehmenden unter:
+
+<https://qualidy.github.io/M5.11a-Program-Benutzerschnittstellen-Webl-sungen-FIAE-/>
+
+Diesen Link kannst du an die Teilnehmenden weitergeben. Er zeigt immer den aktuellen Stand des `main`-Branches.
 
 ## Webseite lokal ausführen
 

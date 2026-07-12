@@ -1,4 +1,4 @@
-# Kapitel 8 – Entgeltabrechnung
+# Kapitel 8 – Datenanbindung & APIs
 
 <div class="kurs-progress">
   <div class="step done"></div>
@@ -16,114 +16,155 @@
 <div class="lernziele" markdown>
 <h3>Was du in diesem Kapitel lernst</h3>
 
-- Wie eine Entgeltabrechnung aufgebaut ist und welche Positionen sie enthält
-- Was Brutto und Netto bedeuten und welche Abzüge typisch sind
-- Welche rechtlichen und wirtschaftlichen Zusammenhänge ein Beschäftigungsverhältnis hat – in Unterrichts- und Praktikumsphase
+- Wie eine Weblösung in **Schichten** (Frontend, Backend, Datenbank) aufgebaut ist
+- Wie du Daten aus einem **SQL-Backend** liest und schreibst
+- Wie du Datenzugriffe über eine **API-Schnittstelle** kapselst (REST, JSON, `fetch`)
+- Wie du dich vor **SQL-Injection** und **XSS** schützt: **Eingabevalidierung** & **Ausgabe-Escaping**
 </div>
 
 ---
 
 ## So gehst du vor
 
-1. Lies die Kapitelinhalte und studiere das Beispiel einer Abrechnung.
-2. Bearbeite die **Kurzübungen** der Reihe nach – von Grundlagen bis Experte.
-3. Arbeite die **Workshop-Aufgabe** durch. Sie vertieft das Gelernte an einem zusammenhängenden Szenario.
+1. Lies die Inhalte und verfolge den Weg der Daten vom Browser bis zur Datenbank.
+2. Bearbeite die **Kurzübungen** der Reihe nach.
+3. Arbeite den **Workshop** durch – dort bindet ihr euer Projekt an echte Daten an.
 
 ---
 
-## 8.1 Aufbau der Entgeltabrechnung
-
-Die **Entgeltabrechnung** (Lohn- oder Gehaltsabrechnung) zeigt, wie sich das **Nettoentgelt** aus dem **Bruttoentgelt** ergibt. Arbeitgeber müssen monatlich eine Abrechnung erstellen.
+## 8.1 Schichten einer Weblösung
 
 ```mermaid
-flowchart TD
-    B([Bruttoentgelt]) --> S[Sozialversicherungs-\nbeiträge AN-Anteil]
-    B --> L[Lohnsteuer]
-    B --> SOL[Solidaritätszuschlag]
-    B --> KiSt[Kirchensteuer\noptional]
-    S --> N([Nettoentgelt])
-    L --> N
-    SOL --> N
-    KiSt --> N
+flowchart LR
+    A([Browser / Frontend]) -->|HTTP + JSON| B([Backend / API])
+    B -->|SQL| C[(Datenbank)]
+    C --> B --> A
 ```
 
----
+- **Frontend:** Darstellung & Interaktion (Kapitel 5–7).
+- **Backend/API:** Geschäftslogik, Validierung, Vermittlung zur Datenbank.
+- **Datenbank:** dauerhafte Speicherung (z. B. MySQL, PostgreSQL).
 
-## 8.2 Typische Positionen auf der Abrechnung
-
-| Position | Erklärung |
-|---|---|
-| Bruttoentgelt / Grundvergütung | Ausbildungsvergütung oder Gehalt vor Abzügen |
-| Zuschläge / Zulagen | z. B. Nachtarbeit, Weihnachtsgeld (brutto) |
-| KV, PV, RV, AV | Arbeitnehmeranteil Sozialversicherung |
-| Lohnsteuer | Einkommensteuer-Vorauszahlung |
-| Solidaritätszuschlag | 5,5 % auf Lohnsteuer (mit Freigrenzen) |
-| Kirchensteuer | Falls Kirchensteuerpflicht |
-| Nettoentgelt | Auszahlungsbetrag |
-| Arbeitgeberanteile | Nicht vom Netto abgezogen, aber auf Abrechnung sichtbar |
+Diese Trennung ist ein Beispiel für **Entkopplung** (Kapitel 9): Jede Schicht kann unabhängig getauscht werden.
 
 ---
 
-## 8.3 Ausbildungsvergütung
+## 8.2 SQL-Backend: Daten lesen & schreiben
 
-Seit der Reform des BBiG gibt es eine **gesetzliche Mindestausbildungsvergütung** (staffelt nach Ausbildungsjahr). Tarifverträge können höhere Beträge vorsehen.
+**SQL** ist die Sprache relationaler Datenbanken. Die vier Grundoperationen heißen **CRUD**:
 
-| Ausbildungsjahr | Mindestvergütung (Stand: prüfe aktuelle BBiG-Werte) |
-|---|---|
-| 1. Jahr | Gesetzlicher Mindestbetrag |
-| 2. Jahr | höherer Mindestbetrag |
-| 3. Jahr | höherer Mindestbetrag |
-| 4. Jahr (falls) | höherer Mindestbetrag |
-
-!!! info "Aktuelle Beträge prüfen"
-    Die **Mindestausbildungsvergütung** wird regelmäßig angepasst. Für Prüfungen und deine Planung: aktuelle Werte auf der Website des BMBF oder der IHK nachschlagen.
-
----
-
-## 8.4 Lohnsteuer und Steuerklassen
-
-| Steuerklasse | Typische Situation |
-|---|---|
-| I | Ledig, keine Kinder |
-| II | Alleinerziehend |
-| III / V | Ehepaare (Hauptverdiener / Geringverdiener) |
-| IV | Ehepaare mit ähnlichem Einkommen |
-| VI | Nebenjob, zweiter Job |
-
-**Lohnsteuerabzug** hängt von Steuerklasse, Freibeträgen und Sozialversicherungsbeiträgen ab. Auszubildende mit niedriger Vergütung zahlen oft **wenig oder keine** Lohnsteuer.
-
----
-
-## 8.5 Entgeltabrechnung: Azubi vs. Umschüler
-
-Eine **Entgeltabrechnung** bekommst du nur aus einem **Beschäftigungsverhältnis**. Das trifft auf den **regulären Azubi** zu – nicht auf das unbezahlte Umschüler-Praktikum.
-
-| Konstellation | Einkommen | Abrechnung |
+| CRUD | SQL | Zweck |
 |---|---|---|
-| Regulärer Azubi (Ausbildungsvertrag) | Ausbildungsvergütung | Monatliche Entgeltabrechnung mit SV und Steuer |
-| Umschüler (Unterricht + unbezahltes Praktikum) | ALG I / Bürgergeld / Übergangsgeld – je nach Fall | Keine Lohn-/Entgeltabrechnung; stattdessen Bescheide der Agentur |
+| Create | `INSERT` | anlegen |
+| Read | `SELECT` | lesen |
+| Update | `UPDATE` | ändern |
+| Delete | `DELETE` | löschen |
 
-**Wirtschaftliche Zusammenhänge verstehen:**
+```sql
+SELECT id, arzt, zeitpunkt
+FROM termine
+WHERE frei = 1
+ORDER BY zeitpunkt;
+```
 
-- Brutto ≠ verfügbares Geld
-- Sozialversicherung = Absicherung für Krankheit, Alter, Arbeitslosigkeit
-- Netto reicht für Miete, Versicherung, Lebenshaltung? → **Haushaltsplanung**
+!!! danger "Niemals Nutzereingaben direkt in SQL kleben"
+    Das folgende ist eine **SQL-Injection-Lücke**:
+
+    ```php
+    // GEFÄHRLICH – niemals so!
+    $sql = "SELECT * FROM nutzer WHERE name = '" . $_POST['name'] . "'";
+    ```
+
+    Gibt jemand `' OR '1'='1` ein, verändert er die Abfrage. Lösung: **Prepared Statements** (8.3).
 
 ---
 
-## 8.6 Beispiel (vereinfacht)
+## 8.3 Sichere Datenbankzugriffe: Prepared Statements
 
-| Position | Betrag |
-|---|---|
-| Brutto Ausbildungsvergütung | 1.000,00 € |
-| − KV AN | − 75,00 € |
-| − PV AN | − 18,00 € |
-| − RV AN | − 93,00 € |
-| − AV AN | − 13,00 € |
-| − Lohnsteuer | − 0,00 € |
-| **Netto** | **801,00 €** |
+Bei **Prepared Statements** werden Daten getrennt vom SQL-Befehl übergeben – der Wert kann die Abfrage nicht mehr verändern.
 
-(Werte illustrativ – individuelle Abrechnung kann abweichen.)
+```php
+<?php
+// PDO – sicher durch Platzhalter
+$stmt = $pdo->prepare(
+    "SELECT * FROM nutzer WHERE name = :name"
+);
+$stmt->execute(['name' => $_POST['name']]);
+$nutzer = $stmt->fetchAll();
+```
+
+!!! success "Regel"
+    **Alle** dynamischen Werte gehören als **Parameter/Platzhalter** in die Abfrage – nie per String-Verkettung. Das ist der wirksamste Schutz gegen SQL-Injection.
+
+---
+
+## 8.4 API-Schnittstellen (REST)
+
+Eine **REST-API** stellt Daten über HTTP-Endpunkte bereit. Frontend und Backend tauschen meist **JSON** aus.
+
+| HTTP-Methode | Bedeutung | Beispiel |
+|---|---|---|
+| `GET` | lesen | `GET /api/termine` |
+| `POST` | anlegen | `POST /api/termine` |
+| `PUT`/`PATCH` | ändern | `PATCH /api/termine/42` |
+| `DELETE` | löschen | `DELETE /api/termine/42` |
+
+Beispiel-Antwort (JSON):
+
+```json
+[
+  { "id": 1, "arzt": "Dr. Meyer", "zeitpunkt": "2026-07-13T09:00" },
+  { "id": 2, "arzt": "Dr. Klein", "zeitpunkt": "2026-07-13T10:30" }
+]
+```
+
+**Datenabruf im Frontend mit `fetch`:**
+
+```js
+async function ladeTermine() {
+  try {
+    const res = await fetch("/api/termine");
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const termine = await res.json();
+    zeigeTermine(termine);
+  } catch (fehler) {
+    setzeZustand("error", "Termine konnten nicht geladen werden.");
+  }
+}
+```
+
+!!! info "Datenzugriff kapseln"
+    Lege den Datenzugriff in **eigene Funktionen/Module** (z. B. `terminApi.js` oder eine Repository-Klasse im Backend). So bleibt die Oberfläche frei von SQL/HTTP-Details – gut für Wartung und Tests (Kapitel 9 & 10).
+
+---
+
+## 8.5 Sicherheit: Validierung & Escaping
+
+Zwei Angriffe musst du kennen und aktiv verhindern:
+
+| Angriff | Was passiert | Schutz |
+|---|---|---|
+| **SQL-Injection** | Eingaben verändern die DB-Abfrage | **Prepared Statements** (8.3) |
+| **XSS** (Cross-Site-Scripting) | fremder Code läuft im Browser anderer Nutzer | **Ausgabe-Escaping** |
+
+**Ausgabe-Escaping** heißt: Bevor Nutzerdaten in HTML ausgegeben werden, werden Sonderzeichen entschärft.
+
+```php
+<?php
+// Ausgabe in HTML immer escapen
+echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
+```
+
+```js
+// Im JS: textContent statt innerHTML nutzen
+element.textContent = kommentar; // sicher
+```
+
+!!! danger "Die zwei goldenen Regeln"
+    1. **Eingabe validieren** – erlaube nur, was erlaubt ist (Whitelist statt Blacklist).
+    2. **Ausgabe escapen** – kontextgerecht (HTML, Attribut, URL, SQL-Parameter).
+
+    Zusätzlich: nur **HTTPS**, Passwörter **hashen** (z. B. `password_hash()`), Rechte serverseitig prüfen (Kapitel 2).
 
 ---
 

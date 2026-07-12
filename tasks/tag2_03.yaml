@@ -1,17 +1,23 @@
-title: Vertrag prüfen
+title: Systemkontext-Diagramm lesen und ergänzen
 difficulty: 3
 question: |
-  Du erhältst einen Ausbildungsvertragsentwurf. Folgende Punkte fehlen oder sind unklar:
-  - Keine Angabe der Fachrichtung (AE, SI, DPA oder DV)
-  - Vergütung „nach Absprache" ohne Betrag
-  - Kein Hinweis auf betrieblichen Ausbildungsplan
+  Gegeben ist ein Web-Shop. Zeichne (als Skizze oder Mermaid-Diagramm) ein **Systemkontext-Diagramm** mit den beteiligten Akteuren und Systemen und **beschrifte jede Verbindung mit der Schnittstellenart**.
 
-  1. Welche **rechtlichen Probleme** können entstehen?
-  2. Was **fordern** du konkret nach?
-  3. Welche **Stelle** kann dir bei der Prüfung helfen?
+  Beteiligte: Kunde, Shop-Anwendung, Produktdatenbank, Zahlungsdienstleister (extern), Versanddienst (extern), Kundenkamera (für Produktfotos bei Retoure).
+
+  Beantworte anschließend: An welcher Schnittstelle ist die **Eingabevalidierung** besonders kritisch und warum?
 tip: |
-  Wesentliche Pflichtinhalte und Kammer als Ansprechpartner.
+  Externe Dienste sprichst du über APIs an, die Datenbank über eine Datenschnittstelle, den Menschen über die GUI, die Kamera über eine Hardware-Schnittstelle.
 solution: |
-  1. Vertrag kann unwirksam sein bzw. Nachbesserung nötig; unklare Vergütung = Risiko unter Mindestvergütung; BAP fehlt = Ausbildungsanspruch unklar.
-  2. Fachrichtung eintragen, Mindestvergütung/Tarif konkret, BAP vorlegen oder Zusage mit Frist.
-  3. Zuständige Kammer (IHK), ggf. Gewerkschaft oder Rechtsberatung.
+  Beispielhafte Lösung:
+
+  ```mermaid
+  flowchart TD
+      K([Kunde]) -->|GUI Mensch-Maschine| S[Shop-Anwendung]
+      K -->|Hardware: Kamera| S
+      S -->|Datenschnittstelle SQL| DB[(Produkt-DB)]
+      S -->|API| P([Zahlungsdienstleister])
+      S -->|API| V([Versanddienst])
+  ```
+
+  Die Eingabevalidierung ist an der **GUI-/Server-Grenze** besonders kritisch: Alle Daten, die vom Kunden kommen, müssen **serverseitig** validiert und beim Ausgeben escaped werden (Schutz vor SQL-Injection und XSS). Auch API-Antworten externer Dienste sollten nicht blind vertraut werden.

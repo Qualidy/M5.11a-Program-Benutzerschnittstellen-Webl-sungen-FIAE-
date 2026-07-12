@@ -1,4 +1,4 @@
-# Kapitel 3 – Ausbildungsplan und Ausbildungsordnung
+# Kapitel 3 – UI/UX-Design & Informationsarchitektur
 
 <div class="kurs-progress">
   <div class="step done"></div>
@@ -16,101 +16,112 @@
 <div class="lernziele" markdown>
 <h3>Was du in diesem Kapitel lernst</h3>
 
-- Was eine Ausbildungsordnung ist und welche Rolle sie für den Fachinformatiker spielt
-- Was ein betrieblicher Ausbildungsplan (BAP) enthält und wie er erstellt wird
-- Wie du den BAP mit der Ausbildungsordnung vergleichst und Abweichungen erkennst
+- Den Unterschied zwischen **UI** (Oberfläche) und **UX** (Nutzungserlebnis)
+- Wie du eine **Informationsarchitektur (IA)** aufbaust: Inhalte strukturieren, gruppieren, benennen
+- Gängige **Navigations- und Interaktionsmuster** und wann du sie einsetzt
+- Wie du Ideen als **Wireframes** und **Mockups** festhältst – und wann welcher Detailgrad passt
 </div>
 
 ---
 
 ## So gehst du vor
 
-1. Lies die Kapitelinhalte und verstehe den Zusammenhang zwischen Ordnung, Plan und Prüfung.
-2. Bearbeite die **Kurzübungen** der Reihe nach – von Grundlagen bis Experte.
-3. Arbeite die **Workshop-Aufgabe** durch. Sie vertieft das Gelernte an einem zusammenhängenden Szenario.
+1. Lies die Inhalte und achte darauf, wie Struktur, Navigation und Layout zusammenhängen.
+2. Bearbeite die **Kurzübungen** der Reihe nach.
+3. Arbeite den **Workshop** durch – dort entwerft ihr das UX-Konzept eures Projekts.
 
 ---
 
-## 3.1 Die Ausbildungsordnung
+## 3.1 UI vs. UX
 
-Die **Ausbildungsordnung** wird vom zuständigen Bundesministerium im Einvernehmen mit dem Bundesinstitut für Berufsbildung (BIBB) erlassen. Sie definiert:
+- **UI (User Interface):** das *Sichtbare* – Buttons, Farben, Typografie, Abstände.
+- **UX (User Experience):** das *Erlebnis* – wie leicht, schnell und angenehm ein Ziel erreicht wird.
 
-- **Berufsprofil** und Handlungsfähigkeit am Ende der Ausbildung
-- **Ausbildungsdauer** (Fachinformatiker: in der Regel 3 Jahre; in der Umschulung oft verkürzt auf 2 Jahre bei entsprechender Qualifikation)
-- **Ausbildungsinhalte** in Form von vier Fachrichtungen (AE, SI, DPA, DV) und Qualifikationsbausteinen
-- **Prüfungsanforderungen** (Teil 1 und Teil 2 der Abschlussprüfung)
-
-Für den **Fachinformatiker** gibt es eine aktuelle Ausbildungsordnung mit gemeinsamen und fachrichtungsspezifischen Inhalten.
-
-| Dokument | Zweck |
-|---|---|
-| Ausbildungsordnung | Gesetzliche Mindestanforderungen für alle Betriebe |
-| Rahmenlehrplan | Unterrichtsinhalte in der Berufsschule / beim Bildungsträger |
-| Betrieblicher Ausbildungsplan (BAP) | Konkrete Umsetzung im einzelnen Betrieb |
+!!! example "Bild dazu"
+    Eine schöne Türklinke ist **UI**. Ob die Tür leicht aufgeht, sich in die richtige Richtung öffnet und du sofort verstehst, wie sie funktioniert, ist **UX**. Eine hübsche, aber verwirrende Oberfläche hat gutes UI und schlechtes UX.
 
 ---
 
-## 3.2 Der betriebliche Ausbildungsplan (BAP)
+## 3.2 Informationsarchitektur (IA)
 
-Der **betriebliche Ausbildungsplan** legt fest, **wann** und **wo** im Betrieb welche Inhalte der Ausbildungsordnung vermittelt werden. Er wird vom Betrieb erstellt – oft in Abstimmung mit der Kammer und dem Ausbilder.
-
-**Typische Bestandteile eines BAP:**
-
-| Bestandteil | Inhalt |
-|---|---|
-| Ausbildungsziele | Welche Kompetenzen am Ende erreicht werden sollen |
-| Zeitliche Gliederung | Ausbildungsjahre, Rotation zwischen Abteilungen |
-| Lernorte im Betrieb | z. B. IT-Support, Entwicklung, Netzwerk |
-| Ausbildungsmethoden | Anleitung, Projektarbeit, Schulungen |
-| Verantwortliche Personen | Ausbilder, Mentoren |
-| Abstimmung mit Ausbildungsordnung | Explizite Zuordnung der Qualifikationsbausteine |
-
-!!! info "BAP vor Vertragsbeginn"
-    Der BAP muss der Auszubildenden Person **vor Beginn** oder zu Beginn der Ausbildung vorgelegt werden. Du hast Anspruch darauf, ihn zu kennen und zu verstehen.
-
----
-
-## 3.3 Vergleich: Ausbildungsordnung und BAP
-
-Der Vergleich ist wichtig, um zu prüfen, ob der Betrieb alle **gesetzlich vorgeschriebenen Inhalte** abdeckt.
-
-**Vorgehen beim Vergleich:**
-
-1. **Ausbildungsordnung** besorgen (IHK, BIBB-Website)
-2. **Qualifikationsbausteine** und Fachrichtungsinhalte auflisten
-3. **BAP** des Betriebs Zeile für Zeile durchgehen
-4. **Lücken** identifizieren: Welche Inhalte fehlen oder sind nur unzureichend geplant?
-5. **Ergänzungen** besprechen: z. B. externe Schulungen, Berufsschule, Projekte
+Die **Informationsarchitektur** legt fest, **wie Inhalte strukturiert, gruppiert und benannt** werden, damit Nutzer sich zurechtfinden. Ein zentrales Werkzeug ist die **Sitemap**: eine Baumstruktur aller Seiten.
 
 ```mermaid
-flowchart LR
-    AO([Ausbildungsordnung\nPflichtinhalte]) --> V{Vergleich}
-    BAP([Betrieblicher\nAusbildungsplan]) --> V
-    V -->|Deckung vollständig| OK([Ausbildung geeignet])
-    V -->|Lücken| N([Nachbesserung\nbesprechen])
+flowchart TD
+    A[Startseite] --> B[Termine]
+    A --> C[Meine Buchungen]
+    A --> D[Praxis-Info]
+    B --> B1[Termin suchen]
+    B --> B2[Termin buchen]
+    D --> D1[Öffnungszeiten]
+    D --> D2[Anfahrt]
 ```
 
-**Beispiel Fachinformatiker AE:**
+**Methoden zur IA-Findung:**
 
-| Inhalt laut Ordnung (Auswahl) | Im BAP geplant? |
-|---|---|
-| Programmiersprachen und Entwicklungsumgebungen | z. B. Java-Projekt in Jahr 1 |
-| Datenbanken modellieren und nutzen | z. B. SQL-Schulung + Praxis |
-| Software testen | z. B. QA-Rotation |
-| Kundenberatung / Anforderungsanalyse | z. B. Support-Rotation |
+- **Card Sorting:** Nutzer sortieren Inhaltskarten in Gruppen → zeigt, wie *sie* denken.
+- **Sinnvolle Benennung:** Menüpunkte in der Sprache der Nutzer, nicht in Fachjargon.
+- **Flache Hierarchien:** möglichst wenige Klicks bis zum Ziel.
+
+!!! tip "Faustregel"
+    Nutzer sollten jederzeit wissen: **Wo bin ich? Wie kam ich hierher? Wohin kann ich als Nächstes?**
 
 ---
 
-## 3.4 Rolle in der Umschulung
+## 3.3 Navigationsmuster
 
-Der **betriebliche Ausbildungsplan** gehört zum regulären **Ausbildungsverhältnis** eines Azubis. In der Umschulung übernimmt der **Bildungsträger** die theoretischen Inhalte des Rahmenlehrplans; dein **Betriebspraktikum** liefert die praktische Erfahrung – auch ohne formalen BAP.
+| Muster | Einsatz |
+|---|---|
+| **Globale Navigation** (Kopfzeile) | Hauptbereiche, immer sichtbar |
+| **Breadcrumb** (Brotkrumen) | Tiefe Strukturen, zeigt den Pfad |
+| **Tabs / Reiter** | Wechsel zwischen gleichrangigen Ansichten |
+| **Hamburger-Menü** | Platzsparend auf Mobilgeräten |
+| **Suche** | Große Inhaltsmengen |
 
-- Unterricht beim Träger ≠ vollständige betriebliche Praxis
-- Für die **Abschlussprüfung** brauchst du praktische Erfahrung in relevanten Bereichen
-- Nutze das Praktikum gezielt, um Inhalte der Ausbildungsordnung praktisch abzudecken
+!!! warning "Hamburger mit Bedacht"
+    Das Hamburger-Menü versteckt Navigation. Auf Mobilgeräten sinnvoll, auf großen Screens verschenkt es oft Sichtbarkeit für wichtige Ziele.
 
-!!! tip "Eigeninitiative"
-    Vergleiche die **Ausbildungsordnung** mit dem, was du im Unterricht und im Praktikum tatsächlich machst. Bei Lücken: mit Bildungsträger und Praktikumsbetrieb sprechen und gezielt Aufgaben oder Zusatzprojekte vereinbaren.
+---
+
+## 3.4 Interaktionsmuster
+
+Interaktionsmuster sind wiederkehrende Lösungen für „Wie reagiert die Oberfläche auf mich?".
+
+- **Feedback:** Jede Aktion braucht eine sichtbare Reaktion (Button gedrückt, Ladeanzeige, Erfolgsmeldung).
+- **Progressive Disclosure:** Zeige nur, was gerade gebraucht wird; Details später/aufklappbar.
+- **Formulare:** klare Labels, sinnvolle Reihenfolge, Fehler direkt am Feld (Kapitel 7).
+- **Modale Dialoge:** für Bestätigungen/Fokusaktionen – sparsam einsetzen.
+- **Leere Zustände (Empty States):** „Noch keine Buchungen – jetzt Termin suchen."
+
+---
+
+## 3.5 Wireframes, Mockups & Prototypen
+
+Entwürfe unterscheiden sich im **Detailgrad (Fidelity)**:
+
+| Artefakt | Detailgrad | Zweck |
+|---|---|---|
+| **Wireframe** | niedrig (grau, Kästen) | Struktur & Anordnung klären, schnell & billig |
+| **Mockup** | mittel–hoch (Farben, Typo) | Aussehen final abstimmen |
+| **Prototyp** | interaktiv (klickbar) | Abläufe testen, Nutzer-Feedback einholen |
+
+!!! info "Erst grob, dann fein"
+    Starte mit **Wireframes** (Papier oder Tool). Diskutiere Struktur, bevor du Zeit in Farben investierst. Änderungen sind früh billig und spät teuer.
+
+---
+
+## 3.6 Gestaltungsgrundlagen
+
+Einige zeitlose Prinzipien für klares Design:
+
+- **Visuelle Hierarchie:** Wichtiges größer/kräftiger; das Auge wird geführt.
+- **Nähe & Gruppierung:** Zusammengehöriges steht zusammen (Gestaltgesetze).
+- **Konsistenz:** gleiche Dinge sehen gleich aus und verhalten sich gleich.
+- **Weißraum:** Abstände schaffen Ruhe und Lesbarkeit.
+- **Wiedererkennung statt Erinnerung:** Optionen sichtbar machen, statt Nutzer raten zu lassen.
+
+!!! note "Ausblick"
+    Ein gutes UX-Konzept ist die Grundlage für barrierefreie Gestaltung (Kapitel 4) und die technische Umsetzung mit HTML/CSS (Kapitel 5).
 
 ---
 

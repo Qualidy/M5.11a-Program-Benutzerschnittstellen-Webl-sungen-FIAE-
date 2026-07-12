@@ -1,20 +1,30 @@
-title: Tarif und Arbeitszeit – IT-Betrieb
+title: Validiertes Buchungsformular umsetzen
 difficulty: 4
 question: |
-  **Szenario:** IT-Systemhaus, 60 MA, kein Tarifvertrag. Azubis und Entwickler arbeiten oft bis 20 Uhr vor Releases. Keine Betriebsvereinbarung zu Arbeitszeit.
+  **Fortsetzung des Projekts** (Terminbuchung Arztpraxis).
+
+  Der Prototyp bekommt ein **echtes, doppelt validiertes Buchungsformular**.
 
   ---
 
-  **Aufgabe:**
+  **Aufgabe (Lerngruppe):**
 
-  1. Welche **Gesetze** und **Gremien** sind relevant?
+  1. **Formular bauen:** Buchungsformular (Name, E-Mail, gewünschter Termin, optional Nachricht) – barrierefrei (Labels, Fokus, `aria`).
+  2. **Client-Validierung:** HTML5 + JS für Sofort-Feedback, Fehlermeldungen **direkt am Feld**.
+  3. **Server-Validierung:** Alle Felder serverseitig prüfen (PHP oder alternatives Backend). Ungültige Eingaben führen zurück zum Formular **mit** Fehlermeldungen und **erhaltenen** Eingaben.
+  4. **Zustände:** Erfolgsmeldung, Fehleranzeige, „wird gesendet"-Zustand (Anknüpfung an K6).
+  5. **Sicherheitsnotiz:** Haltet fest, wo ihr Eingaben validiert und wo ihr bei der Ausgabe escapen müsst (Überleitung zu K8).
 
-  2. Welche **Risiken** entstehen für Arbeitgeber und Azubis?
-
-  3. Schlage eine **Betriebsvereinbarung** (Stichpunkte) für Gleitzeit und Release-Phasen vor.
-
-  4. Vergleiche: Betrieb **mit** IG-Metall-Tarif vs. **ohne** Tarif – 3 Unterschiede für Azubis.
-
-  **Deliverables:** Stichpunkt-Gutachten
+  **Deliverables:** funktionierendes Formular mit Client- **und** Server-Validierung, sichtbaren Fehler-/Erfolgszuständen, kurze Sicherheitsnotiz.
+tip: |
+  Testet den „bösen Fall": Schaltet JavaScript ab oder sendet einen manipulierten Request – die Server-Validierung muss trotzdem greifen. Erhaltet bei Fehlern die bereits eingegebenen Werte, damit der Nutzer nicht alles neu tippt.
 solution: |
-  ArbZG, BBiG, BetrVG; Risiken: Verstöße, Gesundheit, Kündigungs-/Bußgeldrisiko; Vereinbarung: Kernzeit, Max-Std., Ausgleich, Azubi-Ausnahme; Tarif: oft höhere Vergütung, klare Überstundenregel, Urlaub.
+  Gutes Ergebnis erfüllt:
+
+  - Barrierefreies Formular (Labels, Fokus, Fehler mit `aria-describedby`/`aria-invalid`)
+  - Client-Validierung mit Sofort-Feedback am Feld
+  - Server-Validierung greift **auch** ohne JS / bei manipuliertem Request
+  - Fehlerfall erhält Eingaben und zeigt klare Meldungen; Erfolgsfall bestätigt
+  - Bewusstsein für Escaping bei Ausgabe dokumentiert
+
+  Abgrenzung zu den Kurzübungen: Hier wird das **vollständige Formular mit beiden Validierungsebenen und allen Zuständen** integriert – nicht nur ein HTML-Formular oder eine isolierte Prüfung.

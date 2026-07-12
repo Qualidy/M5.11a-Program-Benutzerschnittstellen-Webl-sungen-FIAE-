@@ -1,22 +1,31 @@
-title: Dein Weg in der Umschulung
+title: Anforderungsdokument für ein reales Projekt
 difficulty: 4
 question: |
-  **Szenario:** Du bist in der ersten Phase deiner Umschulung zum Fachinformatiker (Fachrichtung SI). Der Praktikumsbetrieb beginnt in 8 Monaten. Du hast noch keinen Betrieb.
+  **Szenario:** Eine Arztpraxis möchte eine Web-Anwendung zur **Online-Terminbuchung**. Patienten sollen freie Termine sehen und buchen, das Praxisteam soll Termine verwalten.
+
+  Dieser Workshop bildet die Grundlage für ein durchgängiges Projekt, das dich durch die folgenden Kapitel begleitet. Ihr erstellt **ein zusammenhängendes Anforderungsdokument** (kein Einzelaufgaben-Sammelsurium).
 
   ---
 
-  **Aufgabe (allein oder in der Lerngruppe):**
+  **Aufgabe (Lerngruppe, 3–4 Personen):**
 
-  1. Beschreibe deine **eigene Rolle** in der Umschulung in ca. 10 Sätzen (Lernorte, Verantwortung, Unterschied zur regulären Ausbildung).
+  1. **Stakeholder & Zielgruppen:** Identifiziert alle Beteiligten und erstellt **zwei Personas** (z. B. Patient + Praxismitarbeiterin).
+  2. **Aufgaben:** Sammelt die wichtigsten Aufgaben als **User Stories** und priorisiert sie (Muss / Soll / Kann).
+  3. **Endgeräte & Kontext:** Legt fest, welche Geräte und Nutzungssituationen unterstützt werden, und begründet.
+  4. **Qualitätsziele:** Formuliert je **ein messbares Ziel** zu Usability, Performance, Sicherheit und Barrierefreiheit.
+  5. **Abnahme:** Definiert 5 **Akzeptanzkriterien**, an denen ihr am Projektende den Erfolg prüft.
 
-  2. Erstelle eine **Checkliste** mit mindestens 8 Punkten: Was muss ein geeigneter Praktikumsbetrieb für SI erfüllen?
-
-  3. Plane einen **Zeitstrahl** von heute bis Praktikumsstart: Welche Schritte (Recherche, Bewerbung, Gespräche, Praktikumsvertrag, Abstimmung mit dem Bildungsträger) in welchem Monat?
-
-  4. Formuliere **3 Fragen**, die du in einem Gespräch mit einem IT-Betrieb stellen würdest – bezogen auf Betreuung, Aufgaben und Praxisbezug.
-
-  **Deliverables:** Kurzes Dokument (1–2 Seiten) oder strukturierte Stichpunktliste
+  **Deliverables:** Anforderungsdokument (2–4 Seiten) + Kurzpräsentation (5 Min.). Hebt es auf – ihr baut in den nächsten Kapiteln darauf auf.
 tip: |
-  Teilt Aufgaben: eine Person Rolle, eine Checkliste, eine Zeitplanung, eine Gesprächsfragen. Das Praktikum ist unbezahlt – achte auf fachliche Passung und Betreuung, nicht auf Vergütung.
+  Verteilt die Rollen: eine Person moderiert, andere schreiben Personas, User Stories, Qualitätsziele. Achtet darauf, dass die Qualitätsziele wirklich **messbar** sind – kein „soll schnell sein".
 solution: |
-  Bewertungskriterien: Rolle differenziert beschrieben (Umschüler, unbezahltes Praktikum, kein Ausbildungsvertrag); Checkliste enthält fachliche Eignung, Betreuung/Mentor, passende SI-Aufgaben, Ausstattung, Praktikumsdauer, Abstimmung mit Träger; Zeitstrahl realistisch; Gesprächsfragen zielen auf Betreuung, Aufgaben und Technologien ab.
+  Es gibt keine Musterlösung, aber ein gutes Ergebnis erfüllt diese Kriterien:
+
+  - Zwei plausible, unterschiedliche Personas mit Kontext und Endgerät
+  - User Stories im korrekten Format, sinnvoll priorisiert (mind. 6)
+  - Endgeräte-Entscheidung begründet (z. B. „Mobile First, da Patienten unterwegs buchen")
+  - Je ein **messbares** Qualitätsziel pro Kategorie (Zahl/Standard/Testbedingung)
+  - Akzeptanzkriterien sind überprüfbar und decken die Muss-Anforderungen ab
+  - Datenschutz (Gesundheitsdaten!) wird als Sicherheitsziel erkannt
+
+  Bewertet gegenseitig: Könnte ein anderes Team allein mit eurem Dokument mit dem Design starten?

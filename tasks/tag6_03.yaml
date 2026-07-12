@@ -1,12 +1,37 @@
-title: Mitbestimmung im IT-Betrieb
+title: Live-Filter für eine Terminliste
 difficulty: 3
 question: |
-  Der Betrieb plant flächendeckend **Homeoffice** und **On-Call** für das IT-Team. Azubis sollen mit einbezogen werden.
+  Gegeben ist eine Liste von Terminen im HTML und ein Suchfeld. Implementiere eine **Live-Filterung**: Während der Nutzer tippt, werden nur passende Listeneinträge angezeigt. Wenn **kein** Eintrag passt, soll ein **Leerzustand** („Keine Termine gefunden") erscheinen.
 
-  1. Welche **Gremien** sind beteiligt?
-  2. Welche **Themen** müssen mitbestimmt/beraten werden?
-  3. Was kann die **JAV** konkret für Azubis tun?
+  ```html
+  <input id="suche" type="search" aria-label="Termine durchsuchen">
+  <ul id="liste">
+    <li>Dr. Meyer – Montag 09:00</li>
+    <li>Dr. Meyer – Dienstag 14:00</li>
+    <li>Dr. Klein – Mittwoch 10:30</li>
+  </ul>
+  <p id="leer" hidden>Keine Termine gefunden.</p>
+  ```
 tip: |
-  Arbeitszeit und Erreichbarkeit sind mitbestimmungsrelevant.
+  Reagiere auf das `input`-Event. Vergleiche in Kleinbuchstaben (`toLowerCase()`). Zähle die sichtbaren Treffer, um den Leerzustand zu steuern.
 solution: |
-  Betriebsrat (Mitbestimmung Betriebsvereinbarung), JAV (Azubi-Belange); Arbeitszeit, Erreichbarkeit, Ausstattung Homeoffice; JAV: Azubi-spezifische Regelungen einfordern, keine Überlastung durch On-Call.
+  ```js
+  const suche = document.querySelector("#suche");
+  const eintraege = document.querySelectorAll("#liste li");
+  const leer = document.querySelector("#leer");
+
+  suche.addEventListener("input", () => {
+    const begriff = suche.value.toLowerCase().trim();
+    let treffer = 0;
+
+    eintraege.forEach((li) => {
+      const passt = li.textContent.toLowerCase().includes(begriff);
+      li.hidden = !passt;
+      if (passt) treffer++;
+    });
+
+    leer.hidden = treffer > 0;
+  });
+  ```
+
+  Bewertung: reagiert live auf Eingabe, case-insensitive, Leerzustand korrekt ein-/ausgeblendet, Suchfeld hat ein `aria-label`.

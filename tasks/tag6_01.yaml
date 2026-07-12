@@ -1,12 +1,16 @@
-title: Betriebsrat und JAV
+title: DOM & Events verstehen
 difficulty: 1
 question: |
-  Erkläre in **3–4 Sätzen** jeweils:
+  Beantworte kurz:
 
-  1. Was ist ein Betriebsrat?
-  2. Was ist die JAV?
-  3. Wie hängen sie zusammen?
+  1. Womit wählst du das Element mit `id="buchen"` aus?
+  2. Welche Methode fügt einem Element einen Klick-Handler hinzu?
+  3. Warum ruft man bei einem Formular-`submit` oft `event.preventDefault()` auf?
+  4. Was ist der Sicherheitsunterschied zwischen `element.textContent = x` und `element.innerHTML = x`?
 tip: |
-  JAV vertritt speziell Azubis und junge Beschäftigte.
+  Denke an `document.querySelector`, `addEventListener` und daran, was beim Absenden eines Formulars standardmäßig passiert.
 solution: |
-  Betriebsrat: gewählte Interessenvertretung aller Arbeitnehmer. JAV: Vertretung der Auszubildenden und jugendlichen Beschäftigten. JAV arbeitet mit Betriebsrat zusammen und kann eigene Anliegen einbringen.
+  1. `document.querySelector("#buchen")` (oder `getElementById("buchen")`).
+  2. `addEventListener("click", handler)`.
+  3. Um das **standardmäßige Neuladen/Absenden** der Seite zu verhindern und die Daten selbst per JS zu verarbeiten.
+  4. `textContent` fügt reinen Text ein (sicher). `innerHTML` interpretiert HTML – mit Nutzerdaten drohen **XSS**-Angriffe; hier muss escaped werden.

@@ -1,12 +1,29 @@
-title: ArbZG-Regeln
+title: Barrierefreies Formular mit HTML5-Validierung
 difficulty: 2
 question: |
-  Nenne die **Höchstarbeitszeiten** und **Pausenregeln** aus dem Arbeitszeitgesetz (vereinfacht):
+  Baue ein **Kontaktformular** mit den Feldern *Name* (Pflicht), *E-Mail* (Pflicht, gültige E-Mail) und *Nachricht* (Pflicht, min. 10 Zeichen). Achte auf:
 
-  - Tägliche Arbeitszeit (Regelfall und Ausnahme)
-  - Ruhezeit zwischen Arbeitstagen
-  - Pause bei 6+ und 9+ Stunden
+  - je ein verknüpftes `<label>`
+  - HTML5-Validierung (`required`, `type`, `minlength`)
+  - einen Absende-Button
+
+  Gib das HTML an.
 tip: |
-  8 Std., Ausnahme 10 Std.; 11 Std. Ruhe; 30/45 Min. Pause.
+  Verknüpfe `label` und Feld über `for`/`id`. Nutze `type="email"` und `minlength` für die Nachricht.
 solution: |
-  Max. 8 Std./Tag, in Ausnahmen 10 Std.; mind. 11 Std. Ruhezeit; ab 6 Std. 30 Min. Pause, ab 9 Std. 45 Min.
+  ```html
+  <form action="/kontakt.php" method="post">
+    <label for="name">Name</label>
+    <input id="name" name="name" type="text" required>
+
+    <label for="email">E-Mail</label>
+    <input id="email" name="email" type="email" required>
+
+    <label for="nachricht">Nachricht</label>
+    <textarea id="nachricht" name="nachricht" required minlength="10"></textarea>
+
+    <button type="submit">Absenden</button>
+  </form>
+  ```
+
+  Bewertung: jedes Feld hat ein verknüpftes Label, Pflichtfelder mit `required`, E-Mail als `type="email"`, Nachricht mit `minlength="10"`.

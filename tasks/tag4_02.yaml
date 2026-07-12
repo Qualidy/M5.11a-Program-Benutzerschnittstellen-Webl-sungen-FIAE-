@@ -1,18 +1,19 @@
-title: Probezeit und Kündigung in der Ausbildung
+title: Alternativtexte & Kontrast beurteilen
 difficulty: 2
 question: |
-  Beschreibe die **Regeln zu Probezeit und Kündigung** in der Ausbildung (BBiG):
+  **Teil A – Alternativtexte:** Formuliere ein sinnvolles `alt` (oder begründe `alt=""`) für:
 
-  1. Wie lang darf die **Probezeit** höchstens sein?
-  2. Kündigung **während** der Probezeit
-  3. Kündigung **nach** der Probezeit durch den Betrieb
-  4. Kündigung durch die Auszubildende Person nach der Probezeit
+  1. Ein Foto des Praxisteams auf der „Über uns"-Seite.
+  2. Ein rein dekoratives Trennlinien-Muster.
+  3. Ein Lupensymbol in einem Such-Button (ohne Text).
 
-  Je 2–3 Sätze.
+  **Teil B – Kontrast:** Welcher Textfarben-Wert auf weißem Hintergrund (#FFFFFF) besteht WCAG AA (mind. 4,5:1) eher – hellgrau (#AAAAAA) oder dunkelgrau (#595959)? Begründe kurz.
 tip: |
-  § 20 BBiG: Probezeit mindestens 1, höchstens 4 Monate. § 22 BBiG: während vs. nach der Probezeit.
+  Alt beschreibt Zweck/Inhalt, nicht „Bild von...". Dekoratives bekommt leeres alt. Beim Kontrast gilt: je größer der Helligkeitsunterschied zum Hintergrund, desto höher der Kontrast.
 solution: |
-  1. Die Probezeit muss mindestens 1 Monat und darf höchstens **4 Monate** betragen (§ 20 BBiG). Längere Vereinbarungen sind unwirksam.
-  2. Während der Probezeit kann jede Seite **jederzeit ohne Kündigungsfrist** kündigen (§ 22 Abs. 1 BBiG).
-  3. Nach der Probezeit kann der Betrieb nur noch aus **wichtigem Grund** fristlos kündigen – eine ordentliche Kündigung ist ausgeschlossen.
-  4. Auszubildende können nach der Probezeit mit **4 Wochen Frist** zum Monatsende oder Ausbildungsende kündigen, wenn sie die Ausbildung aufgeben oder eine andere Berufsausbildung anstreben (§ 22 Abs. 2 BBiG).
+  **Teil A:**
+  1. `alt="Das Praxisteam vor dem Empfangstresen"` (informativ)
+  2. `alt=""` – rein dekorativ, Screenreader soll es überspringen
+  3. `alt="Suchen"` – beschreibt die Funktion des Buttons
+
+  **Teil B:** **#595959** besteht AA. Dunkelgrau auf Weiß erreicht ca. 7:1, hellgrau (#AAAAAA) nur ca. 2,3:1 und fällt durch. Farbwerte sollten immer mit einem Kontrast-Checker geprüft werden.

@@ -1,10 +1,26 @@
-title: Abrechnungspositionen
+title: SQL-Injection entschärfen
 difficulty: 2
 question: |
-  Ordne die Positionen: **Brutto**, **Netto**, **KV-AN**, **Lohnsteuer**, **AG-Anteil RV**
+  Der folgende Code ist unsicher. Erkläre die **Lücke** und schreibe ihn mit einem **Prepared Statement** (PDO) sicher um.
 
-  Frage: Welche Positionen werden vom **Arbeitnehmer-Brutto abgezogen**? Welche sieht man auf der Abrechnung, zahlt aber der **Arbeitgeber**?
+  ```php
+  $email = $_POST['email'];
+  $sql = "SELECT * FROM nutzer WHERE email = '$email'";
+  $result = $pdo->query($sql);
+  ```
+
+  Was könnte ein Angreifer mit der Eingabe `' OR '1'='1` erreichen?
 tip: |
-  AG-Anteile sind nicht vom Netto des AN abgezogen.
+  Trenne den Wert vom SQL-Befehl über einen Platzhalter (`:email`) und `prepare()`/`execute()`.
 solution: |
-  Vom AN abgezogen: KV-AN, Lohnsteuer (und weitere SV, Soli). AG zahlt AG-Anteile RV etc. – auf Abrechnung sichtbar, nicht vom AN-Netto abgezogen.
+  **Lücke:** Die Eingabe wird direkt in den SQL-String geklebt (String-Verkettung). Mit `' OR '1'='1` wird die Bedingung immer wahr → der Angreifer bekommt **alle** Nutzerdatensätze (Authentifizierung/Filter umgangen). Auch Löschen/Verändern wäre möglich.
+
+  **Sicher mit Prepared Statement:**
+
+  ```php
+  $stmt = $pdo->prepare("SELECT * FROM nutzer WHERE email = :email");
+  $stmt->execute(['email' => $_POST['email']]);
+  $result = $stmt->fetchAll();
+  ```
+
+  Der Wert wird als Parameter übergeben und kann die Struktur der Abfrage nicht mehr verändern.

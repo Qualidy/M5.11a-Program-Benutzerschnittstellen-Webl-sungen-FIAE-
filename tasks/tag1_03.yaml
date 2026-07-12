@@ -1,18 +1,20 @@
-title: Praktikumsbetrieb auswählen
+title: Wünsche in messbare Qualitätsziele übersetzen
 difficulty: 3
 question: |
-  Du suchst als Umschüler (Ziel: AE) einen Praktikumsbetrieb und hast drei Optionen:
+  Ein Kunde nennt dir vage Wünsche. Formuliere zu **jedem** ein **messbares Qualitätsziel** mit Akzeptanzkriterium (SMART) und ordne das passende Qualitätsziel (Usability, Performance, Sicherheit, Barrierefreiheit) zu.
 
-  - Betrieb A: nur Helpdesk/Support, keine Softwareentwicklung
-  - Betrieb B: entwickelt Software, aber niemand hat Zeit für Betreuung
-  - Betrieb C: entwickelt Software, stellt einen festen Mentor, passende Aufgaben
-
-  1. Welcher Betrieb passt fachlich am besten zu deinem Ziel **AE**?
-  2. Warum ist **Betreuung** im Praktikum so wichtig?
-  3. Nenne **4 Kriterien**, die du bei der Wahl eines Praktikumsbetriebs zusätzlich prüfst.
+  1. „Die Seite soll schnell sein."
+  2. „Auch ältere Leute sollen klarkommen."
+  3. „Das Login soll sicher sein."
+  4. „Es soll auf dem Handy gut aussehen."
 tip: |
-  Beim unbezahlten Praktikum zählen fachliche Passung und Betreuung – nicht Vergütung.
+  Ein messbares Ziel enthält eine Zahl, einen Standard oder eine überprüfbare Testbedingung. Frage dich: „Woran würde ich im Test erkennen, dass das Ziel erreicht ist?"
 solution: |
-  1. Betrieb C – echte Entwicklung, Betreuung und passende Aufgaben.
-  2. Ohne Anleitung lernst du wenig Praxisrelevantes; ein Mentor gibt Aufgaben, Feedback und Orientierung.
-  3. Beispiele: Technologie-Stack, echte Projektaufgaben, Praktikumsdauer, Erreichbarkeit/Standort, Kontakt-/Übernahmeperspektive, Abstimmung mit dem Bildungsträger.
+  Mögliche Lösung:
+
+  1. **Performance:** „Largest Contentful Paint < 2,5 s bei simuliertem 3G-Netz auf einem Mittelklasse-Smartphone."
+  2. **Usability:** „In einem Test mit 5 Personen über 60 Jahren erledigt jede die Kernaufgabe ohne Hilfe in < 3 Minuten."
+  3. **Sicherheit:** „Passwörter werden gehasht gespeichert (z. B. bcrypt); nach 5 Fehlversuchen greift eine Sperre; alle Eingaben werden serverseitig validiert."
+  4. **Barrierefreiheit / Responsiveness:** „Bei 360 px Breite ist kein horizontales Scrollen nötig, alle Tap-Ziele ≥ 44×44 px, Kontrast ≥ 4,5:1."
+
+  Bewertung: Jedes Ziel enthält ein prüfbares Kriterium (Zahl/Standard/Testbedingung) und ist korrekt zugeordnet.

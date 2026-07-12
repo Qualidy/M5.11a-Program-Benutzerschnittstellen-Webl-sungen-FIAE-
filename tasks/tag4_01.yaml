@@ -1,12 +1,18 @@
-title: Arbeitsrechtliche Gesetze
+title: Barrieren erkennen & Prinzip zuordnen
 difficulty: 1
 question: |
-  Ordne die Gesetze dem jeweiligen Thema:
+  Ordne jede Barriere dem passenden **WCAG-Prinzip** zu (Wahrnehmbar, Bedienbar, Verständlich, Robust).
 
-  **Gesetze:** BBiG, KSchG, BUrlG, JArbSchG, ArbSchG
-
-  **Themen:** Urlaub, Kündigungsschutz, Berufsausbildung, Jugendschutz, Arbeitssicherheit
+  1. Ein Bild-Button hat keinen Alternativtext.
+  2. Ein Dropdown lässt sich nur mit der Maus öffnen, nicht per Tastatur.
+  3. Fehlermeldungen werden nur durch rote Umrandung, ohne Text angezeigt.
+  4. Die Menüpunkte heißen „Modul A", „Modul B" – niemand versteht sie.
+  5. Buttons sind als `<div>` gebaut, Screenreader erkennt sie nicht als Schaltfläche.
 tip: |
-  BBiG ist speziell für Ausbildung.
+  Wahrnehmbar = kann ich es überhaupt aufnehmen? Bedienbar = kann ich es bedienen? Verständlich = verstehe ich es? Robust = kommt Hilfstechnik damit klar?
 solution: |
-  BUrlG – Urlaub; KSchG – Kündigungsschutz; BBiG – Berufsausbildung; JArbSchG – Jugendschutz; ArbSchG – Arbeitssicherheit.
+  1. Wahrnehmbar (fehlender Alternativtext)
+  2. Bedienbar (nicht tastaturbedienbar)
+  3. Wahrnehmbar (Info nur über Farbe) – auch „Verständlich" vertretbar
+  4. Verständlich (unklare Benennung)
+  5. Robust (falsche Semantik, Hilfstechnik scheitert)

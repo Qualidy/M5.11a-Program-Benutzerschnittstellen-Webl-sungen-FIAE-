@@ -1,4 +1,4 @@
-# Kapitel 7 – Tarifrecht und Arbeitszeit
+# Kapitel 7 – Formulare & Validierung
 
 <div class="kurs-progress">
   <div class="step done"></div>
@@ -16,95 +16,158 @@
 <div class="lernziele" markdown>
 <h3>Was du in diesem Kapitel lernst</h3>
 
-- Was ein Tarifvertrag ist und wie er Arbeitsverhältnisse beeinflusst
-- Welche Regelungen das Arbeitszeitgesetz (ArbZG) vorsieht
-- Wie Überstunden, Gleitzeit und tarifliche Sonderregelungen zusammenwirken
+- Wie du **barrierefreie Formulare** mit `<form>`, `<label>` und passenden `input`-Typen baust
+- **Client-seitige Validierung** mit HTML5 und JavaScript (Sofort-Feedback)
+- **Server-seitige Validierung** (mit PHP) – und warum sie **unverzichtbar** ist
+- Wie du **Fehler- und Erfolgszustände** verständlich anzeigst
 </div>
 
 ---
 
 ## So gehst du vor
 
-1. Lies die Kapitelinhalte und unterscheide gesetzliche und tarifliche Regelungen.
-2. Bearbeite die **Kurzübungen** der Reihe nach – von Grundlagen bis Experte.
-3. Arbeite die **Workshop-Aufgabe** durch. Sie vertieft das Gelernte an einem zusammenhängenden Szenario.
+1. Lies die Inhalte und baue ein kleines Formular selbst nach.
+2. Bearbeite die **Kurzübungen** der Reihe nach.
+3. Arbeite den **Workshop** durch – dort entsteht das validierte Buchungsformular eures Projekts.
 
 ---
 
-## 7.1 Tarifvertrag – Grundlagen
+## 7.1 Formular-Grundlagen
 
-Ein **Tarifvertrag** ist eine Vereinbarung zwischen **Arbeitgeberverbänden** (oder einzelnen Arbeitgebern) und **Gewerkschaften**. Er gilt für die **tarifgebundenen** Arbeitnehmer eines Betriebs oder einer Branche.
+```html
+<form action="/buchung.php" method="post">
+  <label for="name">Name</label>
+  <input id="name" name="name" type="text" required>
 
-**Typische Inhalte:**
+  <label for="email">E-Mail</label>
+  <input id="email" name="email" type="email" required>
 
-| Inhalt | Beispiel |
-|---|---|
-| Entgelt | Gehaltsstufen, Ausbildungsvergütung über BBiG-Minimum |
-| Arbeitszeit | Wochenarbeitszeit, Gleitzeit, Schichtmodelle |
-| Urlaub | Urlaubstage über gesetzliches Minimum |
-| Zusatzleistungen | Weihnachtsgeld, VWL, betriebliche Altersvorsorge |
-| Kündigungsfristen | Oft länger als gesetzlich |
-
-**Geltungsbereich:**
-
-- **Allgemeinverbindlich** erklärte Tarifverträge gelten für alle Betriebe der Branche
-- Im Betrieb: Tarifbindung durch **Tarifvertrag**, **Betriebsvereinbarung** oder **Einzelvertrag** mit Verweis auf Tarif
-
-!!! info "IT-Branche"
-    In der IT gibt es verschiedene Tariflandschaften – öffentlicher Dienst (TVöD/TV-L), Metall/Elektro (IG Metall), oder **ohne Tarif** in vielen IT-Dienstleistungsbetrieben. Dann gilt individueller Vertrag + Gesetze.
-
----
-
-## 7.2 Arbeitszeitgesetz (ArbZG)
-
-Das **Arbeitszeitgesetz** schützt die **Gesundheit** der Arbeitnehmer durch Höchstarbeitszeiten und Pausenregelungen.
-
-| Regelung | Inhalt (vereinfacht) |
-|---|---|
-| Tägliche Arbeitszeit | Max. 8 Stunden, in Ausnahmen 10 Stunden |
-| Wochenarbeitszeit | In der Regel max. 48 Stunden inkl. Überstunden (6 Monate Durchschnitt) |
-| Ruhezeit | Mindestens 11 Stunden zwischen Arbeitstagen |
-| Pausen | Ab 6 Std.: 30 Min., ab 9 Std.: 45 Min. Pause |
-| Sonn- und Feiertagsarbeit | Grundsätzlich verboten, Ausnahmen geregelt |
-| Nachtarbeit | Besondere Schutzvorschriften (22–6 Uhr) |
-
-```mermaid
-flowchart TD
-    A([Arbeitstag]) --> B{Arbeitszeit\n> 6 Std.?}
-    B -->|Ja| C[Pause mind. 30 Min.]
-    B -->|Nein| D([Weiterarbeiten])
-    A --> E[Ruhezeit 11 Std.\nvor nächstem Tag]
+  <button type="submit">Termin buchen</button>
+</form>
 ```
 
----
+- **`<label for="...">`** gehört zu jedem Feld (Barrierefreiheit, Klickfläche) – die `for`-ID zeigt auf das `id` des Feldes.
+- **`name`** ist der Schlüssel, unter dem der Wert beim Server ankommt.
+- **`method`**: `get` (Daten in der URL, für Suchen) vs. `post` (Daten im Body, für Änderungen/sensible Daten).
 
-## 7.3 Überstunden und Gleitzeit
+**Passende `input`-Typen** verbessern Usability & mobile Tastaturen:
 
-| Begriff | Erklärung |
+| Typ | Zweck |
 |---|---|
-| Überstunden | Arbeitszeit über die vertraglich vereinbarte Zeit |
-| Mehrarbeit | Über die tariflich/gesetzlich geregelte Höchstarbeitszeit |
-| Gleitzeit | Flexible Beginn-/Endzeiten innerhalb eines Rahmens |
-| Kernarbeitszeit | Zeit, in der Anwesenheit verpflichtend ist |
-
-**Vergütung Überstunden:**
-
-- Tarifvertrag oder Arbeitsvertrag regelt: Auszahlung oder Freizeitausgleich
-- Ohne Regelung: oft Anspruch auf Vergütung (BGB)
-
-!!! warning "Auszubildende"
-    Auszubildende dürfen **nicht** wie Vollzeitkräfte belastet werden. Jugendarbeitsschutz und BBiG begrenzen Belastung. Überstunden nur in engen Grenzen und mit Zustimmung.
+| `text`, `email`, `tel`, `url` | Text/spezielle Formate |
+| `number`, `date`, `time` | Zahlen, Datum, Uhrzeit |
+| `password` | verdeckte Eingabe |
+| `checkbox`, `radio`, `select` | Auswahl |
 
 ---
 
-## 7.4 Arbeitszeit in der IT
+## 7.2 Client-seitige Validierung
 
-| Szenario | Typische Regelung |
-|---|---|
-| Entwicklung mit Deadlines | Gleitzeit, gelegentliche Überstunden – tariflich geregelt |
-| Support / On-Call | Bereitschaftsdienst, Zuschläge im Tarif |
-| Rechenzentrum | Schichtarbeit, Nachtzuschläge |
-| Homeoffice | Arbeitszeiterfassung seit Rechtsprechung/ Gesetz wichtiger |
+Der Browser kann viel automatisch prüfen – das gibt **schnelles Feedback**:
+
+```html
+<input
+  id="email"
+  name="email"
+  type="email"
+  required
+  maxlength="120"
+  autocomplete="email">
+
+<input
+  id="plz"
+  name="plz"
+  type="text"
+  inputmode="numeric"
+  pattern="\d{5}"
+  title="Bitte 5 Ziffern eingeben">
+```
+
+Ergänzend mit JavaScript für individuelle Regeln und schönere Meldungen:
+
+```js
+const form = document.querySelector("#buchung");
+form.addEventListener("submit", (e) => {
+  if (!form.checkValidity()) {
+    e.preventDefault();
+    zeigeFehler(form);
+  }
+});
+```
+
+!!! warning "Client-Validierung ist nur Komfort"
+    Sie verbessert die UX, ist aber **kein Schutz**: Ein Angreifer kann sie umgehen (DevTools, direkter Request). Die **verbindliche** Prüfung passiert auf dem Server (siehe Kapitel 2).
+
+---
+
+## 7.3 Server-seitige Validierung (PHP)
+
+Auf dem Server wird **jede** Eingabe erneut geprüft – hier entscheidet sich, was gespeichert wird.
+
+```php
+<?php
+$fehler = [];
+
+$name  = trim($_POST['name'] ?? '');
+$email = trim($_POST['email'] ?? '');
+
+if ($name === '') {
+    $fehler['name'] = 'Bitte gib deinen Namen an.';
+}
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    $fehler['email'] = 'Bitte gib eine gültige E-Mail-Adresse an.';
+}
+
+if (empty($fehler)) {
+    // Eingaben sind gültig -> weiterverarbeiten (Kapitel 8)
+    // ...
+} else {
+    // Formular erneut mit Fehlermeldungen anzeigen
+}
+```
+
+!!! danger "Nie dem Client vertrauen"
+    „**Never trust user input.**" Alles, was von außen kommt (`$_POST`, `$_GET`, URLs, APIs), ist potenziell manipuliert. Serverseitig **validieren** (ist der Wert erlaubt?) und beim Ausgeben **escapen** (Kapitel 8).
+
+---
+
+## 7.4 Fehler- & Erfolgszustände anzeigen
+
+Gute Formulare führen den Nutzer freundlich durch Fehler:
+
+- Fehlermeldung **direkt am Feld**, nicht nur als Sammelmeldung oben.
+- Klartext statt Codes: „Bitte gib eine gültige E-Mail an."
+- Für Screenreader verknüpfen: `aria-describedby` auf die Fehlermeldung, `aria-invalid="true"`.
+- Nicht nur Farbe nutzen (Kapitel 4): Text/Icon ergänzen.
+
+```html
+<label for="email">E-Mail</label>
+<input id="email" name="email" type="email"
+       aria-invalid="true" aria-describedby="email-fehler">
+<p id="email-fehler" class="feld-fehler">Bitte gib eine gültige E-Mail-Adresse an.</p>
+```
+
+Bei Erfolg: klare Bestätigung („Dein Termin am 12.07. um 09:00 ist gebucht.") und ggf. nächste Schritte.
+
+---
+
+## 7.5 Zusammenspiel Client + Server
+
+```mermaid
+flowchart LR
+    A[Nutzer füllt Formular] --> B{Client-Validierung}
+    B -- ok --> C[Absenden]
+    B -- Fehler --> A
+    C --> D{Server-Validierung}
+    D -- ok --> E[Speichern & Erfolg]
+    D -- Fehler --> F[Formular mit Fehlern zurück]
+    F --> A
+```
+
+**Beide** Ebenen sind nötig: Client für schnelles Feedback, Server für Verbindlichkeit und Sicherheit.
+
+!!! note "Optional ohne PHP"
+    Wenn kein PHP genutzt wird, übernimmt die serverseitige Validierung ein anderes Backend (z. B. Node, eine API aus Kapitel 8). Das **Prinzip** bleibt identisch.
 
 ---
 

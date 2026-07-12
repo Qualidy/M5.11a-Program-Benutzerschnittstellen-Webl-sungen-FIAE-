@@ -1,24 +1,42 @@
-title: Abrechnung analysieren
+title: Daten von einer API laden & sicher anzeigen
 difficulty: 3
 question: |
-  Vereinfachte Abrechnung Azubi:
+  Schreibe eine JavaScript-Funktion, die Termine vom Endpunkt `GET /api/termine` lädt und als Liste anzeigt. Anforderungen:
 
-  | Position | Betrag |
-  |----------|--------|
-  | Brutto | 1.000 € |
-  | KV AN | − 85 € |
-  | PV AN | − 17 € |
-  | RV AN | − 93 € |
-  | AV AN | − 13 € |
-  | Lohnsteuer | − 0 € |
-  | **Auszahlung** | **792 €** |
+  - `async/await` mit `fetch`
+  - Fehlerbehandlung (Netzwerk-/HTTP-Fehler) mit sichtbarem **Fehlerzustand**
+  - **Leerzustand**, falls keine Termine zurückkommen
+  - sichere Ausgabe (kein XSS)
 
-  1. Stimmt die **Auszahlung** (rechnerisch prüfen)?
-  2. Welcher **Prozentsatz** des Bruttos geht an SV (AN-Anteil)?
-  3. Reicht 792 € Netto für einen Azubi in deiner Region – **3 Argumente** pro/contra?
+  Erkläre kurz, warum du `textContent` statt `innerHTML` verwendest.
 tip: |
-  Summe der Abzüge vom Brutto subtrahieren.
+  Prüfe `res.ok`. Baue die Listenelemente mit `createElement` und setze den Text über `textContent`.
 solution: |
-  1. Ja: 1000 − 208 = 792 €.
-  2. 20,8 % AN-SV-Anteil.
-  3. Abhängig von Wohnkosten, Familienstand, Nebenjob – individuell diskutieren.
+  ```js
+  async function ladeTermine() {
+    const liste = document.querySelector("#liste");
+    setzeZustand("loading", "Termine werden geladen …");
+    try {
+      const res = await fetch("/api/termine");
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const termine = await res.json();
+
+      if (termine.length === 0) {
+        setzeZustand("empty", "Aktuell sind keine Termine frei.");
+        return;
+      }
+
+      liste.replaceChildren();
+      for (const t of termine) {
+        const li = document.createElement("li");
+        li.textContent = `${t.arzt} – ${t.zeitpunkt}`; // sicher
+        liste.appendChild(li);
+      }
+      setzeZustand("success");
+    } catch (fehler) {
+      setzeZustand("error", "Termine konnten nicht geladen werden. Bitte erneut versuchen.");
+    }
+  }
+  ```
+
+  `textContent` gibt die Daten als reinen Text aus. `innerHTML` würde enthaltene Tags/Skripte interpretieren – mit fremden Daten drohte **XSS**. Deshalb `textContent` (oder serverseitig escapen).

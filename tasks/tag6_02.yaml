@@ -1,16 +1,32 @@
-title: Beteiligungsarten
+title: Ladezustand für einen Button
 difficulty: 2
 question: |
-  Ordne die Beispiele der richtigen **Beteiligungsart**:
+  Ein Button „Termine laden" soll beim Klick:
 
-  **Arten:** Informationsrecht, Beratungsrecht, Mitbestimmungsrecht, Mitwirkungsrecht
+  - deaktiviert werden,
+  - seinen Text zu „Wird geladen …" ändern,
+  - ein Statuselement mit der Klasse `status--loading` und passendem Text füllen.
 
-  **Beispiele:**
-  - Einführung einer neuen Zeiterfassungssoftware
-  - Information über wirtschaftliche Lage
-  - Personalplanung für nächstes Jahr
-  - Vorschlag zur Verbesserung der Azubi-Ausbildung
+  Schreibe den JavaScript-Code (mit `addEventListener`). Das eigentliche Laden kannst du mit einem `setTimeout` simulieren.
 tip: |
-  Mitbestimmung = Zustimmung erforderlich bei sozialen Angelegenheiten.
+  Setze `btn.disabled = true` und ändere `btn.textContent`. Nutze eine Hilfsfunktion, um den Statuszustand zu setzen.
 solution: |
-  Zeiterfassung – Mitbestimmung (personalbezogen); Wirtschaft – Information; Personalplanung – Beratung; Ausbildungsvorschlag – Mitwirkung.
+  ```js
+  const btn = document.querySelector("#laden");
+  const status = document.querySelector("#status");
+
+  btn.addEventListener("click", () => {
+    btn.disabled = true;
+    btn.textContent = "Wird geladen …";
+    status.className = "status status--loading";
+    status.textContent = "Freie Termine werden geladen …";
+
+    // Simulierter Ladevorgang
+    setTimeout(() => {
+      status.className = "status status--success";
+      status.textContent = "3 freie Termine gefunden.";
+      btn.disabled = false;
+      btn.textContent = "Termine laden";
+    }, 1500);
+  });
+  ```

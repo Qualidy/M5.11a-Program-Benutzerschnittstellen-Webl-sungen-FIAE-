@@ -1,14 +1,35 @@
-title: Sozialversicherung – Umschüler vs. Azubi
+title: Responsives Kartenraster mit Grid
 difficulty: 2
 question: |
-  Vergleiche die **Sozialversicherungssituation** in zwei Konstellationen:
+  Erstelle mit HTML und CSS ein **Kartenraster** für 6 Termin-Karten, das:
 
-  1. Umschüler beim Bildungsträger (Unterricht + unbezahltes Praktikum)
-  2. Regulärer Azubi mit Ausbildungsvertrag und Ausbildungsvergütung
+  - auf dem **Smartphone 1 Spalte**,
+  - ab **600px 2 Spalten**,
+  - ab **900px 3 Spalten**
 
-  Tabelle: Konstellation | Krankenversicherung | Rentenversicherung | Besonderheiten
+  zeigt. Nutze **CSS Grid** und **Mobile First**. Gib den relevanten CSS-Code an.
 tip: |
-  Nur ein Beschäftigungsverhältnis (Azubi) löst eigene SV-Pflicht aus. Das Umschüler-Praktikum ist unbezahlt.
+  Beginne mit `grid-template-columns: 1fr;` und erweitere per `@media (min-width: ...)`. Vergiss den Viewport-Meta-Tag nicht.
 solution: |
-  Umschüler: keine SV aus Beschäftigung; KV/PV/RV bei ALG-I-Bezug über die Agentur (die Agentur zahlt auch RV-Beiträge); Praktikum unbezahlt, keine Ausbildungsvergütung.
-  Azubi: pflichtversichert in allen fünf Zweigen; Beiträge von AG und AN geteilt (unter Geringverdienergrenze AG allein); UV über den Betrieb, auch in Berufsschulzeiten.
+  ```html
+  <section class="cards">
+    <article class="card">Termin 1</article>
+    <!-- ... weitere Karten ... -->
+  </section>
+  ```
+
+  ```css
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr;   /* mobile: 1 Spalte */
+    gap: 1rem;
+  }
+  @media (min-width: 600px) {
+    .cards { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 900px) {
+    .cards { grid-template-columns: repeat(3, 1fr); }
+  }
+  ```
+
+  Alternativ elegant ohne feste Zahl: `grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));`

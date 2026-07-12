@@ -1,22 +1,22 @@
-title: Beteiligte im dualen System
+title: Funktional oder nicht-funktional?
 difficulty: 1
 question: |
-  Ordne die folgenden Beteiligten ihrer Hauptaufgabe im dualen System zu.
+  Ordne die folgenden Anforderungen zu: **funktionale Anforderung (FA)** oder **nicht-funktionale Anforderung (NFA)**? Begründe bei den NFA kurz, welches Qualitätsziel (Usability, Performance, Sicherheit, Barrierefreiheit) betroffen ist.
 
-  **Beteiligte:** Ausbildungsbetrieb, Berufsschule/Bildungsträger, IHK, Auszubildende Person, Ausbilder
-
-  Erstelle eine Tabelle mit den Spalten:
-  - Beteiligter
-  - Hauptaufgabe (1–2 Sätze)
+  1. Nutzer können sich mit E-Mail und Passwort anmelden.
+  2. Die Startseite ist in unter 2 Sekunden interaktiv.
+  3. Das System versendet nach Bestellung eine Bestätigungs-E-Mail.
+  4. Die gesamte Anwendung ist per Tastatur bedienbar.
+  5. Passwörter werden nur verschlüsselt gespeichert.
+  6. Fehlermeldungen sind für Laien verständlich formuliert.
 tip: |
-  Denke an die zwei Lernorte und die prüfende/beratende Stelle.
+  Frage dich: Beschreibt der Satz, **was** das System tut (FA), oder **wie gut / unter welcher Bedingung** (NFA)?
 solution: |
-  Mögliche Lösung:
-
-  | Beteiligter | Hauptaufgabe |
-  |-------------|--------------|
-  | Ausbildungsbetrieb | Vermittelt betriebliche Praxis, stellt Arbeitsplatz und Ausbilder |
-  | Berufsschule/Bildungsträger | Unterrichtet theoretische und berufsbezogene Inhalte |
-  | IHK | Prüft Betriebe, führt Abschlussprüfung durch, berät |
-  | Auszubildende Person | Lernt berufliche Handlungsfähigkeit, erfüllt Pflichten |
-  | Ausbilder | Plant und leitet die betriebliche Ausbildung |
+  | Nr. | Typ | Qualitätsziel |
+  |---|---|---|
+  | 1 | FA | – |
+  | 2 | NFA | Performance |
+  | 3 | FA | – |
+  | 4 | NFA | Barrierefreiheit |
+  | 5 | NFA | Sicherheit |
+  | 6 | NFA | Usability |

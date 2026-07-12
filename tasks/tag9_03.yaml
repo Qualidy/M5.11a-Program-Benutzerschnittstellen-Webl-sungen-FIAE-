@@ -1,12 +1,34 @@
-title: Digitale Werkzeuge planen
+title: Eine Designentscheidung als ADR festhalten
 difficulty: 3
 question: |
-  Du organisierst dein Lernen für das Modul WISO und parallel Fachinformatik-Inhalte.
+  Euer Team überlegt, ob die Client-seitige Validierung mit **reinem HTML5/JavaScript** oder mit einer **externen Validierungs-Bibliothek** umgesetzt wird.
 
-  1. Wähle **5 digitale Werkzeuge** (Kategorien aus dem Kapitel) und begründe je 1 Satz.
-  2. Nenne **3 Informationsquellen** für WISO und **3** für IT-Fachinhalte.
-  3. Wie prüfst du die **Qualität** einer Online-Quelle? (4 Kriterien)
+  Schreibe ein kurzes **Architecture Decision Record (ADR)** mit den Abschnitten *Status, Kontext, Entscheidung, Alternativen, Konsequenzen*. Begründe deine Entscheidung mit mindestens **zwei** Architekturprinzipien.
 tip: |
-  LMS, Notizen, Kalender, GitHub, Gesetze im Internet.
+  Es gibt keine „einzig richtige" Entscheidung – wichtig ist eine nachvollziehbare Begründung. Verknüpfe sie z. B. mit Einfachheit und Vollständigkeit.
 solution: |
-  Tools: LMS, Notion, Calendar, GitHub, Teams; Quellen: gesetze-im-internet.de, IHK, BIBB / Stack Overflow, DevDocs, Heise; Qualität: Aktualität, Autorität, Zweck, Quellenangaben.
+  Beispiel:
+
+  ```markdown
+  # ADR 002: Client-Validierung mit HTML5 + eigenem JavaScript
+
+  ## Status
+  Akzeptiert (2026-07-12)
+
+  ## Kontext
+  Das Buchungsformular braucht Sofort-Feedback. Der Umfang ist überschaubar (wenige Felder).
+
+  ## Entscheidung
+  Wir nutzen native HTML5-Validierung plus wenig eigenes JavaScript.
+
+  ## Alternativen
+  - Externe Validierungs-Bibliothek (verworfen: zusätzliche Abhängigkeit, mehr Ladezeit)
+
+  ## Konsequenzen
+  + Einfachheit (KISS): keine unnötige Abhängigkeit
+  + Vollständigkeit: alle nötigen Regeln lassen sich abbilden
+  + gute Performance (weniger Code)
+  - eigener Aufwand für individuelle Fehlermeldungen
+  ```
+
+  Bewertung: ADR-Struktur vollständig, Entscheidung klar, mind. zwei Prinzipien als Begründung genannt.

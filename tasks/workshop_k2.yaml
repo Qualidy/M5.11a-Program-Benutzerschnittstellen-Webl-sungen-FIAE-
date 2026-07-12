@@ -1,20 +1,28 @@
-title: Ausbildungsvertrag – Fallarbeit
+title: Schnittstellen-Landkarte für euer Projekt
 difficulty: 4
 question: |
-  **Szenario:** Ein mittelständischer Softwarebetrieb (80 MA) möchte dich zum Fachinformatiker AE ausbilden (Ausbildungsvertrag ab September). Du hast den Vertragsentwurf und ein Gespräch mit dem Ausbilder.
+  **Fortsetzung des Projekts aus Kapitel 1** (Terminbuchung Arztpraxis).
+
+  Ihr habt Anforderungen und Qualitätsziele. Jetzt macht ihr sichtbar, **aus welchen Teilen euer System besteht und wie sie zusammenspielen** – bevor eine Zeile Code entsteht.
 
   ---
 
-  **Aufgabe:**
+  **Aufgabe (Lerngruppe):**
 
-  1. Liste alle **Pflichtinhalte** und markiere, welche du im Gespräch **explizit klären** würdest.
+  1. **Systemkontext-Diagramm:** Zeichnet alle Akteure (Patient, Praxisteam) und angrenzenden Systeme (DB, E-Mail-Dienst, ggf. Kalender). Beschriftet jede Verbindung mit der **Schnittstellenart**.
+  2. **Schnittstellen-Steckbriefe:** Beschreibt für **jede** Schnittstelle kurz: Name, Art, was ausgetauscht wird, Format, wer verantwortlich ist.
+  3. **Verantwortungsmatrix:** Legt in einer Tabelle fest, was **Frontend** und was **Backend** übernimmt (Darstellung, Validierung, Logik, Persistenz, Rechte).
+  4. **Risiko-Check:** An welcher Schnittstelle liegen die größten **Sicherheits-** und **Datenschutzrisiken** (Gesundheitsdaten!)? Notiert je eine Gegenmaßnahme.
 
-  2. Erstelle eine **Vergleichstabelle**: Rechte und Pflichten von **dir** vs. **Betrieb** (mind. 4 je Seite).
-
-  3. Schreibe eine **E-Mail** (max. 15 Zeilen) an den Ausbilder mit höflicher Nachfrage zu fehlenden Vertragsinhalten.
-
-  4. Nenne **3 Situationen**, in denen du die Kammer einbeziehen würdest.
-
-  **Deliverables:** Tabellen + E-Mail-Text
+  **Deliverables:** 1 Diagramm + Steckbrief-Tabelle + Verantwortungsmatrix. Ergänzt damit euer Projektdokument.
+tip: |
+  Nutzt Mermaid, ein Whiteboard oder Papier. Wichtig ist nicht Schönheit, sondern dass jede Übergabestelle einen klaren Vertrag und eine klare Zuständigkeit hat.
 solution: |
-  Vollständige Pflichtinhalte abgehakt; E-Mail professionell und konkret; Kammer bei Unklarheit Vergütung, fehlendem BAP, Kündigungsandrohung ohne Grund.
+  Gutes Ergebnis erfüllt:
+
+  - Diagramm enthält beide menschlichen Rollen + mind. DB und E-Mail-Dienst, jede Kante ist als Schnittstellenart benannt
+  - Für jede Schnittstelle existiert ein Steckbrief mit Format und Verantwortlichem
+  - Verantwortungsmatrix trennt sauber Darstellung/Sofort-Feedback (Frontend) von verbindlicher Validierung/Logik/Persistenz/Rechten (Backend)
+  - Datenschutz der Gesundheitsdaten ist als zentrales Risiko erkannt (z. B. HTTPS, Zugriffsschutz, minimale Datenhaltung)
+
+  Prüffrage: Versteht ein Außenstehender allein anhand eurer Landkarte, wer mit wem wie kommuniziert?

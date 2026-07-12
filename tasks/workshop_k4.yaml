@@ -1,20 +1,30 @@
-title: Arbeitsrecht – Fallanalyse
+title: Barrierefreiheits-Check eures Konzepts
 difficulty: 4
 question: |
-  **Szenario:** Azubi im IT-Betrieb, 8. Monat. Betrieb kündigt wegen „schlechter Leistung in der Berufsschule". Keine schriftliche Abmahnung vorher. Betriebsrat wurde nicht informiert.
+  **Fortsetzung des Projekts** (Terminbuchung Arztpraxis).
+
+  Bevor ihr baut, prüft ihr euer UX-Konzept aus Kapitel 3 systematisch auf Barrieren und plant Gegenmaßnahmen.
 
   ---
 
-  **Aufgabe:**
+  **Aufgabe (Lerngruppe):**
 
-  1. Prüfe: Ist die Kündigung **rechtlich haltbar**? Begründe mit BBiG und BetrVG.
+  1. **Checkliste erstellen:** Leitet aus den vier WCAG-Prinzipien eine **Prüf-Checkliste** (mind. 10 Punkte) für euer Projekt ab.
+  2. **Wireframe-Audit:** Geht eure Wireframes (K3) durch und findet mind. **5 potenzielle Barrieren** (Kontrast, Fokus-Reihenfolge, nur-Farbe-Info, fehlende Labels/Alt-Texte, Tastaturbedienung).
+  3. **Maßnahmenplan:** Notiert zu jeder Barriere eine **konkrete Gegenmaßnahme** und ordnet sie einem WCAG-Prinzip zu.
+  4. **Barrierefreie Fassung:** Überarbeitet **einen** eurer Screens zur „barrierefreien Version" (Kontraste, Fokusreihenfolge, Beschriftungen, Skip-Link).
+  5. **Zielstufe:** Legt fest und begründet, welche WCAG-Stufe (A/AA/AAA) ihr anstrebt.
 
-  2. Welche **Rechte** hat der Azubi?
-
-  3. Erstelle eine **Handlungsempfehlung** in 5 Schritten.
-
-  4. Vergleiche: Was ändert sich rechtlich nach **bestandener Abschlussprüfung** und Übernahme als Junior Developer?
-
-  **Deliverables:** Kurze Gutachten-Stichpunkte (1 Seite)
+  **Deliverables:** Checkliste + Auditliste + Maßnahmenplan + 1 überarbeiteter Screen. Ergänzt euer Projektdokument.
+tip: |
+  Denkt an typische Nutzer eurer Praxis: ältere Menschen, Sehbeeinträchtigte, motorisch Eingeschränkte. Testet euren Papier-Prototyp „nur mit Tastatur gedacht": In welcher Reihenfolge springt der Fokus?
 solution: |
-  Nach der Probezeit ist wichtiger Grund nötig; schlechte Berufsschule allein oft nicht ausreichend; Betriebsrat muss bei Kündigung beteiligt sein; Schritte: Beratung Kammer, Betriebsrat, Anwalt; nach Übernahme KSchG nach Wartezeit, normaler Arbeitsvertrag.
+  Gutes Ergebnis erfüllt:
+
+  - Checkliste deckt alle vier POUR-Prinzipien ab (min. 10 prüfbare Punkte)
+  - Mind. 5 realistische Barrieren im eigenen Konzept gefunden
+  - Zu jeder Barriere eine konkrete, umsetzbare Gegenmaßnahme + Prinzip-Zuordnung
+  - Ein Screen sichtbar verbessert (Kontrast, Labels, Fokus, Skip-Link)
+  - Zielstufe (üblich AA) mit Begründung festgelegt
+
+  Abgrenzung zu den Kurzübungen: Hier wird das **eigene, zusammenhängende Konzept** systematisch auditiert – nicht ein vorgegebenes Snippet.

@@ -1,14 +1,38 @@
-title: Gleitzeit und Überstunden
+title: Server-seitige Validierung schreiben
 difficulty: 3
 question: |
-  Ein Developer hat 40 Std./Woche vertraglich. Diese Woche: 45 Std. wegen Release. Tarif: Überstunden mit Freizeitausgleich innerhalb 3 Monaten.
+  Schreibe eine **server-seitige Validierung** (PHP oder Pseudocode) für ein Buchungsformular mit den Feldern `name`, `email` und `datum`. Regeln:
 
-  1. Sind die **45 Std.** zulässig nach ArbZG (Durchschnitt beachten)?
-  2. Wie werden die **5 Überstunden** typisch abgerechnet?
-  3. Was gilt für einen **Azubi** in derselben Situation?
+  - `name`: nicht leer, max. 100 Zeichen
+  - `email`: gültige E-Mail
+  - `datum`: nicht leer, muss in der **Zukunft** liegen
+
+  Sammle Fehler feldweise. Erkläre, warum diese Prüfung nötig ist, obwohl der Client schon validiert.
 tip: |
-  ArbZG: 48 Std./Woche im 6-Monats-Durchschnitt; Azubi: eingeschränkte Belastung.
+  Nutze `filter_var(..., FILTER_VALIDATE_EMAIL)` und vergleiche das Datum mit „heute". Denke an `trim()` und Standardwerte mit `?? ''`.
 solution: |
-  1. Einmalig 45 Std. kann ok sein, Durchschnitt muss eingehalten werden.
-  2. Freizeitausgleich laut Tarif innerhalb 3 Monaten.
-  3. Azubi: keine volle Belastung wie Vollzeit, Zustimmung und Grenzen beachten.
+  ```php
+  <?php
+  $fehler = [];
+
+  $name  = trim($_POST['name'] ?? '');
+  $email = trim($_POST['email'] ?? '');
+  $datum = trim($_POST['datum'] ?? '');
+
+  if ($name === '' || mb_strlen($name) > 100) {
+      $fehler['name'] = 'Bitte gib einen Namen (max. 100 Zeichen) an.';
+  }
+  if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+      $fehler['email'] = 'Bitte gib eine gültige E-Mail-Adresse an.';
+  }
+  $termin = DateTime::createFromFormat('Y-m-d', $datum);
+  if (!$termin || $termin <= new DateTime('today')) {
+      $fehler['datum'] = 'Bitte wähle ein Datum in der Zukunft.';
+  }
+
+  if (empty($fehler)) {
+      // gültig -> weiterverarbeiten / speichern (Kapitel 8)
+  }
+  ```
+
+  Warum trotzdem nötig? Client-Validierung lässt sich umgehen (DevTools, direkter HTTP-Request, deaktiviertes JS). Nur die **Server**-Prüfung ist verbindlich und schützt Daten und Datenbank.

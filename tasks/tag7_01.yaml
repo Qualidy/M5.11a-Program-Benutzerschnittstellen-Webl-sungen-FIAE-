@@ -1,12 +1,22 @@
-title: Tarifvertrag Grundlagen
+title: Passende input-Typen & Attribute
 difficulty: 1
 question: |
-  Erkläre in **4–5 Sätzen**:
+  Welcher `input`-Typ bzw. welches Attribut passt am besten?
 
-  1. Was ist ein Tarifvertrag?
-  2. Wer schließt ihn?
-  3. Für wen gilt er?
+  1. E-Mail-Adresse eingeben
+  2. Ein Feld, das nicht leer bleiben darf
+  3. Geburtsdatum wählen
+  4. Telefonnummer (mobile Zifferntastatur)
+  5. Ein Feld, das genau 5 Ziffern (PLZ) erlaubt
+
+  Nenne jeweils Typ/Attribut. Warum verbessert ein passender Typ die Usability?
 tip: |
-  Gewerkschaft und Arbeitgeber(seite).
+  HTML5 kennt spezielle Typen wie `email`, `date`, `tel` und Attribute wie `required` und `pattern`.
 solution: |
-  Tarifvertrag = Vereinbarung über Arbeitsbedingungen; zwischen Gewerkschaft und Arbeitgeberverband oder Arbeitgeber; gilt für tarifgebundene Arbeitnehmer im Geltungsbereich; kann Entgelt, Arbeitszeit, Urlaub regeln.
+  1. `type="email"`
+  2. `required`
+  3. `type="date"`
+  4. `type="tel"` (ggf. `inputmode="numeric"`)
+  5. `pattern="\d{5}"` (plus `inputmode="numeric"`)
+
+  Passende Typen blenden auf Mobilgeräten die richtige Tastatur ein, ermöglichen Browser-Validierung und Autofill – das reduziert Fehler und Aufwand für den Nutzer (Usability).

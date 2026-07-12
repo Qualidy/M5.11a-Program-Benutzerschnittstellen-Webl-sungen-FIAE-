@@ -1,18 +1,27 @@
-title: Vier Fachrichtungen vergleichen
+title: Testfälle & Testmatrix erstellen
 difficulty: 2
 question: |
-  Erstelle eine Tabelle mit allen **vier Fachrichtungen** des Fachinformatikers (FIAusbV):
+  Für die Funktion „Termin buchen" sollst du das Testen planen.
 
-  | Fachrichtung | Kurz | 2 typische Tätigkeiten | Typischer Betrieb |
-  |--------------|------|-------------------------|-------------------|
-
-  Fülle die Tabelle vollständig aus.
+  1. Formuliere **4 Testfälle** in der Form *Eingabe → erwartetes Ergebnis* (mind. ein Positiv- und ein Negativfall, z. B. Pflichtfeld leer, Datum in der Vergangenheit).
+  2. Erstelle eine kleine **Cross-Browser-/Responsiveness-Testmatrix** (mind. 2 Browser × 2 Bildschirmgrößen) und erkläre, was du je Zelle prüfst.
 tip: |
-  Die vier Fachrichtungen seit 2020: AE, SI, Daten- und Prozessanalyse (DPA), Digitale Vernetzung (DV).
+  Denke an Grenzfälle: leeres Feld, ungültige E-Mail, bereits vergebener Termin. Bei der Matrix zählt Layout, Bedienbarkeit und Funktion.
 solution: |
-  | Fachrichtung | Kurz | Tätigkeiten | Betrieb |
-  |--------------|------|-------------|---------|
-  | Anwendungsentwicklung | AE | Software entwickeln, Qualität prüfen | Softwarehaus, Agentur |
-  | Systemintegration | SI | Netzwerke, Server administrieren | IT-Dienstleister, Rechenzentrum |
-  | Daten- und Prozessanalyse | DPA | Prozesse/Daten analysieren, optimieren | Beratung, Industrie mit BI |
-  | Digitale Vernetzung | DV | IoT-Systeme planen und betreiben | Produktion, Logistik, Industrie 4.0 |
+  **Testfälle (Beispiel):**
+
+  | Eingabe | Erwartetes Ergebnis |
+  |---|---|
+  | Alle Felder korrekt, freier Termin | Buchung erfolgreich, Bestätigung angezeigt |
+  | Name leer | Fehlermeldung am Feld, keine Buchung |
+  | Ungültige E-Mail | Fehlermeldung, keine Buchung |
+  | Datum in der Vergangenheit | Fehlermeldung, keine Buchung |
+
+  **Testmatrix (Beispiel):**
+
+  | | Chrome (Desktop) | Safari (iPhone) |
+  |---|---|---|
+  | Startseite | Layout, Navigation | kein h-Scroll, Tap-Ziele |
+  | Termin buchen | Formular, Validierung | Formular bedienbar, Tastatur |
+
+  Bewertung: sinnvolle Positiv-/Negativfälle, Matrix deckt Browser × Größe ab mit klarer Prüfabsicht.

@@ -1,20 +1,34 @@
-title: Persönlicher Entwicklungsplan
+title: Abschluss – Testen, Dokumentieren, Übergeben
 difficulty: 4
 question: |
-  **Szenario:** Du bist in der Umschulung, Fachrichtung SI. Vorher: 10 Jahre Logistik. Ziel: IT-Security in 5 Jahren.
+  **Abschluss des Projekts** (Terminbuchung Arztpraxis).
+
+  In diesem finalen Workshop bringt ihr euer Projekt zur **Abnahmereife** – das Gegenstück zu Kapitel 1.
 
   ---
 
-  **Aufgabe:**
+  **Aufgabe (Lerngruppe):**
 
-  1. **SWOT-Analyse** (kurz): Stärken, Schwächen, Chancen, Risiken deines Wegs.
+  1. **Testplan & Durchführung:** Erstellt einen Testplan und führt Tests durch:
+     - mind. 2 **Unit-Tests** (z. B. Validierungsfunktion),
+     - mind. 1 **Integrations-** oder **E2E-Test** (Ablauf „Termin buchen"),
+     - **Responsiveness** + **Cross-Browser** (Testmatrix),
+     - ein **Performance-Check** (z. B. Lighthouse).
+  2. **Auswertung:** Prüft **jedes** eurer Akzeptanzkriterien aus Kapitel 1 und dokumentiert das Ergebnis (✅/⚠️/❌) inkl. Prüfmethode.
+  3. **Dokumentation:** Schreibt **README** (inkl. Install/Deploy) **und** eine kurze **Nutzerhilfe** („So buchst du einen Termin").
+  4. **Übergabe:** Füllt die Übergabe-Checkliste aus und listet **bekannte Einschränkungen/offene Punkte** transparent auf.
+  5. **Abnahme-Präsentation:** Präsentiert das Ergebnis (5–10 Min.), als würdet ihr es dem Auftraggeber übergeben.
 
-  2. **Entwicklungsplan** Tabelle: Zeitrahmen (6 Mon / 1 J / 3 J / 5 J) | Ziel | Maßnahme | Nachweis.
-
-  3. **Lebenslanges Lernen:** Welche Routine (wöchentlich/monatlich) hältst du ein?
-
-  4. **Reflexion:** Wie nutzt du WISO-Kenntnisse (Arbeitsrecht, Tarif, Entgelt) auch in der IT-Karriere?
-
-  **Deliverables:** SWOT + Entwicklungsplan (1–2 Seiten)
+  **Deliverables:** Testplan + Ergebnisse, Auswertungstabelle gegen Akzeptanzkriterien, README + Nutzerhilfe, ausgefüllte Übergabe-Checkliste, Kurzpräsentation.
+tip: |
+  Vergleicht bewusst mit eurem Kapitel-1-Dokument: Habt ihr geliefert, was ihr versprochen habt? Seid bei offenen Punkten ehrlich – transparente Einschränkungen sind professioneller als versteckte Fehler.
 solution: |
-  SWOT berücksichtigt Vorerfahrung Logistik; Plan realistisch mit Security-Zertifikaten; Lernroutine z. B. 5 Std./Monat Security-News + Labs; WISO: Arbeitsvertrag prüfen, BR/JAV, Entgelt verstehen, Mitbestimmung bei IT-Einführungen.
+  Gutes Ergebnis erfüllt:
+
+  - Testplan deckt Unit-, Integrations-/E2E-, Responsiveness-, Cross-Browser- und Performance-Prüfung ab
+  - Jedes Akzeptanzkriterium aus K1 ist ausgewertet (mit Prüfmethode und Ergebnis)
+  - README **und** Nutzerhilfe vorhanden, für Außenstehende verständlich
+  - Übergabe-Checkliste ausgefüllt, offene Punkte transparent
+  - Abnahme-Präsentation stellt Anforderung → Umsetzung → Nachweis dar
+
+  Abgrenzung zu den Kurzübungen: Hier wird das **komplette Projekt** getestet, dokumentiert und übergabefertig gemacht – die Synthese aller Kapitel, nicht eine Einzelaufgabe. Dieser Ablauf entspricht der Struktur der Abschluss-/Projektarbeit.

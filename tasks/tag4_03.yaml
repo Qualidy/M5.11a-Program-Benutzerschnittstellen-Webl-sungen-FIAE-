@@ -1,12 +1,34 @@
-title: Arbeitsschutz im IT-Betrieb
+title: Nicht barrierefreies HTML reparieren
 difficulty: 3
 question: |
-  Ein Auszubildender (17 Jahre) soll regelmäßig bis 22 Uhr im Rechenzentrum Schichten übernehmen.
+  Der folgende Code funktioniert nur mit der Maus und ist für Screenreader problematisch. Schreibe ihn **barrierefrei** um und begründe jede Änderung.
 
-  1. Welche **Gesetze** sind relevant?
-  2. Welche **Regelungen** könnten verletzt werden?
-  3. Welche **Schritte** würdest du als Azubi einleiten?
+  ```html
+  <div class="nav">
+    <div class="logo"><img src="logo.png"></div>
+    <div class="menu">
+      <span onclick="go('start')">Start</span>
+      <span onclick="go('termine')">Termine</span>
+    </div>
+  </div>
+  <div class="title">Termin buchen</div>
+  <div class="btn" onclick="submit()">Buchen</div>
+  ```
 tip: |
-  JArbSchG: Nachtarbeit und Arbeitszeit für unter 18.
+  Nutze semantische Elemente (`nav`, `a`/`button`, `h1`), gib dem Logo-Bild ein `alt`, und ersetze klickbare `div`/`span` durch tastaturbedienbare Elemente.
 solution: |
-  JArbSchG, ArbZG, BBiG; Nachtarbeit verboten, Arbeitszeitgrenzen; Gespräch Ausbilder, JAV, Betriebsrat, ggf. Kammer/ Gewerkschaft.
+  ```html
+  <header>
+    <a href="/" class="logo"><img src="logo.png" alt="Praxis Musterstadt – Startseite"></a>
+    <nav aria-label="Hauptnavigation">
+      <a href="/start">Start</a>
+      <a href="/termine">Termine</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Termin buchen</h1>
+    <button type="submit" onclick="submit()">Buchen</button>
+  </main>
+  ```
+
+  Begründung: `nav`/`header`/`main` als Landmarks; Links statt klickbarer `span` (per Tastatur erreichbar, korrekte Rolle); `<button>` statt klickbarem `div` (Enter/Space, Fokus, Rolle); Logo mit aussagekräftigem `alt`; `<h1>` als echte Überschrift statt optischem `div`.

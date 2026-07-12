@@ -1,4 +1,4 @@
-# Kapitel 9 – Lern- und Arbeitstechniken
+# Kapitel 9 – Architekturprinzipien & Dokumentation
 
 <div class="kurs-progress">
   <div class="step done"></div>
@@ -16,97 +16,115 @@
 <div class="lernziele" markdown>
 <h3>Was du in diesem Kapitel lernst</h3>
 
-- Welche modernen Lern- und Arbeitstechniken für die Umschulung geeignet sind
-- Wie selbstgesteuertes Lernen im Online-Unterricht funktioniert
-- Welche digitale Werkzeuge und Informationsquellen du beruflich sinnvoll nutzen kannst
+- Warum **Architekturprinzipien** guten Code langfristig wartbar machen
+- Die Prinzipien **Modularität, Entkopplung, Abstraktion, Einfachheit, Vollständigkeit, Parallelität**
+- Wie sich diese Prinzipien konkret in einer Weblösung zeigen
+- Wie du **Designentscheidungen dokumentierst** (z. B. mit Architecture Decision Records, ADR)
 </div>
 
 ---
 
 ## So gehst du vor
 
-1. Lies die Kapitelinhalte und probiere mindestens eine neue Methode aus.
-2. Bearbeite die **Kurzübungen** der Reihe nach – von Grundlagen bis Experte.
-3. Arbeite die **Workshop-Aufgabe** durch. Sie vertieft das Gelernte an einem zusammenhängenden Szenario.
+1. Lies die Inhalte und verbinde jedes Prinzip mit einem Beispiel aus deinem Projekt.
+2. Bearbeite die **Kurzübungen** der Reihe nach.
+3. Arbeite den **Workshop** durch – dort dokumentiert ihr eure Architektur und Entscheidungen.
 
 ---
 
-## 9.1 Selbstgesteuertes Lernen
+## 9.1 Warum Architekturprinzipien?
 
-In der **Umschulung** – besonders in der **Online-Unterrichtsphase** – trägst du die Hauptverantwortung für deinen Lernfortschritt. **Selbstgesteuertes Lernen** bedeutet:
+Ein Projekt wächst. Ohne Struktur wird aus Code schnell ein „großer Matschklumpen" (Big Ball of Mud): Alles hängt mit allem zusammen, jede Änderung bricht etwas anderes. **Architekturprinzipien** helfen, Software so zu strukturieren, dass sie **verständlich, änderbar und testbar** bleibt.
 
-| Element | Praxis |
-|---|---|
-| Zielsetzung | Was muss ich diese Woche / diesen Monat erreichen? |
-| Planung | Lernzeiten blocken, Puffer einplanen |
-| Durchführung | Material lesen, Übungen, Videos, Peer-Learning |
-| Überwachung | Bin ich im Plan? Was fehlt noch? |
-| Anpassung | Methode oder Tempo ändern, wenn nötig |
+!!! info "Roter Faden"
+    Viele Prinzipien kennst du schon aus früheren Kapiteln: die Schichten (K8), gekapselter Datenzugriff (K8), kleine Funktionen (K6), Trennung von Struktur/Gestaltung (K5). Hier bekommen sie Namen und System.
+
+---
+
+## 9.2 Die sechs Prinzipien
+
+| Prinzip | Kurz | Beispiel in einer Weblösung |
+|---|---|---|
+| **Modularität** | System in klar abgegrenzte Bausteine teilen | UI-Komponenten, `terminApi.js`, Validierungsmodul |
+| **Entkopplung** | Bausteine möglichst unabhängig, über Schnittstellen verbunden | Frontend kennt nur die API, nicht die DB |
+| **Abstraktion** | Details hinter einer einfachen Schnittstelle verbergen | `ladeTermine()` statt überall `fetch`-Details |
+| **Einfachheit** | so einfach wie möglich, keine unnötige Komplexität (KISS) | keine Bibliothek für 3 Zeilen Code |
+| **Vollständigkeit** | alle nötigen Fälle abdecken (auch Fehler/Leer) | Zustände Laden/Erfolg/Fehler/Leer (K6) |
+| **Parallelität** | Unabhängiges kann gleichzeitig ablaufen/entwickelt werden | Team baut Frontend & Backend parallel dank klarer API |
+
+!!! tip "Merkhilfe"
+    **Modularität + Entkopplung + Abstraktion** = „teile in Bausteine, halte sie unabhängig, verstecke die Details." **Einfachheit + Vollständigkeit** = „so einfach wie möglich, aber vollständig." **Parallelität** = „klare Schnittstellen ermöglichen gleichzeitiges Arbeiten."
+
+---
+
+## 9.3 Prinzipien im Frontend
+
+```mermaid
+flowchart TD
+    A[UI-Komponenten<br/>Darstellung] --> B[Services / API-Modul<br/>Datenzugriff]
+    B --> C[Backend-API]
+    A -.nutzt nur.-> B
+```
+
+- **Trennung der Zuständigkeiten (Separation of Concerns):** Darstellung, Logik und Datenzugriff sind getrennt.
+- **Wiederverwendbare Komponenten:** ein `card`- oder `button`-Baustein statt Copy-Paste.
+- **Eine Quelle der Wahrheit (Single Source of Truth):** der Zustand liegt an einer Stelle, nicht mehrfach kopiert.
+- **DRY (Don't Repeat Yourself):** gemeinsame Logik in eine Funktion.
+
+!!! warning "Balance halten"
+    Prinzipien können sich widersprechen. Extreme Modularität kann die **Einfachheit** verletzen (zu viele winzige Teile). Gute Architektur ist **Abwägung** – und genau diese Abwägung dokumentierst du.
+
+---
+
+## 9.4 Designentscheidungen dokumentieren
+
+Warum habt ihr euch für Ansatz A und gegen B entschieden? In sechs Monaten weiß das niemand mehr – **außer** ihr habt es festgehalten. Ein bewährtes Format ist das **Architecture Decision Record (ADR)**: ein kurzes Dokument pro wichtiger Entscheidung.
+
+```markdown
+# ADR 001: Datenaustausch über REST-API mit JSON
+
+## Status
+Akzeptiert (2026-07-12)
+
+## Kontext
+Frontend und Backend werden getrennt entwickelt und müssen Termindaten austauschen.
+
+## Entscheidung
+Wir nutzen eine REST-API mit JSON über HTTPS.
+
+## Alternativen
+- Server-seitig gerendertes HTML (verworfen: erschwert parallele Entwicklung)
+- GraphQL (verworfen: zu komplex für den kleinen Umfang → Einfachheit)
+
+## Konsequenzen
++ Frontend & Backend parallel entwickelbar (Parallelität, Entkopplung)
++ API auch für andere Clients nutzbar
+- Zusätzliche Validierung auf beiden Seiten nötig
+```
+
+!!! success "Gute Doku-Regeln"
+    - **Warum**, nicht nur **was** (das „Was" steht im Code).
+    - Kurz und auffindbar (im Repo, z. B. Ordner `docs/adr/`).
+    - Bei jeder wichtigen Abwägung ein Eintrag – nicht für Trivialitäten.
+
+---
+
+## 9.5 Beispiel: Architektur des Projekts
 
 ```mermaid
 flowchart LR
-    Z([Ziele]) --> P([Planung])
-    P --> D([Durchführung])
-    D --> U([Überwachung])
-    U --> A([Anpassung])
-    A --> P
+    subgraph Client
+      UI[UI-Komponenten] --> API[terminApi.js]
+    end
+    subgraph Server
+      C[Controller/Route] --> V[Validierung]
+      V --> R[Repository]
+      R --> DB[(termine)]
+    end
+    API -->|HTTP JSON| C
 ```
 
----
-
-## 9.2 Lernmethoden für Fachinhalte und WISO
-
-| Methode | Beschreibung | Geeignet für |
-|---|---|---|
-| Pomodoro | 25 Min. fokussiert, 5 Min. Pause | Konzentriertes Lesen, Übungen |
-| Active Recall | Selbst abfragen statt nur lesen | Prüfungsvorbereitung |
-| Cornell-Methode | Notizen mit Kernfragen-Spalte | WISO, Fachtheorie |
-| Lerngruppen | Discord, Teams, Präsenz | Erklären, diskutieren, motivieren |
-| Spaced Repetition | Wiederholung in Abständen | Vokabeln, Definitionen, Paragraphen |
-| Praxisprojekte | Kleine IT-Projekte parallel | Programmierung, Netzwerk |
-
-!!! tip "Online-Unterricht"
-    Kamera an (wenn möglich), feste Lernzeiten, Ablenkungen minimieren. **Lernumgebung** wie Arbeitsplatz einrichten – nicht vom Sofa lernen.
-
----
-
-## 9.3 Digitale Werkzeuge
-
-| Kategorie | Beispiele | Nutzen |
-|---|---|---|
-| Lernplattform | Moodle, LMS des Trägers | Material, Abgaben, Tests |
-| Notizen | Notion, Obsidian, OneNote | Strukturierte Wissensbasis |
-| Kalender | Google Calendar, Outlook | Lern- und Prüfungsplanung |
-| Code & IT | GitHub, VS Code, Docker | Fachpraxis, Portfolio |
-| Kommunikation | Teams, Slack, Discord | Lerngruppe, Betrieb |
-| Zeiterfassung | Toggl, simple Listen | Selbstreflexion Lernzeit |
-
----
-
-## 9.4 Beruflich relevante Informationsquellen
-
-| Quelle | Inhalt |
-|---|---|
-| IHK / HWK | Ausbildung, Prüfung, Verträge |
-| BIBB | Ausbildungsordnungen, Berufsinfos |
-| Gesetze im Internet (gesetze-im-internet.de) | BBiG, ArbZG, BetrVG |
-| Stack Overflow, DevDocs | Technische Fragen |
-| Heise, Golem, t3n | IT-News, Trends |
-| Fachbücher / Open Textbooks | Tieferes Verständnis |
-
-**Quellen kritisch prüfen:** Aktualität, Autorität, Zweck (Werbung vs. Information).
-
----
-
-## 9.5 Arbeitstechniken im Betrieb
-
-| Technik | Beschreibung |
-|---|---|
-| Ticket-Systeme | Jira, Redmine – Aufgaben strukturieren |
-| Dokumentation | Confluence, Wikis – Wissen festhalten |
-| Timeboxing | Feste Zeitfenster für Tasks |
-| Priorisierung | MoSCoW, Eisenhower-Matrix |
-| Berichtsheft digital | Apps oder Vorlagen der Kammer |
+Jeder Baustein hat **eine** Aufgabe, Verbindungen laufen über klare Schnittstellen. So bleibt das System testbar (Kapitel 10) und erweiterbar.
 
 ---
 
