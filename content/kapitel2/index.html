@@ -1,0 +1,1265 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://qualidy.github.io/M5.11a-Program-Benutzerschnittstellen-Webl-sungen-FIAE-/content/kapitel2/">
+      
+      
+        <link rel="prev" href="../kapitel1/">
+      
+      
+        <link rel="next" href="../kapitel3/">
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.18">
+    
+    
+      
+        <title>Kapitel 2 – Schnittstellenarten & Abgrenzung - M5.11a: Benutzerschnittstellen & Weblösungen</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=DM+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"DM Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/theme.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/grid.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/logo.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/video_admonition.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/mermaid.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#kapitel-2-schnittstellenarten-abgrenzung" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="M5.11a: Benutzerschnittstellen &amp; Weblösungen" class="md-header__button md-logo" aria-label="M5.11a: Benutzerschnittstellen & Weblösungen" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            M5.11a: Benutzerschnittstellen & Weblösungen
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Kapitel 2 – Schnittstellenarten & Abgrenzung
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Übersicht
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel1/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 1 – Anforderungen & Qualitätsziele
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 2 – Schnittstellenarten & Abgrenzung
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel3/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 3 – UI/UX-Design & Informationsarchitektur
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel4/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 4 – Barrierefreie Gestaltung
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel5/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 5 – HTML5 & CSS3
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel6/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 6 – JavaScript & Interaktivität
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel7/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 7 – Formulare & Validierung
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel8/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 8 – Datenanbindung & APIs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel9/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 9 – Architekturprinzipien & Dokumentation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel10/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 10 – Testen, Doku & Übergabe
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="M5.11a: Benutzerschnittstellen &amp; Weblösungen" class="md-nav__button md-logo" aria-label="M5.11a: Benutzerschnittstellen & Weblösungen" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    M5.11a: Benutzerschnittstellen & Weblösungen
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Übersicht
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 1 – Anforderungen & Qualitätsziele
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 2 – Schnittstellenarten & Abgrenzung
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 2 – Schnittstellenarten & Abgrenzung
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#was-du-in-diesem-kapitel-lernst" class="md-nav__link">
+    <span class="md-ellipsis">
+      Was du in diesem Kapitel lernst
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#so-gehst-du-vor" class="md-nav__link">
+    <span class="md-ellipsis">
+      So gehst du vor
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#21-was-ist-eine-schnittstelle" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 Was ist eine Schnittstelle?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-mensch-maschine-schnittstelle-mmi-hmi" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 Mensch-Maschine-Schnittstelle (MMI / HMI)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-software-schnittstelle-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 Software-Schnittstelle (API)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24-datenschnittstelle" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 Datenschnittstelle
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#25-hardware-schnittstelle" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.5 Hardware-Schnittstelle
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#26-zustandigkeiten-abgrenzung" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.6 Zuständigkeiten &amp; Abgrenzung
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kurzubungen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kurzübungen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#workshop" class="md-nav__link">
+    <span class="md-ellipsis">
+      Workshop
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 3 – UI/UX-Design & Informationsarchitektur
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 4 – Barrierefreie Gestaltung
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 5 – HTML5 & CSS3
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 6 – JavaScript & Interaktivität
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 7 – Formulare & Validierung
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 8 – Datenanbindung & APIs
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 9 – Architekturprinzipien & Dokumentation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 10 – Testen, Doku & Übergabe
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="kapitel-2-schnittstellenarten-abgrenzung">Kapitel 2 – Schnittstellenarten &amp; Abgrenzung<a class="headerlink" href="#kapitel-2-schnittstellenarten-abgrenzung" title="Permanent link">&para;</a></h1>
+<div class="kurs-progress">
+  <div class="step done"></div>
+  <div class="step active"></div>
+  <div class="step"></div>
+  <div class="step"></div>
+  <div class="step"></div>
+  <div class="step"></div>
+  <div class="step"></div>
+  <div class="step"></div>
+  <div class="step"></div>
+  <div class="step"></div>
+</div>
+
+<div class="lernziele">
+<h3 id="was-du-in-diesem-kapitel-lernst">Was du in diesem Kapitel lernst<a class="headerlink" href="#was-du-in-diesem-kapitel-lernst" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Was eine <strong>Schnittstelle</strong> ist und warum Software fast nur aus Schnittstellen besteht</li>
+<li>Die vier wichtigen Schnittstellenarten: <strong>Mensch-Maschine</strong>, <strong>Software</strong>, <strong>Daten</strong>, <strong>Hardware</strong></li>
+<li>Wie du <strong>Zuständigkeiten</strong> und <strong>Abgrenzungen</strong> zwischen Systemteilen klar definierst</li>
+<li>Wie ein <strong>Systemkontext-Diagramm</strong> hilft, „Wer redet mit wem?" sichtbar zu machen</li>
+</ul>
+</div>
+<hr />
+<h2 id="so-gehst-du-vor">So gehst du vor<a class="headerlink" href="#so-gehst-du-vor" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Lies die Kapitelinhalte und ordne für ein Beispielsystem die Schnittstellen ein.</li>
+<li>Bearbeite die <strong>Kurzübungen</strong> der Reihe nach.</li>
+<li>Arbeite die <strong>Workshop-Aufgabe</strong> durch – dort grenzt ihr die Schnittstellen eures Projekts sauber ab.</li>
+</ol>
+<hr />
+<h2 id="21-was-ist-eine-schnittstelle">2.1 Was ist eine Schnittstelle?<a class="headerlink" href="#21-was-ist-eine-schnittstelle" title="Permanent link">&para;</a></h2>
+<p>Eine <strong>Schnittstelle</strong> (engl. <em>interface</em>) ist eine definierte Übergabestelle, an der zwei Teile aufeinandertreffen und Informationen austauschen. Wichtig ist der <strong>Vertrag</strong> (Contract): Was wird übergeben, in welchem Format, wer ist verantwortlich? Solange sich beide Seiten an den Vertrag halten, können sie unabhängig voneinander entwickelt und ausgetauscht werden.</p>
+<div class="admonition info">
+<p class="admonition-title">Warum Schnittstellen zentral sind</p>
+<p>Gute Schnittstellen ermöglichen <strong>Entkopplung</strong>: Du kannst z. B. das Frontend neu bauen, ohne die Datenbank anzufassen – solange die API-Schnittstelle gleich bleibt. Mehr dazu in Kapitel 9.</p>
+</div>
+<hr />
+<h2 id="22-mensch-maschine-schnittstelle-mmi-hmi">2.2 Mensch-Maschine-Schnittstelle (MMI / HMI)<a class="headerlink" href="#22-mensch-maschine-schnittstelle-mmi-hmi" title="Permanent link">&para;</a></h2>
+<p>Die <strong>Mensch-Maschine-Schnittstelle</strong> ist alles, worüber ein Mensch mit dem System interagiert – bei Weblösungen die <strong>grafische Benutzeroberfläche (GUI)</strong> im Browser.</p>
+<ul>
+<li><strong>Eingabe:</strong> Klicks, Tastatur, Touch, Sprache</li>
+<li><strong>Ausgabe:</strong> Bildschirm, Töne, haptisches Feedback</li>
+<li><strong>Ziel:</strong> effizient, verständlich, barrierefrei (siehe Kapitel 3 &amp; 4)</li>
+</ul>
+<p>Dies ist die Schnittstelle, um die es in diesem Modul hauptsächlich geht – aber sie steht nie allein.</p>
+<hr />
+<h2 id="23-software-schnittstelle-api">2.3 Software-Schnittstelle (API)<a class="headerlink" href="#23-software-schnittstelle-api" title="Permanent link">&para;</a></h2>
+<p>Eine <strong>Software-Schnittstelle</strong> verbindet Programme oder Programmteile miteinander. Der wichtigste Vertreter im Web ist die <strong>API</strong> (Application Programming Interface), oft als <strong>REST-API</strong> über HTTP.</p>
+<pre class="mermaid"><code>flowchart LR
+    A([Frontend / Browser]) --&gt;|HTTP-Request GET /termine| B([Backend / API])
+    B --&gt;|JSON-Response| A</code></pre>
+<p>Das Frontend „weiß" nicht, wie das Backend intern arbeitet – es kennt nur den <strong>Vertrag</strong> der API (Endpunkte, Parameter, Antwortformat). Details folgen in Kapitel 8.</p>
+<hr />
+<h2 id="24-datenschnittstelle">2.4 Datenschnittstelle<a class="headerlink" href="#24-datenschnittstelle" title="Permanent link">&para;</a></h2>
+<p>Eine <strong>Datenschnittstelle</strong> regelt den Austausch von <strong>Daten</strong> zwischen Systemen oder Komponenten – über Datenformate und Speicher.</p>
+<table>
+<thead>
+<tr>
+<th>Beispiel</th>
+<th>Format / Technik</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Datenaustausch Web ↔ Server</td>
+<td>JSON, XML</td>
+</tr>
+<tr>
+<td>Import/Export</td>
+<td>CSV, XLSX</td>
+</tr>
+<tr>
+<td>Datenbankzugriff</td>
+<td>SQL (z. B. MySQL, PostgreSQL)</td>
+</tr>
+<tr>
+<td>Konfiguration</td>
+<td>YAML, JSON, <code>.env</code></td>
+</tr>
+</tbody>
+</table>
+<p>Entscheidend ist ein <strong>klar definiertes Format</strong>: Welche Felder, welche Datentypen, welche Pflichtangaben? Ein CSV-Export ist nur nützlich, wenn beide Seiten dieselbe Struktur erwarten.</p>
+<hr />
+<h2 id="25-hardware-schnittstelle">2.5 Hardware-Schnittstelle<a class="headerlink" href="#25-hardware-schnittstelle" title="Permanent link">&para;</a></h2>
+<p>Eine <strong>Hardware-Schnittstelle</strong> verbindet Software mit physischen Geräten. Im Web meist über Geräte-APIs des Browsers abstrahiert.</p>
+<table>
+<thead>
+<tr>
+<th>Hardware</th>
+<th>Zugriff im Web (Beispiel)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kamera / Mikrofon</td>
+<td><code>getUserMedia()</code></td>
+</tr>
+<tr>
+<td>Standort (GPS)</td>
+<td>Geolocation API</td>
+</tr>
+<tr>
+<td>Drucker</td>
+<td>Druckdialog / <code>window.print()</code></td>
+</tr>
+<tr>
+<td>USB / Bluetooth-Gerät</td>
+<td>WebUSB / Web Bluetooth (eingeschränkt)</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Sicherheit &amp; Berechtigungen</p>
+<p>Der Zugriff auf Hardware erfordert i. d. R. eine <strong>ausdrückliche Nutzererlaubnis</strong> und funktioniert meist nur über HTTPS. Plane das früh ein.</p>
+</div>
+<hr />
+<h2 id="26-zustandigkeiten-abgrenzung">2.6 Zuständigkeiten &amp; Abgrenzung<a class="headerlink" href="#26-zustandigkeiten-abgrenzung" title="Permanent link">&para;</a></h2>
+<p>Wenn viele Teile zusammenspielen, muss klar sein: <strong>Wer ist wofür verantwortlich?</strong> Sonst entstehen doppelte Logik, Sicherheitslücken oder „das dachte ich, macht ihr".</p>
+<p><strong>Typische Abgrenzung in einer Weblösung:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Verantwortung</th>
+<th>Frontend (Client)</th>
+<th>Backend (Server)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Darstellung / Layout</td>
+<td>✅</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Sofort-Feedback / UX-Validierung</td>
+<td>✅</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Verbindliche Validierung</td>
+<td>(unterstützend)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Geschäftslogik</td>
+<td>–</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Datenbankzugriff</td>
+<td>–</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Rechte &amp; Authentifizierung prüfen</td>
+<td>(Anzeige)</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition danger">
+<p class="admonition-title">Merksatz zur Sicherheit</p>
+<p><strong>Client-Prüfungen sind nur Komfort – die verbindliche Prüfung passiert immer im Backend.</strong> Ein Angreifer kann das Frontend umgehen. (Mehr dazu in Kapitel 7 &amp; 8.)</p>
+</div>
+<p><strong>Systemkontext-Diagramm</strong> – zeigt das System und seine Schnittstellen nach außen:</p>
+<pre class="mermaid"><code>flowchart TD
+    U([Patient]) --&gt;|GUI| S[Terminbuchungs-System]
+    M([Praxisteam]) --&gt;|GUI| S
+    S --&gt;|API| K[(Kalender/DB)]
+    S --&gt;|Daten| E([E-Mail-Dienst])</code></pre>
+<p>So ein Diagramm macht auf einen Blick klar, welche Schnittstellen es gibt und wer jeweils verantwortlich ist.</p>
+<hr />
+<h2 id="kurzubungen">Kurzübungen<a class="headerlink" href="#kurzubungen" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary><span class="task-level task-level--1">Grundlagen</span> Schnittstellenarten zuordnen</summary>
+<p>Ordne jede Situation der passenden Schnittstellenart zu: <strong>Mensch-Maschine</strong>, <strong>Software (API)</strong>, <strong>Daten</strong> oder <strong>Hardware</strong>.</p>
+<ol>
+<li>Ein Nutzer klickt im Browser auf „Termin buchen".</li>
+<li>Das Frontend ruft <code>GET /api/termine</code> auf und erhält JSON zurück.</li>
+<li>Die App exportiert die Terminliste als CSV-Datei.</li>
+<li>Der Nutzer scannt einen QR-Code mit der Handykamera.</li>
+<li>Das Backend liest Termine mit einer SQL-Abfrage aus der Datenbank.</li>
+</ol>
+<details class="info">
+<summary>Tipp</summary>
+<p>Frage: Interagiert hier ein Mensch, zwei Programme, ein Datenformat/Speicher oder ein physisches Gerät?</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<ol>
+<li>Mensch-Maschine-Schnittstelle (GUI)</li>
+<li>Software-Schnittstelle (API)</li>
+<li>Datenschnittstelle (Export-Format CSV)</li>
+<li>Hardware-Schnittstelle (Kamera)</li>
+<li>Datenschnittstelle (Datenbankzugriff über SQL)</li>
+</ol>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--2">Fortgeschritten</span> Verantwortlichkeiten abgrenzen</summary>
+<p>Für eine Web-Anwendung mit <strong>Frontend</strong> und <strong>Backend</strong> sollst du festlegen, <strong>wer</strong> jeweils verantwortlich ist. Erstelle eine Tabelle mit den Spalten <em>Aufgabe</em>, <em>Frontend</em>, <em>Backend</em> und markiere die Zuständigkeit.</p>
+<p>Aufgaben:</p>
+<ol>
+<li>Eingabefeld rot färben, wenn E-Mail ungültig aussieht</li>
+<li>Prüfen, ob die E-Mail wirklich gültig ist und gespeichert werden darf</li>
+<li>Passwort in der Datenbank speichern</li>
+<li>Ladeanzeige während des Speicherns zeigen</li>
+<li>Prüfen, ob der Nutzer die Berechtigung für die Aktion hat</li>
+</ol>
+<details class="info">
+<summary>Tipp</summary>
+<p>Denke an den Merksatz: Client-Prüfungen sind Komfort, die verbindliche Prüfung passiert im Backend.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<table>
+<thead>
+<tr>
+<th>Aufgabe</th>
+<th>Frontend</th>
+<th>Backend</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Feld rot färben (Sofort-Feedback)</td>
+<td>✅</td>
+<td>–</td>
+</tr>
+<tr>
+<td>2. Verbindliche E-Mail-Validierung</td>
+<td>(unterstützend)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>3. Passwort speichern</td>
+<td>–</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>4. Ladeanzeige</td>
+<td>✅</td>
+<td>–</td>
+</tr>
+<tr>
+<td>5. Berechtigung prüfen</td>
+<td>(Anzeige)</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<p>Kernaussage: Darstellung und Sofort-Feedback = Frontend; verbindliche Validierung, Persistenz und Rechteprüfung = Backend.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--3">Experte</span> Systemkontext-Diagramm lesen und ergänzen</summary>
+<p>Gegeben ist ein Web-Shop. Zeichne (als Skizze oder Mermaid-Diagramm) ein <strong>Systemkontext-Diagramm</strong> mit den beteiligten Akteuren und Systemen und <strong>beschrifte jede Verbindung mit der Schnittstellenart</strong>.</p>
+<p>Beteiligte: Kunde, Shop-Anwendung, Produktdatenbank, Zahlungsdienstleister (extern), Versanddienst (extern), Kundenkamera (für Produktfotos bei Retoure).</p>
+<p>Beantworte anschließend: An welcher Schnittstelle ist die <strong>Eingabevalidierung</strong> besonders kritisch und warum?</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Externe Dienste sprichst du über APIs an, die Datenbank über eine Datenschnittstelle, den Menschen über die GUI, die Kamera über eine Hardware-Schnittstelle.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Beispielhafte Lösung:</p>
+<pre class="mermaid"><code>flowchart TD
+    K([Kunde]) --&gt;|GUI Mensch-Maschine| S[Shop-Anwendung]
+    K --&gt;|Hardware: Kamera| S
+    S --&gt;|Datenschnittstelle SQL| DB[(Produkt-DB)]
+    S --&gt;|API| P([Zahlungsdienstleister])
+    S --&gt;|API| V([Versanddienst])</code></pre>
+<p>Die Eingabevalidierung ist an der <strong>GUI-/Server-Grenze</strong> besonders kritisch: Alle Daten, die vom Kunden kommen, müssen <strong>serverseitig</strong> validiert und beim Ausgeben escaped werden (Schutz vor SQL-Injection und XSS). Auch API-Antworten externer Dienste sollten nicht blind vertraut werden.</p>
+</details>
+</details>
+<hr />
+<h2 id="workshop">Workshop<a class="headerlink" href="#workshop" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary><span class="task-level task-level--4">Workshop</span> Schnittstellen-Landkarte für euer Projekt</summary>
+<p><strong>Fortsetzung des Projekts aus Kapitel 1</strong> (Terminbuchung Arztpraxis).</p>
+<p>Ihr habt Anforderungen und Qualitätsziele. Jetzt macht ihr sichtbar, <strong>aus welchen Teilen euer System besteht und wie sie zusammenspielen</strong> – bevor eine Zeile Code entsteht.</p>
+<hr />
+<p><strong>Aufgabe (Lerngruppe):</strong></p>
+<ol>
+<li><strong>Systemkontext-Diagramm:</strong> Zeichnet alle Akteure (Patient, Praxisteam) und angrenzenden Systeme (DB, E-Mail-Dienst, ggf. Kalender). Beschriftet jede Verbindung mit der <strong>Schnittstellenart</strong>.</li>
+<li><strong>Schnittstellen-Steckbriefe:</strong> Beschreibt für <strong>jede</strong> Schnittstelle kurz: Name, Art, was ausgetauscht wird, Format, wer verantwortlich ist.</li>
+<li><strong>Verantwortungsmatrix:</strong> Legt in einer Tabelle fest, was <strong>Frontend</strong> und was <strong>Backend</strong> übernimmt (Darstellung, Validierung, Logik, Persistenz, Rechte).</li>
+<li><strong>Risiko-Check:</strong> An welcher Schnittstelle liegen die größten <strong>Sicherheits-</strong> und <strong>Datenschutzrisiken</strong> (Gesundheitsdaten!)? Notiert je eine Gegenmaßnahme.</li>
+</ol>
+<p><strong>Deliverables:</strong> 1 Diagramm + Steckbrief-Tabelle + Verantwortungsmatrix. Ergänzt damit euer Projektdokument.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Nutzt Mermaid, ein Whiteboard oder Papier. Wichtig ist nicht Schönheit, sondern dass jede Übergabestelle einen klaren Vertrag und eine klare Zuständigkeit hat.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Gutes Ergebnis erfüllt:</p>
+<ul>
+<li>Diagramm enthält beide menschlichen Rollen + mind. DB und E-Mail-Dienst, jede Kante ist als Schnittstellenart benannt</li>
+<li>Für jede Schnittstelle existiert ein Steckbrief mit Format und Verantwortlichem</li>
+<li>Verantwortungsmatrix trennt sauber Darstellung/Sofort-Feedback (Frontend) von verbindlicher Validierung/Logik/Persistenz/Rechten (Backend)</li>
+<li>Datenschutz der Gesundheitsdaten ist als zentrales Risiko erkannt (z. B. HTTPS, Zugriffsschutz, minimale Datenhaltung)</li>
+</ul>
+<p>Prüffrage: Versteht ein Außenstehender allein anhand eurer Landkarte, wer mit wem wie kommuniziert?</p>
+</details>
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../kapitel1/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Kapitel 1 – Anforderungen &amp; Qualitätsziele">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Kapitel 1 – Anforderungen & Qualitätsziele
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../kapitel3/" class="md-footer__link md-footer__link--next" aria-label="Next: Kapitel 3 – UI/UX-Design &amp; Informationsarchitektur">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Kapitel 3 – UI/UX-Design & Informationsarchitektur
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Qualidy GmbH
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://de.linkedin.com/company/qualidy" target="_blank" rel="noopener" title="de.linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://qualidy.de" target="_blank" rel="noopener" title="qualidy.de" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.tracking", "navigation.path", "navigation.top", "navigation.footer", "navigation.prune", "toc.follow", "toc.integrate", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.92b07e13.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

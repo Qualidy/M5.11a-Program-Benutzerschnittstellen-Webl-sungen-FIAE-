@@ -1,0 +1,1358 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://qualidy.github.io/M5.11a-Program-Benutzerschnittstellen-Webl-sungen-FIAE-/content/kapitel8/">
+      
+      
+        <link rel="prev" href="../kapitel7/">
+      
+      
+        <link rel="next" href="../kapitel9/">
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.18">
+    
+    
+      
+        <title>Kapitel 8 – Datenanbindung & APIs - M5.11a: Benutzerschnittstellen & Weblösungen</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=DM+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"DM Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/theme.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/grid.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/logo.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/video_admonition.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/mermaid.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#kapitel-8-datenanbindung-apis" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="M5.11a: Benutzerschnittstellen &amp; Weblösungen" class="md-header__button md-logo" aria-label="M5.11a: Benutzerschnittstellen & Weblösungen" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            M5.11a: Benutzerschnittstellen & Weblösungen
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Kapitel 8 – Datenanbindung & APIs
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Übersicht
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel1/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 1 – Anforderungen & Qualitätsziele
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel2/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 2 – Schnittstellenarten & Abgrenzung
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel3/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 3 – UI/UX-Design & Informationsarchitektur
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel4/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 4 – Barrierefreie Gestaltung
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel5/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 5 – HTML5 & CSS3
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel6/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 6 – JavaScript & Interaktivität
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel7/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 7 – Formulare & Validierung
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 8 – Datenanbindung & APIs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel9/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 9 – Architekturprinzipien & Dokumentation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel10/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 10 – Testen, Doku & Übergabe
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="M5.11a: Benutzerschnittstellen &amp; Weblösungen" class="md-nav__button md-logo" aria-label="M5.11a: Benutzerschnittstellen & Weblösungen" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    M5.11a: Benutzerschnittstellen & Weblösungen
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Übersicht
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 1 – Anforderungen & Qualitätsziele
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 2 – Schnittstellenarten & Abgrenzung
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 3 – UI/UX-Design & Informationsarchitektur
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 4 – Barrierefreie Gestaltung
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 5 – HTML5 & CSS3
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 6 – JavaScript & Interaktivität
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 7 – Formulare & Validierung
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 8 – Datenanbindung & APIs
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 8 – Datenanbindung & APIs
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#was-du-in-diesem-kapitel-lernst" class="md-nav__link">
+    <span class="md-ellipsis">
+      Was du in diesem Kapitel lernst
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#so-gehst-du-vor" class="md-nav__link">
+    <span class="md-ellipsis">
+      So gehst du vor
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#81-schichten-einer-weblosung" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.1 Schichten einer Weblösung
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#82-sql-backend-daten-lesen-schreiben" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.2 SQL-Backend: Daten lesen &amp; schreiben
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#83-sichere-datenbankzugriffe-prepared-statements" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.3 Sichere Datenbankzugriffe: Prepared Statements
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#84-api-schnittstellen-rest" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.4 API-Schnittstellen (REST)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#85-sicherheit-validierung-escaping" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.5 Sicherheit: Validierung &amp; Escaping
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kurzubungen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kurzübungen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#workshop" class="md-nav__link">
+    <span class="md-ellipsis">
+      Workshop
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 9 – Architekturprinzipien & Dokumentation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 10 – Testen, Doku & Übergabe
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="kapitel-8-datenanbindung-apis">Kapitel 8 – Datenanbindung &amp; APIs<a class="headerlink" href="#kapitel-8-datenanbindung-apis" title="Permanent link">&para;</a></h1>
+<div class="kurs-progress">
+  <div class="step done"></div>
+  <div class="step done"></div>
+  <div class="step done"></div>
+  <div class="step done"></div>
+  <div class="step done"></div>
+  <div class="step done"></div>
+  <div class="step done"></div>
+  <div class="step active"></div>
+  <div class="step"></div>
+  <div class="step"></div>
+</div>
+
+<div class="lernziele">
+<h3 id="was-du-in-diesem-kapitel-lernst">Was du in diesem Kapitel lernst<a class="headerlink" href="#was-du-in-diesem-kapitel-lernst" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Wie eine Weblösung in <strong>Schichten</strong> (Frontend, Backend, Datenbank) aufgebaut ist</li>
+<li>Wie du Daten aus einem <strong>SQL-Backend</strong> liest und schreibst</li>
+<li>Wie du Datenzugriffe über eine <strong>API-Schnittstelle</strong> kapselst (REST, JSON, <code>fetch</code>)</li>
+<li>Wie du dich vor <strong>SQL-Injection</strong> und <strong>XSS</strong> schützt: <strong>Eingabevalidierung</strong> &amp; <strong>Ausgabe-Escaping</strong></li>
+</ul>
+</div>
+<hr />
+<h2 id="so-gehst-du-vor">So gehst du vor<a class="headerlink" href="#so-gehst-du-vor" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Lies die Inhalte und verfolge den Weg der Daten vom Browser bis zur Datenbank.</li>
+<li>Bearbeite die <strong>Kurzübungen</strong> der Reihe nach.</li>
+<li>Arbeite den <strong>Workshop</strong> durch – dort bindet ihr euer Projekt an echte Daten an.</li>
+</ol>
+<hr />
+<h2 id="81-schichten-einer-weblosung">8.1 Schichten einer Weblösung<a class="headerlink" href="#81-schichten-einer-weblosung" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>flowchart LR
+    A([Browser / Frontend]) --&gt;|HTTP + JSON| B([Backend / API])
+    B --&gt;|SQL| C[(Datenbank)]
+    C --&gt; B --&gt; A</code></pre>
+<ul>
+<li><strong>Frontend:</strong> Darstellung &amp; Interaktion (Kapitel 5–7).</li>
+<li><strong>Backend/API:</strong> Geschäftslogik, Validierung, Vermittlung zur Datenbank.</li>
+<li><strong>Datenbank:</strong> dauerhafte Speicherung (z. B. MySQL, PostgreSQL).</li>
+</ul>
+<p>Diese Trennung ist ein Beispiel für <strong>Entkopplung</strong> (Kapitel 9): Jede Schicht kann unabhängig getauscht werden.</p>
+<hr />
+<h2 id="82-sql-backend-daten-lesen-schreiben">8.2 SQL-Backend: Daten lesen &amp; schreiben<a class="headerlink" href="#82-sql-backend-daten-lesen-schreiben" title="Permanent link">&para;</a></h2>
+<p><strong>SQL</strong> ist die Sprache relationaler Datenbanken. Die vier Grundoperationen heißen <strong>CRUD</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>CRUD</th>
+<th>SQL</th>
+<th>Zweck</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Create</td>
+<td><code>INSERT</code></td>
+<td>anlegen</td>
+</tr>
+<tr>
+<td>Read</td>
+<td><code>SELECT</code></td>
+<td>lesen</td>
+</tr>
+<tr>
+<td>Update</td>
+<td><code>UPDATE</code></td>
+<td>ändern</td>
+</tr>
+<tr>
+<td>Delete</td>
+<td><code>DELETE</code></td>
+<td>löschen</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">arzt</span><span class="p">,</span><span class="w"> </span><span class="n">zeitpunkt</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">termine</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">frei</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">zeitpunkt</span><span class="p">;</span>
+</code></pre></div></td></tr></table></div>
+<div class="admonition danger">
+<p class="admonition-title">Niemals Nutzereingaben direkt in SQL kleben</p>
+<p>Das folgende ist eine <strong>SQL-Injection-Lücke</strong>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">// GEFÄHRLICH – niemals so!</span>
+<span class="x">$sql = &quot;SELECT * FROM nutzer WHERE name = &#39;&quot; . $_POST[&#39;name&#39;] . &quot;&#39;&quot;;</span>
+</code></pre></div></td></tr></table></div>
+<p>Gibt jemand <code>' OR '1'='1</code> ein, verändert er die Abfrage. Lösung: <strong>Prepared Statements</strong> (8.3).</p>
+</div>
+<hr />
+<h2 id="83-sichere-datenbankzugriffe-prepared-statements">8.3 Sichere Datenbankzugriffe: Prepared Statements<a class="headerlink" href="#83-sichere-datenbankzugriffe-prepared-statements" title="Permanent link">&para;</a></h2>
+<p>Bei <strong>Prepared Statements</strong> werden Daten getrennt vom SQL-Befehl übergeben – der Wert kann die Abfrage nicht mehr verändern.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="c1">// PDO – sicher durch Platzhalter</span>
+<span class="nv">$stmt</span> <span class="o">=</span> <span class="nv">$pdo</span><span class="o">-&gt;</span><span class="na">prepare</span><span class="p">(</span>
+    <span class="s2">&quot;SELECT * FROM nutzer WHERE name = :name&quot;</span>
+<span class="p">);</span>
+<span class="nv">$stmt</span><span class="o">-&gt;</span><span class="na">execute</span><span class="p">([</span><span class="s1">&#39;name&#39;</span> <span class="o">=&gt;</span> <span class="nv">$_POST</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">]]);</span>
+<span class="nv">$nutzer</span> <span class="o">=</span> <span class="nv">$stmt</span><span class="o">-&gt;</span><span class="na">fetchAll</span><span class="p">();</span>
+</code></pre></div></td></tr></table></div>
+<div class="admonition success">
+<p class="admonition-title">Regel</p>
+<p><strong>Alle</strong> dynamischen Werte gehören als <strong>Parameter/Platzhalter</strong> in die Abfrage – nie per String-Verkettung. Das ist der wirksamste Schutz gegen SQL-Injection.</p>
+</div>
+<hr />
+<h2 id="84-api-schnittstellen-rest">8.4 API-Schnittstellen (REST)<a class="headerlink" href="#84-api-schnittstellen-rest" title="Permanent link">&para;</a></h2>
+<p>Eine <strong>REST-API</strong> stellt Daten über HTTP-Endpunkte bereit. Frontend und Backend tauschen meist <strong>JSON</strong> aus.</p>
+<table>
+<thead>
+<tr>
+<th>HTTP-Methode</th>
+<th>Bedeutung</th>
+<th>Beispiel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td>lesen</td>
+<td><code>GET /api/termine</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td>anlegen</td>
+<td><code>POST /api/termine</code></td>
+</tr>
+<tr>
+<td><code>PUT</code>/<code>PATCH</code></td>
+<td>ändern</td>
+<td><code>PATCH /api/termine/42</code></td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td>löschen</td>
+<td><code>DELETE /api/termine/42</code></td>
+</tr>
+</tbody>
+</table>
+<p>Beispiel-Antwort (JSON):</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;arzt&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Dr. Meyer&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;zeitpunkt&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2026-07-13T09:00&quot;</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;arzt&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Dr. Klein&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;zeitpunkt&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2026-07-13T10:30&quot;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">]</span>
+</code></pre></div></td></tr></table></div>
+<p><strong>Datenabruf im Frontend mit <code>fetch</code>:</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">ladeTermine</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="s2">&quot;/api/termine&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">res</span><span class="p">.</span><span class="nx">ok</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="sb">`HTTP </span><span class="si">${</span><span class="nx">res</span><span class="p">.</span><span class="nx">status</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">termine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">json</span><span class="p">();</span>
+<span class="w">    </span><span class="nx">zeigeTermine</span><span class="p">(</span><span class="nx">termine</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">fehler</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">setzeZustand</span><span class="p">(</span><span class="s2">&quot;error&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Termine konnten nicht geladen werden.&quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<div class="admonition info">
+<p class="admonition-title">Datenzugriff kapseln</p>
+<p>Lege den Datenzugriff in <strong>eigene Funktionen/Module</strong> (z. B. <code>terminApi.js</code> oder eine Repository-Klasse im Backend). So bleibt die Oberfläche frei von SQL/HTTP-Details – gut für Wartung und Tests (Kapitel 9 &amp; 10).</p>
+</div>
+<hr />
+<h2 id="85-sicherheit-validierung-escaping">8.5 Sicherheit: Validierung &amp; Escaping<a class="headerlink" href="#85-sicherheit-validierung-escaping" title="Permanent link">&para;</a></h2>
+<p>Zwei Angriffe musst du kennen und aktiv verhindern:</p>
+<table>
+<thead>
+<tr>
+<th>Angriff</th>
+<th>Was passiert</th>
+<th>Schutz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SQL-Injection</strong></td>
+<td>Eingaben verändern die DB-Abfrage</td>
+<td><strong>Prepared Statements</strong> (8.3)</td>
+</tr>
+<tr>
+<td><strong>XSS</strong> (Cross-Site-Scripting)</td>
+<td>fremder Code läuft im Browser anderer Nutzer</td>
+<td><strong>Ausgabe-Escaping</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ausgabe-Escaping</strong> heißt: Bevor Nutzerdaten in HTML ausgegeben werden, werden Sonderzeichen entschärft.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="c1">// Ausgabe in HTML immer escapen</span>
+<span class="k">echo</span> <span class="nb">htmlspecialchars</span><span class="p">(</span><span class="nv">$name</span><span class="p">,</span> <span class="nx">ENT_QUOTES</span><span class="p">,</span> <span class="s1">&#39;UTF-8&#39;</span><span class="p">);</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// Im JS: textContent statt innerHTML nutzen</span>
+<span class="nx">element</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">kommentar</span><span class="p">;</span><span class="w"> </span><span class="c1">// sicher</span>
+</code></pre></div></td></tr></table></div>
+<div class="admonition danger">
+<p class="admonition-title">Die zwei goldenen Regeln</p>
+<ol>
+<li><strong>Eingabe validieren</strong> – erlaube nur, was erlaubt ist (Whitelist statt Blacklist).</li>
+<li><strong>Ausgabe escapen</strong> – kontextgerecht (HTML, Attribut, URL, SQL-Parameter).</li>
+</ol>
+<p>Zusätzlich: nur <strong>HTTPS</strong>, Passwörter <strong>hashen</strong> (z. B. <code>password_hash()</code>), Rechte serverseitig prüfen (Kapitel 2).</p>
+</div>
+<hr />
+<h2 id="kurzubungen">Kurzübungen<a class="headerlink" href="#kurzubungen" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary><span class="task-level task-level--1">Grundlagen</span> REST-Methoden &amp; CRUD zuordnen</summary>
+<p>Ordne jeder Aufgabe die passende <strong>HTTP-Methode</strong> und die <strong>CRUD-Operation</strong> zu.</p>
+<ol>
+<li>Liste aller freien Termine abrufen</li>
+<li>Einen neuen Termin anlegen</li>
+<li>Einen bestehenden Termin absagen (löschen)</li>
+<li>Die Uhrzeit eines Termins ändern</li>
+</ol>
+<p>Gib zusätzlich einen sinnvollen Endpunkt (URL) an.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>GET = lesen, POST = anlegen, PUT/PATCH = ändern, DELETE = löschen.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<table>
+<thead>
+<tr>
+<th>Aufgabe</th>
+<th>HTTP-Methode</th>
+<th>CRUD</th>
+<th>Endpunkt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>GET</td>
+<td>Read</td>
+<td><code>GET /api/termine</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>POST</td>
+<td>Create</td>
+<td><code>POST /api/termine</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>DELETE</td>
+<td>Delete</td>
+<td><code>DELETE /api/termine/42</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>PATCH (oder PUT)</td>
+<td>Update</td>
+<td><code>PATCH /api/termine/42</code></td>
+</tr>
+</tbody>
+</table>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--2">Fortgeschritten</span> SQL-Injection entschärfen</summary>
+<p>Der folgende Code ist unsicher. Erkläre die <strong>Lücke</strong> und schreibe ihn mit einem <strong>Prepared Statement</strong> (PDO) sicher um.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">$email = $_POST[&#39;email&#39;];</span>
+<span class="x">$sql = &quot;SELECT * FROM nutzer WHERE email = &#39;$email&#39;&quot;;</span>
+<span class="x">$result = $pdo-&gt;query($sql);</span>
+</code></pre></div></td></tr></table></div>
+<p>Was könnte ein Angreifer mit der Eingabe <code>' OR '1'='1</code> erreichen?</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Trenne den Wert vom SQL-Befehl über einen Platzhalter (<code>:email</code>) und <code>prepare()</code>/<code>execute()</code>.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p><strong>Lücke:</strong> Die Eingabe wird direkt in den SQL-String geklebt (String-Verkettung). Mit <code>' OR '1'='1</code> wird die Bedingung immer wahr → der Angreifer bekommt <strong>alle</strong> Nutzerdatensätze (Authentifizierung/Filter umgangen). Auch Löschen/Verändern wäre möglich.</p>
+<p><strong>Sicher mit Prepared Statement:</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">$stmt = $pdo-&gt;prepare(&quot;SELECT * FROM nutzer WHERE email = :email&quot;);</span>
+<span class="x">$stmt-&gt;execute([&#39;email&#39; =&gt; $_POST[&#39;email&#39;]]);</span>
+<span class="x">$result = $stmt-&gt;fetchAll();</span>
+</code></pre></div></td></tr></table></div>
+<p>Der Wert wird als Parameter übergeben und kann die Struktur der Abfrage nicht mehr verändern.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--3">Experte</span> Daten von einer API laden &amp; sicher anzeigen</summary>
+<p>Schreibe eine JavaScript-Funktion, die Termine vom Endpunkt <code>GET /api/termine</code> lädt und als Liste anzeigt. Anforderungen:</p>
+<ul>
+<li><code>async/await</code> mit <code>fetch</code></li>
+<li>Fehlerbehandlung (Netzwerk-/HTTP-Fehler) mit sichtbarem <strong>Fehlerzustand</strong></li>
+<li><strong>Leerzustand</strong>, falls keine Termine zurückkommen</li>
+<li>sichere Ausgabe (kein XSS)</li>
+</ul>
+<p>Erkläre kurz, warum du <code>textContent</code> statt <code>innerHTML</code> verwendest.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Prüfe <code>res.ok</code>. Baue die Listenelemente mit <code>createElement</code> und setze den Text über <code>textContent</code>.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">ladeTermine</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">liste</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">&quot;#liste&quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">setzeZustand</span><span class="p">(</span><span class="s2">&quot;loading&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Termine werden geladen …&quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="s2">&quot;/api/termine&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">res</span><span class="p">.</span><span class="nx">ok</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="sb">`HTTP </span><span class="si">${</span><span class="nx">res</span><span class="p">.</span><span class="nx">status</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">termine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">json</span><span class="p">();</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">termine</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">setzeZustand</span><span class="p">(</span><span class="s2">&quot;empty&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Aktuell sind keine Termine frei.&quot;</span><span class="p">);</span>
+<span class="w">      </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nx">liste</span><span class="p">.</span><span class="nx">replaceChildren</span><span class="p">();</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">t</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">termine</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="kd">const</span><span class="w"> </span><span class="nx">li</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">createElement</span><span class="p">(</span><span class="s2">&quot;li&quot;</span><span class="p">);</span>
+<span class="w">      </span><span class="nx">li</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sb">`</span><span class="si">${</span><span class="nx">t</span><span class="p">.</span><span class="nx">arzt</span><span class="si">}</span><span class="sb"> – </span><span class="si">${</span><span class="nx">t</span><span class="p">.</span><span class="nx">zeitpunkt</span><span class="si">}</span><span class="sb">`</span><span class="p">;</span><span class="w"> </span><span class="c1">// sicher</span>
+<span class="w">      </span><span class="nx">liste</span><span class="p">.</span><span class="nx">appendChild</span><span class="p">(</span><span class="nx">li</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="nx">setzeZustand</span><span class="p">(</span><span class="s2">&quot;success&quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">fehler</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">setzeZustand</span><span class="p">(</span><span class="s2">&quot;error&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Termine konnten nicht geladen werden. Bitte erneut versuchen.&quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p><code>textContent</code> gibt die Daten als reinen Text aus. <code>innerHTML</code> würde enthaltene Tags/Skripte interpretieren – mit fremden Daten drohte <strong>XSS</strong>. Deshalb <code>textContent</code> (oder serverseitig escapen).</p>
+</details>
+</details>
+<hr />
+<h2 id="workshop">Workshop<a class="headerlink" href="#workshop" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary><span class="task-level task-level--4">Workshop</span> Projekt an echte Daten anbinden</summary>
+<p><strong>Fortsetzung des Projekts</strong> (Terminbuchung Arztpraxis).</p>
+<p>Die Mock-Daten aus K6 werden durch eine <strong>echte Datenanbindung</strong> ersetzt.</p>
+<hr />
+<p><strong>Aufgabe (Lerngruppe):</strong></p>
+<ol>
+<li><strong>Datenmodell:</strong> Entwerft eine einfache Tabelle <code>termine</code> (Felder + Datentypen) und legt Beispieldaten an (SQLite/MySQL oder eine kleine Mock-API).</li>
+<li><strong>API-Schnittstelle:</strong> Definiert die Endpunkte (<code>GET /api/termine</code>, <code>POST /api/termine</code>) inkl. JSON-Formaten – dokumentiert den „Vertrag".</li>
+<li><strong>Lesen:</strong> Frontend lädt freie Termine per <code>fetch</code> und rendert sie mit allen Zuständen (Laden/Erfolg/Fehler/Leer).</li>
+<li><strong>Schreiben:</strong> Das Buchungsformular (K7) sendet an die API; das Backend <strong>validiert</strong> und speichert mit <strong>Prepared Statements</strong>.</li>
+<li><strong>Sicherheit:</strong> Weist nach, wo ihr Eingaben validiert und Ausgaben escaped (SQL-Injection &amp; XSS). Führt einen kurzen Angriffs-Test durch (z. B. <code>' OR '1'='1</code>, <code>&lt;script&gt;</code>).</li>
+</ol>
+<p><strong>Deliverables:</strong> Datenmodell, API-Doku (Endpunkte + JSON), funktionierendes Lesen/Schreiben, kurzer Sicherheitsnachweis.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Kapselt den Datenzugriff in eigene Module (<code>terminApi.js</code> im Frontend, Repository/Funktion im Backend). Testet bewusst mit „bösen" Eingaben, um zu zeigen, dass Prepared Statements und Escaping greifen.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Gutes Ergebnis erfüllt:</p>
+<ul>
+<li>Sinnvolles Datenmodell mit passenden Datentypen und Beispieldaten</li>
+<li>Dokumentierte API-Endpunkte mit klaren JSON-Verträgen</li>
+<li>Lesen über <code>fetch</code> mit vollständigen Zuständen</li>
+<li>Schreiben mit <strong>serverseitiger Validierung</strong> und <strong>Prepared Statements</strong></li>
+<li>Nachweis, dass SQL-Injection und XSS abgewehrt werden (Test mit bösartiger Eingabe)</li>
+<li>Datenzugriff ist gekapselt (kein SQL/HTTP verstreut in der UI)</li>
+</ul>
+<p>Abgrenzung zu den Kurzübungen: Hier werden <strong>DB, API, Frontend und Sicherheit</strong> zu einem funktionierenden, durchgängigen Datenfluss verbunden – nicht ein isoliertes Snippet.</p>
+</details>
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../kapitel7/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Kapitel 7 – Formulare &amp; Validierung">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Kapitel 7 – Formulare & Validierung
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../kapitel9/" class="md-footer__link md-footer__link--next" aria-label="Next: Kapitel 9 – Architekturprinzipien &amp; Dokumentation">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Kapitel 9 – Architekturprinzipien & Dokumentation
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Qualidy GmbH
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://de.linkedin.com/company/qualidy" target="_blank" rel="noopener" title="de.linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://qualidy.de" target="_blank" rel="noopener" title="qualidy.de" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.tracking", "navigation.path", "navigation.top", "navigation.footer", "navigation.prune", "toc.follow", "toc.integrate", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.92b07e13.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
